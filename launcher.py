@@ -30,6 +30,8 @@ def ensure_shortcuts() -> None:
     """Create or refresh the Desktop and Start menu shortcuts (Windows, .exe only)."""
     if os.name != "nt" or not getattr(sys, "frozen", False):
         return
+    if os.path.exists(os.path.join(os.path.dirname(exe_path()), "installed.flag")):
+        return  # the installer made the shortcuts (and the uninstaller removes them)
     target = exe_path().replace("'", "''")
     workdir = os.path.dirname(exe_path()).replace("'", "''")
     script = (
