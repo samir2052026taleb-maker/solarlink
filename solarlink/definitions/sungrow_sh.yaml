@@ -1,0 +1,842 @@
+# Converted by tools/convert_ha_modbus.py from mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant (MIT)
+# Addresses are protocol addresses (document register number - 1).
+#
+info:
+  manufacturer: Sungrow
+  model: SH hybrid (SH-RS / SH-RT / SH-T)
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: Version 1
+    rule: 5
+    registers:
+    - 2581
+    - 2582
+    - 2583
+    - 2584
+    - 2585
+    - 2586
+    - 2587
+    - 2588
+    - 2589
+    - 2590
+    - 2591
+    code: 4
+  - name: Version 2
+    rule: 5
+    registers:
+    - 2596
+    - 2597
+    - 2598
+    - 2599
+    - 2600
+    - 2601
+    - 2602
+    - 2603
+    - 2604
+    - 2605
+    - 2606
+    code: 4
+  - name: Version 3
+    rule: 5
+    registers:
+    - 2612
+    - 2613
+    - 2614
+    - 2615
+    - 2616
+    - 2617
+    - 2618
+    - 2619
+    - 2620
+    - 2621
+    - 2622
+    code: 4
+  - name: Protocol Version
+    rule: 3
+    registers:
+    - 4951
+    - 4952
+    code: 4
+  - name: Arm Software
+    rule: 5
+    registers:
+    - 4953
+    - 4954
+    - 4955
+    - 4956
+    - 4957
+    - 4958
+    - 4959
+    - 4960
+    - 4961
+    - 4962
+    - 4963
+    - 4964
+    - 4965
+    - 4966
+    - 4967
+    code: 4
+  - name: DSP Software
+    rule: 5
+    registers:
+    - 4968
+    - 4969
+    - 4970
+    - 4971
+    - 4972
+    - 4973
+    - 4974
+    - 4975
+    - 4976
+    - 4977
+    - 4978
+    - 4979
+    - 4980
+    - 4981
+    - 4982
+    code: 4
+  - name: inverter serial
+    rule: 5
+    registers:
+    - 4989
+    - 4990
+    - 4991
+    - 4992
+    - 4993
+    - 4994
+    - 4995
+    - 4996
+    - 4997
+    - 4998
+    code: 4
+  - name: device type code
+    rule: 1
+    registers:
+    - 4999
+    code: 4
+  - name: Inverter rated output
+    rule: 1
+    registers:
+    - 5000
+    scale: 100
+    uom: W
+    code: 4
+  - name: Inverter temperature
+    rule: 2
+    registers:
+    - 5007
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: MPPT1 voltage
+    rule: 1
+    registers:
+    - 5010
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: MPPT1 current
+    rule: 1
+    registers:
+    - 5011
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: MPPT2 voltage
+    rule: 1
+    registers:
+    - 5012
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: MPPT2 current
+    rule: 1
+    registers:
+    - 5013
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: MPPT3 voltage
+    rule: 1
+    registers:
+    - 5014
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: MPPT3 current
+    rule: 1
+    registers:
+    - 5015
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Total DC power
+    rule: 3
+    registers:
+    - 5016
+    - 5017
+    uom: W
+    code: 4
+  - name: Phase A voltage
+    rule: 1
+    registers:
+    - 5018
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Phase B voltage
+    rule: 1
+    registers:
+    - 5019
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Phase C voltage
+    rule: 1
+    registers:
+    - 5020
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Reactive power
+    rule: 4
+    registers:
+    - 5032
+    - 5033
+    uom: W
+    code: 4
+  - name: Power factor
+    rule: 2
+    registers:
+    - 5034
+    scale: 0.001
+    code: 4
+  - name: MPPT4 voltage
+    rule: 1
+    registers:
+    - 5114
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: MPPT4 current
+    rule: 1
+    registers:
+    - 5115
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid frequency
+    rule: 1
+    registers:
+    - 5241
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Meter active power
+    rule: 4
+    registers:
+    - 5600
+    - 5601
+    uom: W
+    code: 4
+  - name: Meter phase A active power
+    rule: 4
+    registers:
+    - 5602
+    - 5603
+    uom: W
+    code: 4
+  - name: Meter phase B active power
+    rule: 4
+    registers:
+    - 5604
+    - 5605
+    uom: W
+    code: 4
+  - name: Meter phase C active power
+    rule: 4
+    registers:
+    - 5606
+    - 5607
+    uom: W
+    code: 4
+  - name: Export power limit min
+    rule: 1
+    registers:
+    - 5621
+    scale: 10
+    uom: W
+    code: 4
+  - name: Export power limit max
+    rule: 1
+    registers:
+    - 5622
+    scale: 10
+    uom: W
+    code: 4
+  - name: BDC rated power
+    rule: 1
+    registers:
+    - 5627
+    scale: 100
+    uom: W
+    code: 4
+  - name: BMS max. charging current
+    rule: 1
+    registers:
+    - 5634
+    uom: A
+    code: 4
+  - name: BMS max. discharging current
+    rule: 1
+    registers:
+    - 5635
+    uom: A
+    code: 4
+  - name: Backup phase A power
+    rule: 2
+    registers:
+    - 5722
+    uom: W
+    code: 4
+  - name: Backup phase B power
+    rule: 2
+    registers:
+    - 5723
+    uom: W
+    code: 4
+  - name: Backup phase C power
+    rule: 2
+    registers:
+    - 5724
+    uom: W
+    code: 4
+  - name: Total backup power
+    rule: 4
+    registers:
+    - 5725
+    - 5726
+    uom: W
+    code: 4
+  - name: Meter phase A voltage
+    rule: 2
+    registers:
+    - 5740
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Meter phase B voltage
+    rule: 2
+    registers:
+    - 5741
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Meter phase C voltage
+    rule: 2
+    registers:
+    - 5742
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Meter phase A current
+    rule: 1
+    registers:
+    - 5743
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: Meter phase B current
+    rule: 1
+    registers:
+    - 5744
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: Meter phase C current
+    rule: 1
+    registers:
+    - 5745
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: Running state raw
+    rule: 1
+    registers:
+    - 12999
+    code: 4
+  - name: Power Flow Status
+    rule: 1
+    registers:
+    - 13000
+    code: 4
+  - name: Daily PV generation
+    rule: 1
+    registers:
+    - 13001
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total PV generation
+    rule: 3
+    registers:
+    - 13002
+    - 13003
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Daily exported energy from PV
+    rule: 1
+    registers:
+    - 13004
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total exported energy from PV
+    rule: 3
+    registers:
+    - 13005
+    - 13006
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Load power
+    rule: 4
+    registers:
+    - 13007
+    - 13008
+    uom: W
+    code: 4
+  - name: Export power raw
+    rule: 4
+    registers:
+    - 13009
+    - 13010
+    uom: W
+    code: 4
+  - name: Daily direct energy consumption
+    rule: 1
+    registers:
+    - 13016
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total direct energy consumption
+    rule: 3
+    registers:
+    - 13017
+    - 13018
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Phase A current
+    rule: 2
+    registers:
+    - 13030
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Phase B current
+    rule: 2
+    registers:
+    - 13031
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Phase C current
+    rule: 2
+    registers:
+    - 13032
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Total active power
+    rule: 4
+    registers:
+    - 13033
+    - 13034
+    uom: W
+    code: 4
+  - name: Daily imported energy
+    rule: 1
+    registers:
+    - 13035
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total imported energy
+    rule: 3
+    registers:
+    - 13036
+    - 13037
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Daily exported energy
+    rule: 1
+    registers:
+    - 13044
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total exported energy
+    rule: 3
+    registers:
+    - 13045
+    - 13046
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Inverter Firmware Version
+    rule: 5
+    registers:
+    - 13249
+    - 13250
+    - 13251
+    - 13252
+    - 13253
+    - 13254
+    - 13255
+    - 13256
+    - 13257
+    - 13258
+    - 13259
+    - 13260
+    - 13261
+    - 13262
+    - 13263
+    code: 4
+  - name: Communication Module Firmware Version
+    rule: 5
+    registers:
+    - 13264
+    - 13265
+    - 13266
+    - 13267
+    - 13268
+    - 13269
+    - 13270
+    - 13271
+    - 13272
+    - 13273
+    - 13274
+    - 13275
+    - 13276
+    - 13277
+    - 13278
+    code: 4
+- group: Battery
+  items:
+  - name: Version 4 (Battery)
+    rule: 5
+    registers:
+    - 2628
+    - 2629
+    - 2630
+    - 2631
+    - 2632
+    - 2633
+    - 2634
+    - 2635
+    - 2636
+    - 2637
+    - 2638
+    code: 4
+  - name: Daily PV generation & battery discharge
+    rule: 1
+    registers:
+    - 5002
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total PV generation & battery discharge
+    rule: 3
+    registers:
+    - 5003
+    - 5004
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Battery power
+    rule: 4
+    registers:
+    - 5213
+    - 5214
+    uom: W
+    code: 4
+  - name: Battery current
+    rule: 2
+    registers:
+    - 5630
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Battery capacity high precision
+    rule: 1
+    registers:
+    - 5638
+    scale: 0.01
+    uom: kWh
+    code: 4
+  - name: Daily battery charge from PV
+    rule: 1
+    registers:
+    - 13011
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total battery charge from PV
+    rule: 3
+    registers:
+    - 13012
+    - 13013
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Battery voltage
+    rule: 1
+    registers:
+    - 13019
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Battery level
+    rule: 1
+    registers:
+    - 13022
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: Battery state of health
+    rule: 1
+    registers:
+    - 13023
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: Battery temperature
+    rule: 2
+    registers:
+    - 13024
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Daily battery discharge
+    rule: 1
+    registers:
+    - 13025
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total battery discharge
+    rule: 3
+    registers:
+    - 13026
+    - 13027
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Daily battery charge
+    rule: 1
+    registers:
+    - 13039
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Total battery charge
+    rule: 3
+    registers:
+    - 13040
+    - 13041
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Battery Firmware Version
+    rule: 5
+    registers:
+    - 13279
+    - 13280
+    - 13281
+    - 13282
+    - 13283
+    - 13284
+    - 13285
+    - 13286
+    - 13287
+    - 13288
+    - 13289
+    - 13290
+    - 13291
+    - 13292
+    - 13293
+    code: 4
+- group: Settings
+  items:
+  - name: Load adjustment mode selection raw
+    rule: 1
+    registers:
+    - 13001
+  - name: Load adjustment mode enable raw
+    rule: 1
+    registers:
+    - 13010
+  - name: EMS mode
+    rule: 1
+    registers:
+    - 13049
+    platform: select
+    code:
+      read: 3
+      write: 6
+    lookup:
+    - key: 0
+      value: Self-consumption
+    - key: 2
+      value: Forced (compulsory) mode
+    - key: 3
+      value: External EMS
+    - key: 4
+      value: VPP
+    - key: 8
+      value: MicroGrid
+  - name: Battery forced charge/discharge
+    rule: 1
+    registers:
+    - 13050
+    platform: select
+    code:
+      read: 3
+      write: 6
+    lookup:
+    - key: 170
+      value: Forced charge
+    - key: 187
+      value: Forced discharge
+    - key: 204
+      value: Stop (default)
+  - name: Battery forced charge discharge power
+    rule: 1
+    registers:
+    - 13051
+    uom: W
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 10000
+  - name: Battery max SoC
+    rule: 1
+    registers:
+    - 13057
+    scale: 0.1
+    uom: '%'
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 1000
+  - name: Battery min SoC
+    rule: 1
+    registers:
+    - 13058
+    scale: 0.1
+    uom: '%'
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 1000
+  - name: Export power limit
+    rule: 1
+    registers:
+    - 13073
+    uom: W
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 30000
+  - name: Backup mode raw
+    rule: 1
+    registers:
+    - 13074
+  - name: Export power limit mode raw
+    rule: 1
+    registers:
+    - 13086
+  - name: Active power limitation raw
+    rule: 1
+    registers:
+    - 13088
+  - name: Active power limitation ratio raw
+    rule: 1
+    registers:
+    - 13089
+    scale: 0.1
+    uom: '%'
+  - name: Battery reserved SoC for backup
+    rule: 1
+    registers:
+    - 13099
+    uom: '%'
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 100
+  - name: APL shutdown at zero raw
+    rule: 1
+    registers:
+    - 31212
+  - name: Battery max charge power
+    rule: 1
+    registers:
+    - 33046
+    scale: 10
+    uom: W
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 3000
+  - name: Battery max discharge power
+    rule: 1
+    registers:
+    - 33047
+    scale: 10
+    uom: W
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 3000
+  - name: Battery charging start power
+    rule: 1
+    registers:
+    - 33148
+    scale: 10
+    uom: W
+  - name: Battery discharging start power
+    rule: 1
+    registers:
+    - 33149
+    scale: 10
+    uom: W

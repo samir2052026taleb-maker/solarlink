@@ -18,10 +18,11 @@ from . import __version__
 from . import definitions as D
 from .device import Device, DeviceConfig
 from .poller import Poller, load_config, save_config
+from .catalog import entry
 from .summary import summarize
 
 HOST, PORT = "127.0.0.1", 8765
-MAX_DEVICES = 8
+MAX_DEVICES = 32
 
 
 def resource_dir() -> str:
@@ -37,25 +38,9 @@ def data_dir() -> str:
     return root
 
 
-DEYE_TITLES = {
-    "deye_hybrid": ("Hybrid single phase", ["SUN-3.6/5/6/8/10/12/16K-SG03LP1", "SG04LP1", "SG05LP1"]),
-    "deye_p3": ("Hybrid three phase", ["SUN-5..25K-SG04LP3 / SG05LP3", "SUN-5..50K-SG01HP3 / SG02HP3"]),
-    "deye_string": ("On-grid string", ["SUN-xK-G"]),
-    "deye_micro": ("Microinverter", ["SUN-M60/80/100G", "SUN-M130..225G"]),
-}
-
-
 def model_catalog() -> list[dict]:
-    out = []
-    for n in D.list_definitions():
-        d = D.load(n)
-        title, models = DEYE_TITLES.get(n, (d.info.get("model") if isinstance(d.info.get("model"), str) else n,
-                                            d.info.get("models") or []))
-        out.append({"id": n, "manufacturer": d.manufacturer, "title": title,
-                    "models": models, "connection": d.info.get("connection", "RS485 Modbus RTU, 9600 8N1, address 1 — or the Solarman logger stick (port 8899 + logger serial)"),
-                    "values": len(d.items), "settings": len(d.writable),
-                    "variants": ["LP3 (low-voltage battery)", "HP3 (high-voltage battery)"] if n == "deye_p3" else []})
-    return out
+    out = [entry(n, D.load(n)) for n in D.list_definitions()]
+    return sorted(out, key=lambda m: (m["kind"] != "inverter", m["brand"].lower(), m["title"].lower()))
 
 
 class App:
@@ -112,7 +97,10 @@ class App:
 def test_connection(cfg: dict) -> dict:
     c = DeviceConfig.from_dict({"name": "test", **cfg})
     c.connection = {**c.connection, "timeout": 3, "retries": 0}
-    dev = Device(c)
+    try:
+        dev = Device(c)
+    except Exception as e:  # bad address, missing driver, serial port not found ...
+        return {"ok": False, "error": str(e), "count": 0, "summary": {}}
     try:
         r = dev.poll(force=True)
         return {"ok": r.ok, "error": r.error, "count": len(r.values), "summary": summarize(dev.definition, r.values)}

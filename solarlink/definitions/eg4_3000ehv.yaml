@@ -1,0 +1,579 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), eg4/eg4_3000ehv_v1.holding_registry_map.csv
+#
+info:
+  manufacturer: EG4
+  model: 3000EHV
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: Fault code
+    rule: 1
+    registers:
+    - 100
+    flags:
+      0: Reserve
+      1: Over temperature of DCDC module
+      2: Battery over voltage
+      3: Reserve
+      4: Output short circuited
+      5: Over Inverter voltage
+      6: Output over load
+      7: Bus over voltage
+      8: Bus soft start times out
+      9: PV over current
+      10: PV over voltage
+      11: Battery over current
+      12: Inverter over current
+      13: Bus low voltage
+      14: Reserve
+      15: Inverter DC component is too high
+      16: Reserve
+      17: The zero bias of Output current is too large
+      18: The zero bias of inverter current is too large
+      19: The zero bias of battery current is too large
+      20: The zero bias of PV current is too large
+      21: Inverter low voltage
+      22: Inverter negative power protection
+      23: The host in the parallel system is lost
+      24: Synchronization signal abnormal in the parallel system
+      25: Reserve
+      26: Parallel versions are incompatible
+  - name: Obtain warning code
+    rule: 1
+    registers:
+    - 108
+    flags:
+      0: Zero crossing loss of mains power
+      1: Mains waveform abnormal
+      2: Mains over voltage
+      3: Mains low voltage
+      4: Mains over frequency
+      5: Mains low frequency
+      6: PV low voltage
+      7: Over temperature
+      8: Battery low voltage
+      9: Battery is not connected
+      10: Overload
+      11: Battery Eq charging
+      12: Battery is discharged at a low voltage and it has not been charged back to the recovery point
+      13: Output power derating
+      14: Fan blocked
+      15: PV energy is too low to be used
+      16: Parallel communication interrupted
+      17: Output mode of Single and Parallel systems is inconsistent
+      18: Battery voltage difference of parallel system is too large
+  - name: Serial Number
+    rule: 5
+    registers:
+    - 186
+    - 187
+    - 188
+    - 189
+    - 190
+    - 191
+    - 192
+    - 193
+    - 194
+    - 195
+    - 196
+    - 197
+  - name: Working Mode
+    rule: 1
+    registers:
+    - 201
+    lookup:
+    - key: 0
+      value: Power On Mode
+    - key: 1
+      value: Standby mode
+    - key: 2
+      value: Mains mode
+    - key: 3
+      value: Off-Grid mode
+    - key: 4
+      value: Bypass mode
+    - key: 5
+      value: Charging mode
+    - key: 6
+      value: Fault mode
+  - name: Effective mains voltage
+    rule: 2
+    registers:
+    - 202
+    scale: -0.1
+    uom: V
+  - name: Mains Frequency
+    rule: 2
+    registers:
+    - 203
+    scale: -0.01
+    uom: Hz
+  - name: Average mains power
+    rule: 2
+    registers:
+    - 204
+    scale: -1.0
+    uom: W
+  - name: Affective inverter voltage
+    rule: 2
+    registers:
+    - 205
+    scale: -0.1
+    uom: V
+  - name: Affective inverter current
+    rule: 2
+    registers:
+    - 206
+    scale: -0.1
+    uom: A
+  - name: Inverter frequency
+    rule: 2
+    registers:
+    - 207
+    scale: -0.01
+    uom: Hz
+  - name: Average inverter power
+    rule: 2
+    registers:
+    - 208
+    scale: -1.0
+    uom: W
+  - name: Inverter charging power
+    rule: 2
+    registers:
+    - 209
+    scale: -1.0
+    uom: W
+  - name: Output effective voltage
+    rule: 2
+    registers:
+    - 210
+    scale: -0.1
+    uom: V
+  - name: Output effective Current
+    rule: 2
+    registers:
+    - 211
+    scale: -0.1
+    uom: A
+  - name: Output frequency
+    rule: 2
+    registers:
+    - 212
+    scale: -0.01
+    uom: Hz
+  - name: Output active power
+    rule: 2
+    registers:
+    - 213
+    scale: -1.0
+    uom: W
+  - name: Output apparent power
+    rule: 2
+    registers:
+    - 214
+    scale: -1.0
+    uom: VA
+  - name: Battery average voltage
+    rule: 2
+    registers:
+    - 215
+    scale: -0.1
+    uom: V
+  - name: Battery average Current
+    rule: 2
+    registers:
+    - 216
+    scale: -0.1
+    uom: A
+  - name: Battery average power
+    rule: 2
+    registers:
+    - 217
+    scale: -1.0
+    uom: W
+  - name: PV average voltage
+    rule: 2
+    registers:
+    - 219
+    scale: -0.1
+    uom: V
+  - name: PV average Current
+    rule: 2
+    registers:
+    - 220
+    scale: -0.1
+    uom: A
+  - name: PV average power
+    rule: 2
+    registers:
+    - 223
+    scale: -1.0
+    uom: W
+  - name: PV charging average power
+    rule: 2
+    registers:
+    - 224
+    scale: -1.0
+    uom: W
+  - name: Load percentage
+    rule: 2
+    registers:
+    - 225
+    scale: -1.0
+    uom: '%'
+  - name: DCDC Temperature
+    rule: 2
+    registers:
+    - 226
+    scale: -1.0
+    uom: °C
+  - name: Inverter Temperature
+    rule: 2
+    registers:
+    - 227
+    scale: -1.0
+    uom: °C
+  - name: Battery percentage
+    rule: 1
+    registers:
+    - 229
+    uom: '%'
+  - name: Battery average current
+    rule: 2
+    registers:
+    - 232
+    scale: -0.1
+    uom: A
+  - name: Inverter charging average current
+    rule: 2
+    registers:
+    - 233
+    scale: -0.1
+    uom: A
+  - name: PV charging average current
+    rule: 2
+    registers:
+    - 234
+    scale: -0.1
+    uom: A
+  - name: Output voltage
+    rule: 1
+    registers:
+    - 320
+    scale: 0.1
+    uom: V
+  - name: Output frequency
+    rule: 1
+    registers:
+    - 321
+    scale: 0.01
+    uom: Hz
+  - name: Battery overvoltage protection point
+    rule: 1
+    registers:
+    - 323
+    scale: 0.1
+    uom: V
+  - name: Max charging voltage
+    rule: 1
+    registers:
+    - 324
+    scale: 0.1
+    uom: V
+  - name: Floating charging voltage
+    rule: 1
+    registers:
+    - 325
+    scale: 0.1
+    uom: V
+  - name: Battery discharge recovery point in mains mode
+    rule: 1
+    registers:
+    - 326
+    scale: 0.1
+    uom: V
+  - name: Battery low voltage protection point in mains mode
+    rule: 1
+    registers:
+    - 327
+    scale: 0.1
+    uom: V
+  - name: Battery low voltage protection point in off grid mode
+    rule: 1
+    registers:
+    - 329
+    scale: 0.1
+    uom: V
+  - name: Maximum charging current
+    rule: 1
+    registers:
+    - 332
+    scale: 0.1
+    uom: A
+  - name: Maximum mains charging current
+    rule: 1
+    registers:
+    - 333
+    scale: 0.1
+    uom: A
+  - name: Eq Charging voltage
+    rule: 1
+    registers:
+    - 334
+    scale: 0.1
+    uom: V
+  - name: Exit the fault mode
+    rule: 1
+    registers:
+    - 426
+  - name: Rated Power
+    rule: 1
+    registers:
+    - 643
+    uom: W
+- group: Settings
+  items:
+  - name: Output Mode
+    rule: 1
+    registers:
+    - 300
+    lookup:
+    - key: 0
+      value: Single
+    - key: 1
+      value: Parallel
+    - key: 2
+      value: 3 Phase-P1
+    - key: 3
+      value: 3 Phase-P2
+    - key: 4
+      value: 3 Phase-P3
+    - key: 5
+      value: Split Phase-P1
+    - key: 6
+      value: Split Phase-P2
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Output priority
+    rule: 1
+    registers:
+    - 301
+    lookup:
+    - key: 0
+      value: Utility-PV-Battery
+    - key: 1
+      value: PV-Utility-Battery
+    - key: 2
+      value: PV-Battery-Utility
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Input voltage range
+    rule: 1
+    registers:
+    - 302
+    lookup:
+    - key: 0
+      value: Wide range
+    - key: 1
+      value: Narrow range
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Buzzer mode
+    rule: 1
+    registers:
+    - 303
+    lookup:
+    - key: 0
+      value: Mute in all situations
+    - key: 1
+      value: Sound when the input source is changed or there is a specific warning or fault
+    - key: 2
+      value: Sound when there is a specific warning or fault
+    - key: 3
+      value: Sound when fault occurs
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: LCD backlight
+    rule: 1
+    registers:
+    - 305
+    lookup:
+    - key: 0
+      value: Timed off
+    - key: 1
+      value: Always on
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: LCD automatically returns to the homepage
+    rule: 1
+    registers:
+    - 306
+    lookup:
+    - key: 0
+      value: Do not return automatically;
+    - key: 1
+      value: Automatically return after 1 minute;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Energy saving mode
+    rule: 1
+    registers:
+    - 307
+    lookup:
+    - key: 0
+      value: Energy-saving mode is off;
+    - key: 1
+      value: Energy-saving mode is on;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Overload automatic restart
+    rule: 1
+    registers:
+    - 308
+    lookup:
+    - key: 0
+      value: Overload failure will not restart;
+    - key: 1
+      value: Automatic restart after overload failure;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Over temperature automatic restart
+    rule: 1
+    registers:
+    - 309
+    lookup:
+    - key: 0
+      value: Over temperature failure will not restart;
+    - key: 1
+      value: Automatic restart after over-temperature fault;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Overload transfer to bypass enabled
+    rule: 1
+    registers:
+    - 310
+    lookup:
+    - key: 0
+      value: Disable;
+    - key: 1
+      value: Enable;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Battery Eq mode is enabled
+    rule: 1
+    registers:
+    - 313
+    lookup:
+    - key: 0
+      value: Disable;
+    - key: 1
+      value: Enable;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Battery charging priority
+    rule: 1
+    registers:
+    - 331
+    lookup:
+    - key: 0
+      value: Utility priority;
+    - key: 1
+      value: PV priority;
+    - key: 2
+      value: PV is at the same level as the Utility;
+    - key: 3
+      value: Only PV charging is allowed;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Bat eq time
+    rule: 1
+    registers:
+    - 335
+    uom: min
+    platform: number
+    range:
+      min: 0
+      max: 900
+    code:
+      read: 3
+      write: 6
+  - name: Eq Timeout exit
+    rule: 1
+    registers:
+    - 336
+    uom: min
+    platform: number
+    range:
+      min: 0
+      max: 900
+    code:
+      read: 3
+      write: 6
+  - name: Two Eq charging intervals
+    rule: 1
+    registers:
+    - 337
+    uom: day
+    platform: number
+    range:
+      min: 1
+      max: 90
+    code:
+      read: 3
+      write: 6
+  - name: Turn on mode
+    rule: 1
+    registers:
+    - 406
+    lookup:
+    - key: 0
+      value: Can be turn-on locally or remotely;
+    - key: 1
+      value: Only local turn-on;
+    - key: 2
+      value: Only remote turn-on;
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Remote switch
+    rule: 1
+    registers:
+    - 420
+    lookup:
+    - key: 0
+      value: Remote shutdown
+    - key: 1
+      value: Remote turn-on
+    platform: select
+    code:
+      read: 3
+      write: 6

@@ -353,8 +353,12 @@ class SerialRtu(Transport):
         return _read_rtu_reply(self._recv_exact, slave, pdu)
 
 
-def make_transport(cfg: dict) -> Transport:
-    """cfg: {"type": "rtu_tcp"|"modbus_tcp"|"solarman"|"serial", ...}"""
+def make_transport(cfg: dict, protocol: str | None = None) -> Transport:
+    """cfg: {"type": "rtu_tcp"|"modbus_tcp"|"solarman"|"serial", ...}
+    protocol: set for devices that do not speak Modbus (see protocols.py)."""
+    if protocol and protocol != "modbus":
+        from .protocols import make_protocol_transport
+        return make_protocol_transport(protocol, cfg)
     kind = cfg.get("type", "rtu_tcp")
     common = {k: cfg[k] for k in ("timeout", "retries", "gap") if k in cfg}
     if kind == "rtu_tcp":

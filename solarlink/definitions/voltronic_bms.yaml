@@ -1,0 +1,993 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), voltronic/voltronic_bms_v1.1.holding_registry_map.csv
+#
+info:
+  manufacturer: Voltronic / Felicity
+  model: LIB battery BMS (protocol v1.1)
+  kind: battery
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: Current
+    rule: 1
+    registers:
+    - 0
+    scale: 0.01
+    uom: A
+  - name: Voltage of pack
+    rule: 1
+    registers:
+    - 1
+    scale: 0.01
+    uom: V
+  - name: SOC
+    rule: 1
+    registers:
+    - 2
+    mask: 255
+  - name: SOH
+    rule: 1
+    registers:
+    - 3
+    mask: 255
+  - name: Remain capacity
+    rule: 1
+    registers:
+    - 4
+    scale: 0.01
+    uom: Ah
+  - name: Full capacity
+    rule: 1
+    registers:
+    - 5
+    scale: 0.01
+    uom: Ah
+  - name: Design capacity
+    rule: 1
+    registers:
+    - 6
+    scale: 0.01
+    uom: Ah
+  - name: Battery cycle counts
+    rule: 1
+    registers:
+    - 7
+    uom: Cyc.
+  - name: Warning flag
+    rule: 1
+    registers:
+    - 9
+    flags:
+      0: battery cell overvoltage alarm
+      1: battery cell low voltage alarm
+      2: battery pack overvoltage alarm
+      3: battery pack low voltage alarm
+      4: charging over current alarm
+      5: discharging over current alarm
+      8: charging high temperature alarm
+      9: discharging high temperature alarm
+      10: charging low temperature alarm
+      11: discharging low temperature alarm
+      12: environment high temperature alarm
+      13: environment low temperature alarm
+      14: MOSFET high temperature alarm
+      15: SOC Low alarm
+  - name: Protection flag
+    rule: 1
+    registers:
+    - 10
+    flags:
+      0: battery cell over voltage protection
+      1: battery cell low voltage protection
+      2: battery pack over voltage protection
+      3: battery pack low voltage protection
+      4: charging over current protection
+      5: discharging over current protection
+      6: short circuit protection
+      7: charger overvoltage protection
+      8: charging high temperature protection
+      9: discharging high temperature protection
+      10: charging low temperature protection
+      11: discharging low temperature protection
+      12: MOSFET high temperature protection
+      13: environment high temperature protection
+      14: environment low temperature protection
+      15: reserve
+  - name: Status Fault flag
+    rule: 1
+    registers:
+    - 11
+    flags:
+      0: charging MOSFET fault
+      1: discharging MOSFET fault
+      2: temperature sensor fault
+      3: reserve
+      4: battery cell fault
+      5: front end sampling communication fault
+      6: reserve
+      7: reserve
+      8: state of charge
+      9: state of discharge
+      10: charging MOSFET is ON
+      11: discharging MOSFET is ON
+      12: charging Limiter is ON
+      13: reserve
+      14: charger inversed
+      15: heater is ON
+  - name: Balance status
+    rule: 1
+    registers:
+    - 12
+  - name: Cell 1 Voltage
+    rule: 1
+    registers:
+    - 15
+    scale: 0.001
+    uom: V
+  - name: Cell 2 Voltage
+    rule: 1
+    registers:
+    - 16
+    scale: 0.001
+    uom: V
+  - name: Cell 3 Voltage
+    rule: 1
+    registers:
+    - 17
+    scale: 0.001
+    uom: V
+  - name: Cell 4 Voltage
+    rule: 1
+    registers:
+    - 18
+    scale: 0.001
+    uom: V
+  - name: Cell 5 Voltage
+    rule: 1
+    registers:
+    - 19
+    scale: 0.001
+    uom: V
+  - name: Cell 6 Voltage
+    rule: 1
+    registers:
+    - 20
+    scale: 0.001
+    uom: V
+  - name: Cell 7 Voltage
+    rule: 1
+    registers:
+    - 21
+    scale: 0.001
+    uom: V
+  - name: Cell 8 Voltage
+    rule: 1
+    registers:
+    - 22
+    scale: 0.001
+    uom: V
+  - name: Cell 9 Voltage
+    rule: 1
+    registers:
+    - 23
+    scale: 0.001
+    uom: V
+  - name: Cell 10 Voltage
+    rule: 1
+    registers:
+    - 24
+    scale: 0.001
+    uom: V
+  - name: Cell 11 Voltage
+    rule: 1
+    registers:
+    - 25
+    scale: 0.001
+    uom: V
+  - name: Cell 12 Voltage
+    rule: 1
+    registers:
+    - 26
+    scale: 0.001
+    uom: V
+  - name: Cell 13 Voltage
+    rule: 1
+    registers:
+    - 27
+    scale: 0.001
+    uom: V
+  - name: Cell 14 Voltage
+    rule: 1
+    registers:
+    - 28
+    scale: 0.001
+    uom: V
+  - name: Cell 15 Voltage
+    rule: 1
+    registers:
+    - 29
+    scale: 0.001
+    uom: V
+  - name: Cell 16 Voltage
+    rule: 1
+    registers:
+    - 30
+    scale: 0.001
+    uom: V
+  - name: Cell 1 Temperature
+    rule: 1
+    registers:
+    - 31
+    mask: 15
+    scale: 0.1
+    uom: °C
+  - name: Cell 2 Temperature
+    rule: 1
+    registers:
+    - 31
+    mask: 240
+    shift: 4
+    scale: 0.1
+    uom: °C
+  - name: Cell 3 Temperature
+    rule: 1
+    registers:
+    - 31
+    mask: 3840
+    shift: 8
+    scale: 0.1
+    uom: °C
+  - name: Cell 4 Temperature
+    rule: 1
+    registers:
+    - 31
+    mask: 61440
+    shift: 12
+    scale: 0.1
+    uom: °C
+  - name: Cell 5 Temperature
+    rule: 1
+    registers:
+    - 32
+    mask: 15
+    scale: 0.1
+    uom: °C
+  - name: Cell 6 Temperature
+    rule: 1
+    registers:
+    - 32
+    mask: 240
+    shift: 4
+    scale: 0.1
+    uom: °C
+  - name: Cell 7 Temperature
+    rule: 1
+    registers:
+    - 32
+    mask: 3840
+    shift: 8
+    scale: 0.1
+    uom: °C
+  - name: Cell 8 Temperature
+    rule: 1
+    registers:
+    - 32
+    mask: 61440
+    shift: 12
+    scale: 0.1
+    uom: °C
+  - name: Cell 9 Temperature
+    rule: 1
+    registers:
+    - 33
+    mask: 15
+    scale: 0.1
+    uom: °C
+  - name: Cell 10 Temperature
+    rule: 1
+    registers:
+    - 33
+    mask: 240
+    shift: 4
+    scale: 0.1
+    uom: °C
+  - name: Cell 11 Temperature
+    rule: 1
+    registers:
+    - 33
+    mask: 3840
+    shift: 8
+    scale: 0.1
+    uom: °C
+  - name: Cell 12 Temperature
+    rule: 1
+    registers:
+    - 33
+    mask: 61440
+    shift: 12
+    scale: 0.1
+    uom: °C
+  - name: Cell 13 Temperature
+    rule: 1
+    registers:
+    - 34
+    mask: 15
+    scale: 0.1
+    uom: °C
+  - name: Cell 14 Temperature
+    rule: 1
+    registers:
+    - 34
+    mask: 240
+    shift: 4
+    scale: 0.1
+    uom: °C
+  - name: Cell 15 Temperature
+    rule: 1
+    registers:
+    - 34
+    mask: 3840
+    shift: 8
+    scale: 0.1
+    uom: °C
+  - name: Cell 16 Temperature
+    rule: 1
+    registers:
+    - 34
+    mask: 61440
+    shift: 12
+    scale: 0.1
+    uom: °C
+  - name: MOSFET temperature
+    rule: 1
+    registers:
+    - 35
+    scale: 0.1
+    uom: °C
+  - name: Environment temperature
+    rule: 1
+    registers:
+    - 36
+    scale: 0.1
+    uom: °C
+  - name: Cumulative discharging AH
+    rule: 3
+    registers:
+    - 41
+    - 40
+    scale: 0.01
+    uom: Ah
+  - name: Cumulative discharging KWH
+    rule: 3
+    registers:
+    - 43
+    - 42
+    uom: WH
+  - name: Year
+    rule: 1
+    registers:
+    - 56
+    mask: 255
+  - name: Month
+    rule: 1
+    registers:
+    - 56
+    mask: 65280
+    shift: 8
+  - name: Day
+    rule: 1
+    registers:
+    - 57
+    mask: 255
+  - name: Hour
+    rule: 1
+    registers:
+    - 57
+    mask: 65280
+    shift: 8
+  - name: Minute
+    rule: 1
+    registers:
+    - 58
+    mask: 255
+  - name: Second
+    rule: 1
+    registers:
+    - 58
+    mask: 65280
+    shift: 8
+  - name: Pack OV alarm
+    rule: 1
+    registers:
+    - 60
+    scale: 0.001
+    uom: V
+  - name: Pack OV protection
+    rule: 1
+    registers:
+    - 61
+    scale: 0.001
+    uom: V
+  - name: Pack OV release protection
+    rule: 1
+    registers:
+    - 62
+    scale: 0.001
+    uom: V
+  - name: Pack OV protection delay time
+    rule: 1
+    registers:
+    - 63
+    scale: 0.1
+    uom: s
+  - name: Cell OV alarm
+    rule: 1
+    registers:
+    - 64
+    scale: 0.001
+    uom: V
+  - name: Cell OV protection
+    rule: 1
+    registers:
+    - 65
+    scale: 0.001
+    uom: V
+  - name: Cell OV release protection
+    rule: 1
+    registers:
+    - 66
+    scale: 0.001
+    uom: V
+  - name: Cell OV protection delay time
+    rule: 1
+    registers:
+    - 67
+    scale: 0.1
+    uom: s
+  - name: Pack UV alarm
+    rule: 1
+    registers:
+    - 68
+    scale: 0.001
+    uom: V
+  - name: Pack UV protection
+    rule: 1
+    registers:
+    - 69
+    scale: 0.001
+    uom: V
+  - name: Pack UV release protection
+    rule: 1
+    registers:
+    - 70
+    scale: 0.001
+    uom: V
+  - name: Pack UV protection delay time
+    rule: 1
+    registers:
+    - 71
+    scale: 0.1
+    uom: s
+  - name: Cell UV alarm
+    rule: 1
+    registers:
+    - 72
+    scale: 0.001
+    uom: V
+  - name: Cell UV protection
+    rule: 1
+    registers:
+    - 73
+    scale: 0.001
+    uom: V
+  - name: Cell UV release protection
+    rule: 1
+    registers:
+    - 74
+    scale: 0.001
+    uom: V
+  - name: Cell UV protection delay time
+    rule: 1
+    registers:
+    - 75
+    scale: 0.1
+    uom: s
+  - name: Charging OC alarm
+    rule: 1
+    registers:
+    - 76
+    uom: A
+  - name: Charging OC protection
+    rule: 1
+    registers:
+    - 77
+    uom: A
+  - name: Charging OC protection delay time
+    rule: 1
+    registers:
+    - 78
+    scale: 0.1
+    uom: s
+  - name: Discharging OC alarm
+    rule: 1
+    registers:
+    - 79
+    uom: A
+  - name: Discharging OC protection
+    rule: 1
+    registers:
+    - 80
+    uom: A
+  - name: Discharging OC protection delay time
+    rule: 1
+    registers:
+    - 81
+    scale: 0.1
+    uom: s
+  - name: Discharging OC-2 protection
+    rule: 1
+    registers:
+    - 82
+    uom: A
+  - name: Discharging OC-2 protection delay time
+    rule: 1
+    registers:
+    - 83
+    scale: 0.025
+    uom: s
+  - name: Charging OT alarm
+    rule: 2
+    registers:
+    - 84
+    scale: 0.1
+    uom: '?'
+  - name: Charging OT protection
+    rule: 2
+    registers:
+    - 85
+    scale: 0.1
+    uom: '?'
+  - name: Charging OT release protection
+    rule: 2
+    registers:
+    - 86
+    scale: 0.1
+    uom: '?'
+  - name: Discharging OT alarm
+    rule: 2
+    registers:
+    - 87
+    scale: 0.1
+    uom: '?'
+  - name: Discharging OT protection
+    rule: 2
+    registers:
+    - 88
+    scale: 0.1
+    uom: '?'
+  - name: Discharging OT release protection
+    rule: 2
+    registers:
+    - 89
+    scale: 0.1
+    uom: '?'
+  - name: Charging UT alarm
+    rule: 2
+    registers:
+    - 90
+    scale: 0.1
+    uom: '?'
+  - name: Charging UT protection
+    rule: 2
+    registers:
+    - 91
+    scale: 0.1
+    uom: '?'
+  - name: Charging UT release protection
+    rule: 2
+    registers:
+    - 92
+    scale: 0.1
+    uom: '?'
+  - name: Discharging UT alarm
+    rule: 2
+    registers:
+    - 93
+    scale: 0.1
+    uom: '?'
+  - name: Discharging UT protection
+    rule: 2
+    registers:
+    - 94
+    scale: 0.1
+    uom: '?'
+  - name: Discharging UT release protection
+    rule: 2
+    registers:
+    - 95
+    scale: 0.1
+    uom: '?'
+  - name: MOSFET OT alarm
+    rule: 2
+    registers:
+    - 96
+    scale: 0.1
+    uom: '?'
+  - name: MOSFET OT protection
+    rule: 2
+    registers:
+    - 97
+    scale: 0.1
+    uom: '?'
+  - name: MOSFET OT release protection
+    rule: 2
+    registers:
+    - 98
+    scale: 0.1
+    uom: '?'
+  - name: Environment OT alarm
+    rule: 2
+    registers:
+    - 99
+    scale: 0.1
+    uom: '?'
+  - name: Environment OT protection
+    rule: 2
+    registers:
+    - 100
+    scale: 0.1
+    uom: '?'
+  - name: Environment OT release protection
+    rule: 2
+    registers:
+    - 101
+    scale: 0.1
+    uom: '?'
+  - name: Environment UT alarm
+    rule: 2
+    registers:
+    - 102
+    scale: 0.1
+    uom: '?'
+  - name: Environment UT protection
+    rule: 2
+    registers:
+    - 103
+    scale: 0.1
+    uom: '?'
+  - name: Environment UT release protection
+    rule: 2
+    registers:
+    - 104
+    scale: 0.1
+    uom: '?'
+  - name: Balance start cell voltage
+    rule: 1
+    registers:
+    - 105
+    scale: 0.001
+    uom: V
+  - name: Balance start delta voltage
+    rule: 1
+    registers:
+    - 106
+    scale: 0.001
+    uom: V
+  - name: Pack full-charge voltage
+    rule: 1
+    registers:
+    - 107
+    scale: 0.001
+    uom: V
+  - name: Pack full-charge current
+    rule: 1
+    registers:
+    - 108
+    scale: 0.001
+    uom: A
+  - name: Cell sleep voltage
+    rule: 1
+    registers:
+    - 109
+    scale: 0.001
+    uom: V
+  - name: Cell sleep delay time
+    rule: 1
+    registers:
+    - 110
+    uom: min
+  - name: Short circuit protect delay time
+    rule: 1
+    registers:
+    - 111
+    scale: 25.0
+    uom: uS
+  - name: SOC alarm threshold
+    rule: 1
+    registers:
+    - 112
+  - name: Charging OC-2 protection
+    rule: 1
+    registers:
+    - 113
+    uom: A
+  - name: Charging OC-2 protection delay time
+    rule: 1
+    registers:
+    - 114
+    scale: 0.025
+    uom: s
+  - name: Version information
+    rule: 5
+    registers:
+    - 150
+    - 151
+    - 152
+    - 153
+    - 154
+    - 155
+    - 156
+    - 157
+    - 158
+    - 159
+  - name: Model SN
+    rule: 5
+    registers:
+    - 160
+    - 161
+    - 162
+    - 163
+    - 164
+    - 165
+    - 166
+    - 167
+    - 168
+    - 169
+  - name: PACK SN
+    rule: 5
+    registers:
+    - 170
+    - 171
+    - 172
+    - 173
+    - 174
+    - 175
+    - 176
+    - 177
+    - 178
+    - 179
+  - name: LOG read control
+    rule: 1
+    registers:
+    - 200
+  - name: Year
+    rule: 1
+    registers:
+    - 201
+    mask: 255
+  - name: Month
+    rule: 1
+    registers:
+    - 201
+    mask: 65280
+    shift: 8
+  - name: Day
+    rule: 1
+    registers:
+    - 202
+    mask: 255
+  - name: Hour
+    rule: 1
+    registers:
+    - 202
+    mask: 65280
+    shift: 8
+  - name: Minute
+    rule: 1
+    registers:
+    - 203
+    mask: 255
+  - name: Second
+    rule: 1
+    registers:
+    - 203
+    mask: 65280
+    shift: 8
+  - name: Current
+    rule: 2
+    registers:
+    - 204
+  - name: Voltage of pack
+    rule: 1
+    registers:
+    - 205
+  - name: Remain capacity
+    rule: 1
+    registers:
+    - 206
+  - name: Full capacity
+    rule: 1
+    registers:
+    - 207
+  - name: Cell voltage 1
+    rule: 1
+    registers:
+    - 208
+  - name: Cell voltage 2
+    rule: 1
+    registers:
+    - 209
+  - name: Cell voltage 3
+    rule: 1
+    registers:
+    - 210
+  - name: Cell voltage 4
+    rule: 1
+    registers:
+    - 211
+  - name: Cell voltage 5
+    rule: 1
+    registers:
+    - 212
+  - name: Cell voltage 6
+    rule: 1
+    registers:
+    - 213
+  - name: Cell voltage 7
+    rule: 1
+    registers:
+    - 214
+  - name: Cell voltage 8
+    rule: 1
+    registers:
+    - 215
+  - name: Cell voltage 9
+    rule: 1
+    registers:
+    - 216
+  - name: Cell voltage 10
+    rule: 1
+    registers:
+    - 217
+  - name: Cell voltage 11
+    rule: 1
+    registers:
+    - 218
+  - name: Cell voltage 12
+    rule: 1
+    registers:
+    - 219
+  - name: Cell voltage 13
+    rule: 1
+    registers:
+    - 220
+  - name: Cell voltage 14
+    rule: 1
+    registers:
+    - 221
+  - name: Cell voltage 15
+    rule: 1
+    registers:
+    - 222
+  - name: Cell voltage 16
+    rule: 1
+    registers:
+    - 223
+  - name: Cell temperature 1
+    rule: 1
+    registers:
+    - 224
+    mask: 15
+  - name: Cell temperature 2
+    rule: 1
+    registers:
+    - 224
+    mask: 240
+    shift: 4
+  - name: Cell temperature 3
+    rule: 1
+    registers:
+    - 224
+    mask: 3840
+    shift: 8
+  - name: Cell temperature 4
+    rule: 1
+    registers:
+    - 224
+    mask: 61440
+    shift: 12
+  - name: Cell temperature 5
+    rule: 1
+    registers:
+    - 225
+    mask: 15
+  - name: Cell temperature 6
+    rule: 1
+    registers:
+    - 225
+    mask: 240
+    shift: 4
+  - name: Cell temperature 7
+    rule: 1
+    registers:
+    - 225
+    mask: 3840
+    shift: 8
+  - name: Cell temperature 8
+    rule: 1
+    registers:
+    - 225
+    mask: 61440
+    shift: 12
+  - name: Cell temperature 9
+    rule: 1
+    registers:
+    - 226
+    mask: 15
+  - name: Cell temperature 10
+    rule: 1
+    registers:
+    - 226
+    mask: 240
+    shift: 4
+  - name: Cell temperature 11
+    rule: 1
+    registers:
+    - 226
+    mask: 3840
+    shift: 8
+  - name: Cell temperature 12
+    rule: 1
+    registers:
+    - 226
+    mask: 61440
+    shift: 12
+  - name: Cell temperature 13
+    rule: 1
+    registers:
+    - 227
+    mask: 15
+  - name: Cell temperature 14
+    rule: 1
+    registers:
+    - 227
+    mask: 240
+    shift: 4
+  - name: Cell temperature 15
+    rule: 1
+    registers:
+    - 227
+    mask: 3840
+    shift: 8
+  - name: Cell temperature 16
+    rule: 1
+    registers:
+    - 227
+    mask: 61440
+    shift: 12
+  - name: MOSFET temperature
+    rule: 1
+    registers:
+    - 228
+  - name: Environment temperature
+    rule: 1
+    registers:
+    - 229
+  - name: Battery cycle counts
+    rule: 1
+    registers:
+    - 230
+  - name: Warning flag
+    rule: 1
+    registers:
+    - 231
+  - name: Protection flag
+    rule: 1
+    registers:
+    - 232
+  - name: Status Fault flag
+    rule: 1
+    registers:
+    - 233

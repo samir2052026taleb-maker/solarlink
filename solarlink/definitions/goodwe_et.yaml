@@ -1,0 +1,1351 @@
+# Converted by tools/convert_goodwe.py from marcelblijleven/goodwe et.py (MIT)
+# RS485 Modbus RTU, address 247, 9600 8N1. Holding registers (function 0x03).
+#
+info:
+  manufacturer: GoodWe
+  model: ET / EH / BT / BH hybrid
+  default_slave: 247
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Inverter
+  items:
+  - name: PV1 Voltage
+    rule: 1
+    registers:
+    - 35103
+    scale: 0.1
+    uom: V
+  - name: PV1 Current
+    rule: 1
+    registers:
+    - 35104
+    scale: 0.1
+    uom: A
+  - name: PV1 Power
+    rule: 3
+    registers:
+    - 35106
+    - 35105
+    uom: W
+  - name: PV2 Voltage
+    rule: 1
+    registers:
+    - 35107
+    scale: 0.1
+    uom: V
+  - name: PV2 Current
+    rule: 1
+    registers:
+    - 35108
+    scale: 0.1
+    uom: A
+  - name: PV2 Power
+    rule: 3
+    registers:
+    - 35110
+    - 35109
+    uom: W
+  - name: PV3 Voltage
+    rule: 1
+    registers:
+    - 35111
+    scale: 0.1
+    uom: V
+  - name: PV3 Current
+    rule: 1
+    registers:
+    - 35112
+    scale: 0.1
+    uom: A
+  - name: PV3 Power
+    rule: 3
+    registers:
+    - 35114
+    - 35113
+    uom: W
+  - name: PV4 Voltage
+    rule: 1
+    registers:
+    - 35115
+    scale: 0.1
+    uom: V
+  - name: PV4 Current
+    rule: 1
+    registers:
+    - 35116
+    scale: 0.1
+    uom: A
+  - name: PV4 Power
+    rule: 3
+    registers:
+    - 35118
+    - 35117
+    uom: W
+  - name: On-grid L1 Voltage
+    rule: 1
+    registers:
+    - 35121
+    scale: 0.1
+    uom: V
+  - name: On-grid L1 Current
+    rule: 1
+    registers:
+    - 35122
+    scale: 0.1
+    uom: A
+  - name: On-grid L1 Frequency
+    rule: 2
+    registers:
+    - 35123
+    scale: 0.01
+    uom: Hz
+  - name: On-grid L1 Power
+    rule: 2
+    registers:
+    - 35125
+    uom: W
+  - name: On-grid L2 Voltage
+    rule: 1
+    registers:
+    - 35126
+    scale: 0.1
+    uom: V
+  - name: On-grid L2 Current
+    rule: 1
+    registers:
+    - 35127
+    scale: 0.1
+    uom: A
+  - name: On-grid L2 Frequency
+    rule: 2
+    registers:
+    - 35128
+    scale: 0.01
+    uom: Hz
+  - name: On-grid L2 Power
+    rule: 2
+    registers:
+    - 35130
+    uom: W
+  - name: On-grid L3 Voltage
+    rule: 1
+    registers:
+    - 35131
+    scale: 0.1
+    uom: V
+  - name: On-grid L3 Current
+    rule: 1
+    registers:
+    - 35132
+    scale: 0.1
+    uom: A
+  - name: On-grid L3 Frequency
+    rule: 2
+    registers:
+    - 35133
+    scale: 0.01
+    uom: Hz
+  - name: On-grid L3 Power
+    rule: 2
+    registers:
+    - 35135
+    uom: W
+  - name: Grid Mode code
+    rule: 1
+    registers:
+    - 35136
+  - name: Grid Mode
+    rule: 1
+    registers:
+    - 35136
+    lookup:
+    - key: 0
+      value: Not connected to grid
+    - key: 1
+      value: Connected to grid
+    - key: 2
+      value: Fault
+  - name: Total Power
+    rule: 2
+    registers:
+    - 35138
+    uom: W
+  - name: Active Power
+    rule: 2
+    registers:
+    - 35140
+    uom: W
+  - name: Reactive Power
+    rule: 2
+    registers:
+    - 35142
+    uom: var
+  - name: Apparent Power
+    rule: 2
+    registers:
+    - 35144
+    uom: VA
+  - name: Back-up L1 Voltage
+    rule: 1
+    registers:
+    - 35145
+    scale: 0.1
+    uom: V
+  - name: Back-up L1 Current
+    rule: 1
+    registers:
+    - 35146
+    scale: 0.1
+    uom: A
+  - name: Back-up L1 Frequency
+    rule: 2
+    registers:
+    - 35147
+    scale: 0.01
+    uom: Hz
+  - name: Load Mode L1
+    rule: 1
+    registers:
+    - 35148
+  - name: Back-up L1 Power
+    rule: 2
+    registers:
+    - 35150
+    uom: W
+  - name: Back-up L2 Voltage
+    rule: 1
+    registers:
+    - 35151
+    scale: 0.1
+    uom: V
+  - name: Back-up L2 Current
+    rule: 1
+    registers:
+    - 35152
+    scale: 0.1
+    uom: A
+  - name: Back-up L2 Frequency
+    rule: 2
+    registers:
+    - 35153
+    scale: 0.01
+    uom: Hz
+  - name: Load Mode L2
+    rule: 1
+    registers:
+    - 35154
+  - name: Back-up L2 Power
+    rule: 2
+    registers:
+    - 35156
+    uom: W
+  - name: Back-up L3 Voltage
+    rule: 1
+    registers:
+    - 35157
+    scale: 0.1
+    uom: V
+  - name: Back-up L3 Current
+    rule: 1
+    registers:
+    - 35158
+    scale: 0.1
+    uom: A
+  - name: Back-up L3 Frequency
+    rule: 2
+    registers:
+    - 35159
+    scale: 0.01
+    uom: Hz
+  - name: Load Mode L3
+    rule: 1
+    registers:
+    - 35160
+  - name: Back-up L3 Power
+    rule: 2
+    registers:
+    - 35162
+    uom: W
+  - name: Load L1
+    rule: 2
+    registers:
+    - 35164
+    uom: W
+  - name: Load L2
+    rule: 2
+    registers:
+    - 35166
+    uom: W
+  - name: Load L3
+    rule: 2
+    registers:
+    - 35168
+    uom: W
+  - name: Back-up Load
+    rule: 2
+    registers:
+    - 35170
+    uom: W
+  - name: Load
+    rule: 2
+    registers:
+    - 35172
+    uom: W
+  - name: Ups Load
+    rule: 1
+    registers:
+    - 35173
+    uom: '%'
+  - name: Inverter Temperature (Air)
+    rule: 2
+    registers:
+    - 35174
+    scale: 0.1
+    uom: °C
+  - name: Inverter Temperature (Module)
+    rule: 2
+    registers:
+    - 35175
+    scale: 0.1
+    uom: °C
+  - name: Inverter Temperature (Radiator)
+    rule: 2
+    registers:
+    - 35176
+    scale: 0.1
+    uom: °C
+  - name: Function Bit
+    rule: 1
+    registers:
+    - 35177
+  - name: Bus Voltage
+    rule: 1
+    registers:
+    - 35178
+    scale: 0.1
+    uom: V
+  - name: NBus Voltage
+    rule: 1
+    registers:
+    - 35179
+    scale: 0.1
+    uom: V
+  - name: Battery Voltage
+    rule: 1
+    registers:
+    - 35180
+    scale: 0.1
+    uom: V
+  - name: Battery Current
+    rule: 2
+    registers:
+    - 35181
+    scale: 0.1
+    uom: A
+  - name: Battery Power
+    rule: 4
+    registers:
+    - 35183
+    - 35182
+    uom: W
+  - name: Battery Mode code
+    rule: 1
+    registers:
+    - 35184
+  - name: Battery Mode
+    rule: 1
+    registers:
+    - 35184
+    lookup:
+    - key: 0
+      value: No battery
+    - key: 1
+      value: Standby
+    - key: 2
+      value: Discharge
+    - key: 3
+      value: Charge
+    - key: 4
+      value: To be charged
+    - key: 5
+      value: To be discharged
+  - name: Warning code
+    rule: 1
+    registers:
+    - 35185
+  - name: Safety Country code
+    rule: 1
+    registers:
+    - 35186
+  - name: Safety Country
+    rule: 1
+    registers:
+    - 35186
+    lookup:
+    - key: 0
+      value: IT CEI 0-21
+    - key: 1
+      value: CZ-A1
+    - key: 2
+      value: DE LV with PV
+    - key: 3
+      value: ES-A
+    - key: 4
+      value: GR
+    - key: 5
+      value: DK2
+    - key: 6
+      value: BE
+    - key: 7
+      value: RO-A
+    - key: 8
+      value: GB G98
+    - key: 9
+      value: Australia A
+    - key: 10
+      value: FR mainland
+    - key: 11
+      value: China
+    - key: 12
+      value: 60Hz 230Vac Default
+    - key: 13
+      value: PL LV
+    - key: 14
+      value: South Africa
+    - key: 16
+      value: Brazil 220Vac
+    - key: 17
+      value: Thailand MEA
+    - key: 18
+      value: Thailand PEA
+    - key: 19
+      value: Mauritius
+    - key: 20
+      value: NL-A
+    - key: 21
+      value: G98/NI
+    - key: 22
+      value: China Higher
+    - key: 23
+      value: FR island 50Hz
+    - key: 24
+      value: FR island 60Hz
+    - key: 25
+      value: Australia Ergon
+    - key: 26
+      value: Australia Energex
+    - key: 27
+      value: NL 16/20A
+    - key: 28
+      value: Korea
+    - key: 29
+      value: China Utility
+    - key: 30
+      value: AT-A
+    - key: 31
+      value: India
+    - key: 32
+      value: 50Hz 230Vac Default
+    - key: 33
+      value: Warehouse
+    - key: 34
+      value: Philippines
+    - key: 35
+      value: IE-16/25A
+    - key: 36
+      value: Taiwan
+    - key: 37
+      value: BG
+    - key: 38
+      value: Barbados
+    - key: 39
+      value: China Highest
+    - key: 40
+      value: GB G99-A
+    - key: 41
+      value: SE LV
+    - key: 42
+      value: Chile BT
+    - key: 43
+      value: Brazil 127Vac
+    - key: 44
+      value: Newzealand
+    - key: 45
+      value: IEEE1547 208Vac
+    - key: 46
+      value: IEEE1547 220Vac
+    - key: 47
+      value: IEEE1547 240Vac
+    - key: 48
+      value: 60Hz 127Vac Default
+    - key: 49
+      value: 50Hz 127Vac Default
+    - key: 50
+      value: Australia WAPN
+    - key: 51
+      value: Australia MicroGrid
+    - key: 52
+      value: JP 50Hz
+    - key: 53
+      value: JP 60Hz
+    - key: 54
+      value: India Higher
+    - key: 55
+      value: DEWA LV
+    - key: 56
+      value: DEWA MV
+    - key: 57
+      value: SK
+    - key: 58
+      value: NZ GreenGrid
+    - key: 59
+      value: HU
+    - key: 60
+      value: Sri Lanka
+    - key: 61
+      value: ES island
+    - key: 62
+      value: Ergon30K
+    - key: 63
+      value: Energex30K
+    - key: 64
+      value: IEEE1547 230/400Vac
+    - key: 65
+      value: IEC61727 60Hz
+    - key: 66
+      value: CH
+    - key: 67
+      value: IT CEI 0-16
+    - key: 68
+      value: Australia Horizon
+    - key: 69
+      value: CY
+    - key: 70
+      value: Australia SAPN
+    - key: 71
+      value: Australia Ausgrid
+    - key: 72
+      value: Australia Essential
+    - key: 73
+      value: Australia Victoria
+    - key: 74
+      value: Hong Kong
+    - key: 75
+      value: PL MV
+    - key: 76
+      value: NL-B
+    - key: 77
+      value: SE MV
+    - key: 78
+      value: DE MV
+    - key: 79
+      value: DE LV without PV
+    - key: 80
+      value: ES-D
+    - key: 81
+      value: Australia Endeavour
+    - key: 82
+      value: Argentina
+    - key: 83
+      value: Israel LV
+    - key: 84
+      value: IEC61727 50Hz
+    - key: 85
+      value: Australia B
+    - key: 86
+      value: Australia C
+    - key: 87
+      value: Chile MT-A
+    - key: 88
+      value: Chile MT-B
+    - key: 89
+      value: Vietnam
+    - key: 90
+      value: reserve14
+    - key: 91
+      value: Israel-HV
+    - key: 93
+      value: NewZealand:2015
+    - key: 94
+      value: RO-D
+    - key: 96
+      value: US 208Vac Default
+    - key: 97
+      value: US 240Vac Default
+    - key: 98
+      value: US CA 208Vac
+    - key: 99
+      value: US CA 240Vac
+    - key: 100
+      value: cUSA_208VacCA_SDGE
+    - key: 101
+      value: cUSA_240VacCA_SDGE
+    - key: 102
+      value: cUSA_208VacCA_PGE
+    - key: 103
+      value: cUSA_240VacCA_PGE
+    - key: 104
+      value: US HI 208Vac
+    - key: 105
+      value: US HI 240Vac
+    - key: 106
+      value: USA_208VacHECO_14HM
+    - key: 107
+      value: USA_240VacHECO_14HM
+    - key: 108
+      value: US 480Vac
+    - key: 109
+      value: US CA 480Vac
+    - key: 110
+      value: US HI 480Vac
+    - key: 111
+      value: US Kauai 208Vac
+    - key: 112
+      value: US Kauai 240Vac
+    - key: 113
+      value: US Kauai 480Vac
+    - key: 114
+      value: US ISO-NE 208Vac
+    - key: 115
+      value: US ISO-NE 240Vac
+    - key: 116
+      value: US ISO-NE 480Vac
+    - key: 118
+      value: PR 208Vac
+    - key: 119
+      value: PR 240Vac
+    - key: 120
+      value: PR 480Vac
+    - key: 128
+      value: Poland_B
+    - key: 129
+      value: EE
+    - key: 135
+      value: CZ-A2
+    - key: 136
+      value: CZ-B1
+    - key: 146
+      value: Brazil 208Vac
+    - key: 147
+      value: Brazil 230Vac
+    - key: 148
+      value: Brazil 240Vac
+    - key: 149
+      value: Brazil 254Vac
+  - name: Work Mode code
+    rule: 1
+    registers:
+    - 35187
+  - name: Work Mode
+    rule: 1
+    registers:
+    - 35187
+    lookup:
+    - key: 0
+      value: Wait Mode
+    - key: 1
+      value: Normal (On-Grid)
+    - key: 2
+      value: Normal (Off-Grid)
+    - key: 3
+      value: Fault Mode
+    - key: 4
+      value: Flash Mode
+    - key: 5
+      value: Check Mode
+  - name: Operation Mode code
+    rule: 1
+    registers:
+    - 35188
+  - name: Error Codes
+    rule: 3
+    registers:
+    - 35190
+    - 35189
+  - name: Total PV Generation
+    rule: 3
+    registers:
+    - 35192
+    - 35191
+    scale: 0.1
+    uom: kWh
+  - name: Today's PV Generation
+    rule: 3
+    registers:
+    - 35194
+    - 35193
+    scale: 0.1
+    uom: kWh
+  - name: Total Energy (export)
+    rule: 3
+    registers:
+    - 35196
+    - 35195
+    scale: 0.1
+    uom: kWh
+  - name: Hours Total
+    rule: 3
+    registers:
+    - 35198
+    - 35197
+    uom: h
+  - name: Today Energy (export)
+    rule: 1
+    registers:
+    - 35199
+    scale: 0.1
+    uom: kWh
+  - name: Total Energy (import)
+    rule: 3
+    registers:
+    - 35201
+    - 35200
+    scale: 0.1
+    uom: kWh
+  - name: Today Energy (import)
+    rule: 1
+    registers:
+    - 35202
+    scale: 0.1
+    uom: kWh
+  - name: Total Load
+    rule: 3
+    registers:
+    - 35204
+    - 35203
+    scale: 0.1
+    uom: kWh
+  - name: Today Load
+    rule: 1
+    registers:
+    - 35205
+    scale: 0.1
+    uom: kWh
+  - name: Total Battery Charge
+    rule: 3
+    registers:
+    - 35207
+    - 35206
+    scale: 0.1
+    uom: kWh
+  - name: Today Battery Charge
+    rule: 1
+    registers:
+    - 35208
+    scale: 0.1
+    uom: kWh
+  - name: Total Battery Discharge
+    rule: 3
+    registers:
+    - 35210
+    - 35209
+    scale: 0.1
+    uom: kWh
+  - name: Today Battery Discharge
+    rule: 1
+    registers:
+    - 35211
+    scale: 0.1
+    uom: kWh
+  - name: Diag Status Code
+    rule: 3
+    registers:
+    - 35221
+    - 35220
+- group: Battery
+  items:
+  - name: Battery BMS
+    rule: 1
+    registers:
+    - 37000
+  - name: Battery Index
+    rule: 1
+    registers:
+    - 37001
+  - name: Battery Status
+    rule: 1
+    registers:
+    - 37002
+  - name: Battery Temperature
+    rule: 2
+    registers:
+    - 37003
+    scale: 0.1
+    uom: °C
+  - name: Battery Charge Limit
+    rule: 1
+    registers:
+    - 37004
+    uom: A
+  - name: Battery Discharge Limit
+    rule: 1
+    registers:
+    - 37005
+    uom: A
+  - name: Battery Error L
+    rule: 1
+    registers:
+    - 37006
+  - name: Battery State of Charge
+    rule: 1
+    registers:
+    - 37007
+    uom: '%'
+  - name: Battery State of Health
+    rule: 1
+    registers:
+    - 37008
+    uom: '%'
+  - name: Battery Modules
+    rule: 1
+    registers:
+    - 37009
+  - name: Battery Warning L
+    rule: 1
+    registers:
+    - 37010
+  - name: Battery Protocol
+    rule: 1
+    registers:
+    - 37011
+  - name: Battery Error H
+    rule: 1
+    registers:
+    - 37012
+  - name: Battery Warning H
+    rule: 1
+    registers:
+    - 37013
+  - name: Battery Software Version
+    rule: 1
+    registers:
+    - 37014
+  - name: Battery Hardware Version
+    rule: 1
+    registers:
+    - 37015
+  - name: Battery Max Cell Temperature ID
+    rule: 1
+    registers:
+    - 37016
+  - name: Battery Min Cell Temperature ID
+    rule: 1
+    registers:
+    - 37017
+  - name: Battery Max Cell Voltage ID
+    rule: 1
+    registers:
+    - 37018
+  - name: Battery Min Cell Voltage ID
+    rule: 1
+    registers:
+    - 37019
+  - name: Battery Max Cell Temperature
+    rule: 2
+    registers:
+    - 37020
+    scale: 0.1
+    uom: °C
+  - name: Battery Min Cell Temperature
+    rule: 2
+    registers:
+    - 37021
+    scale: 0.1
+    uom: °C
+  - name: Battery Max Cell Voltage
+    rule: 1
+    registers:
+    - 37022
+    scale: 0.001
+    uom: V
+  - name: Battery Min Cell Voltage
+    rule: 1
+    registers:
+    - 37023
+    scale: 0.001
+    uom: V
+- group: Meter
+  items:
+  - name: Commode
+    rule: 1
+    registers:
+    - 36000
+  - name: RSSI
+    rule: 1
+    registers:
+    - 36001
+  - name: Manufacture Code
+    rule: 1
+    registers:
+    - 36002
+  - name: Meter Test Status
+    rule: 1
+    registers:
+    - 36003
+  - name: Meter Communication Status
+    rule: 1
+    registers:
+    - 36004
+  - name: Active Power L1
+    rule: 2
+    registers:
+    - 36005
+    uom: W
+  - name: Active Power L2
+    rule: 2
+    registers:
+    - 36006
+    uom: W
+  - name: Active Power L3
+    rule: 2
+    registers:
+    - 36007
+    uom: W
+  - name: Active Power Total
+    rule: 2
+    registers:
+    - 36008
+    uom: W
+  - name: Reactive Power Total
+    rule: 2
+    registers:
+    - 36009
+    uom: var
+  - name: Meter Frequency
+    rule: 2
+    registers:
+    - 36014
+    scale: 0.01
+    uom: Hz
+  - name: Meter Active Power L1
+    rule: 4
+    registers:
+    - 36020
+    - 36019
+    uom: W
+  - name: Meter Active Power L2
+    rule: 4
+    registers:
+    - 36022
+    - 36021
+    uom: W
+  - name: Meter Active Power L3
+    rule: 4
+    registers:
+    - 36024
+    - 36023
+    uom: W
+  - name: Meter Active Power Total
+    rule: 4
+    registers:
+    - 36026
+    - 36025
+    uom: W
+  - name: Meter Reactive Power L1
+    rule: 4
+    registers:
+    - 36028
+    - 36027
+    uom: var
+  - name: Meter Reactive Power L2
+    rule: 4
+    registers:
+    - 36030
+    - 36029
+    uom: var
+  - name: Meter Reactive Power L3
+    rule: 4
+    registers:
+    - 36032
+    - 36031
+    uom: var
+  - name: Meter Reactive Power Total
+    rule: 4
+    registers:
+    - 36034
+    - 36033
+    uom: var
+  - name: Meter Apparent Power L1
+    rule: 4
+    registers:
+    - 36036
+    - 36035
+    uom: VA
+  - name: Meter Apparent Power L2
+    rule: 4
+    registers:
+    - 36038
+    - 36037
+    uom: VA
+  - name: Meter Apparent Power L3
+    rule: 4
+    registers:
+    - 36040
+    - 36039
+    uom: VA
+  - name: Meter Apparent Power Total
+    rule: 4
+    registers:
+    - 36042
+    - 36041
+    uom: VA
+  - name: Meter Type
+    rule: 1
+    registers:
+    - 36043
+  - name: Meter Software Version
+    rule: 1
+    registers:
+    - 36044
+  - name: Meter 2 Active Power
+    rule: 4
+    registers:
+    - 36046
+    - 36045
+    uom: W
+  - name: Meter 2 Communication Status
+    rule: 1
+    registers:
+    - 36051
+  - name: Meter L1 Voltage
+    rule: 1
+    registers:
+    - 36052
+    scale: 0.1
+    uom: V
+  - name: Meter L2 Voltage
+    rule: 1
+    registers:
+    - 36053
+    scale: 0.1
+    uom: V
+  - name: Meter L3 Voltage
+    rule: 1
+    registers:
+    - 36054
+    scale: 0.1
+    uom: V
+  - name: Meter L1 Current
+    rule: 1
+    registers:
+    - 36055
+    scale: 0.1
+    uom: A
+  - name: Meter L2 Current
+    rule: 1
+    registers:
+    - 36056
+    scale: 0.1
+    uom: A
+  - name: Meter L3 Current
+    rule: 1
+    registers:
+    - 36057
+    scale: 0.1
+    uom: A
+- group: Settings
+  items:
+  - name: Communication Address
+    rule: 1
+    registers:
+    - 45127
+  - name: Modbus Baud rate
+    rule: 3
+    registers:
+    - 45133
+    - 45132
+  - name: Sensitivity Check Mode
+    rule: 1
+    registers:
+    - 45246
+  - name: Cold Start
+    rule: 1
+    registers:
+    - 45248
+  - name: Shadow Scan
+    rule: 1
+    registers:
+    - 45251
+  - name: Backup Supply
+    rule: 1
+    registers:
+    - 45252
+  - name: Unbalanced Output
+    rule: 1
+    registers:
+    - 45264
+  - name: PE-N Relay
+    rule: 1
+    registers:
+    - 45288
+  - name: Battery Capacity
+    rule: 1
+    registers:
+    - 45350
+    uom: Ah
+  - name: Battery Charge Voltage
+    rule: 1
+    registers:
+    - 45352
+    scale: 0.1
+    uom: V
+  - name: Battery Charge Current
+    rule: 1
+    registers:
+    - 45353
+    scale: 0.1
+    uom: A
+  - name: Battery Discharge Voltage
+    rule: 1
+    registers:
+    - 45354
+    scale: 0.1
+    uom: V
+  - name: Battery Discharge Current
+    rule: 1
+    registers:
+    - 45355
+    scale: 0.1
+    uom: A
+  - name: Battery Discharge Depth
+    rule: 1
+    registers:
+    - 45356
+    uom: '%'
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 99
+  - name: Battery Discharge Voltage (off-line)
+    rule: 1
+    registers:
+    - 45357
+    scale: 0.1
+    uom: V
+  - name: Battery Discharge Depth (off-line)
+    rule: 1
+    registers:
+    - 45358
+    uom: '%'
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 99
+  - name: DRED/Remote Shutdown
+    rule: 1
+    registers:
+    - 47010
+  - name: Meter Target Power Offset
+    rule: 1
+    registers:
+    - 47120
+    uom: W
+  - name: Battery SoC Protection
+    rule: 1
+    registers:
+    - 47500
+  - name: Grid Export Limit Enabled
+    rule: 1
+    registers:
+    - 47509
+  - name: Grid Export Limit
+    rule: 1
+    registers:
+    - 47510
+    uom: W
+    platform: number
+    code:
+      read: 3
+      write: 6
+    range:
+      min: 0
+      max: 30000
+  - name: EMS Mode
+    rule: 1
+    registers:
+    - 47511
+  - name: EMS Power Limit
+    rule: 1
+    registers:
+    - 47512
+    uom: W
+  - name: Battery Protocol Code
+    rule: 1
+    registers:
+    - 47514
+  - name: SoC Upper Limit
+    rule: 1
+    registers:
+    - 47760
+  - name: BMS Version
+    rule: 1
+    registers:
+    - 47900
+  - name: BMS Battery Modules
+    rule: 1
+    registers:
+    - 47901
+  - name: BMS Battery Charge Voltage (max)
+    rule: 1
+    registers:
+    - 47902
+    scale: 0.1
+    uom: V
+  - name: BMS Battery Charge Current (max)
+    rule: 1
+    registers:
+    - 47903
+    scale: 0.1
+    uom: A
+  - name: BMS min. Battery Discharge Voltage (min)
+    rule: 1
+    registers:
+    - 47904
+    scale: 0.1
+    uom: V
+  - name: BMS max. Battery Discharge Current (max)
+    rule: 1
+    registers:
+    - 47905
+    scale: 0.1
+    uom: A
+  - name: BMS Battery Voltage
+    rule: 1
+    registers:
+    - 47906
+    scale: 0.1
+    uom: V
+  - name: BMS Battery Current
+    rule: 1
+    registers:
+    - 47907
+    scale: 0.1
+    uom: A
+  - name: BMS Battery State of Charge
+    rule: 1
+    registers:
+    - 47908
+    uom: '%'
+  - name: BMS Battery State of Health
+    rule: 1
+    registers:
+    - 47909
+    uom: '%'
+  - name: BMS Battery Temperature
+    rule: 2
+    registers:
+    - 47910
+    scale: 0.1
+    uom: °C
+  - name: BMS Battery Warning Code
+    rule: 3
+    registers:
+    - 47912
+    - 47911
+  - name: BMS Battery Alarm Code
+    rule: 3
+    registers:
+    - 47914
+    - 47913
+  - name: BMS Status
+    rule: 1
+    registers:
+    - 47915
+  - name: BMS Communication Loss Disable
+    rule: 1
+    registers:
+    - 47916
+  - name: BMS Battery String Rate Voltage
+    rule: 1
+    registers:
+    - 47917
+  - name: BMS2 Version
+    rule: 1
+    registers:
+    - 47918
+  - name: BMS2 Battery Modules
+    rule: 1
+    registers:
+    - 47919
+  - name: BMS2 Battery Charge Voltage (max)
+    rule: 1
+    registers:
+    - 47920
+    scale: 0.1
+    uom: V
+  - name: BMS2 Battery Charge Current (max)
+    rule: 1
+    registers:
+    - 47921
+    scale: 0.1
+    uom: A
+  - name: BMS2 min. Battery Discharge Voltage (min)
+    rule: 1
+    registers:
+    - 47922
+    scale: 0.1
+    uom: V
+  - name: BMS2 max. Battery Discharge Current (max)
+    rule: 1
+    registers:
+    - 47923
+    scale: 0.1
+    uom: A
+  - name: BMS2 Battery Voltage
+    rule: 1
+    registers:
+    - 47924
+    scale: 0.1
+    uom: V
+  - name: BMS2 Battery Current
+    rule: 1
+    registers:
+    - 47925
+    scale: 0.1
+    uom: A
+  - name: BMS2 Battery State of Charge
+    rule: 1
+    registers:
+    - 47926
+    uom: '%'
+  - name: BMS2 Battery State of Health
+    rule: 1
+    registers:
+    - 47927
+    uom: '%'
+  - name: BMS2 Battery Temperature
+    rule: 2
+    registers:
+    - 47928
+    scale: 0.1
+    uom: °C
+  - name: BMS2 Battery Warning Code
+    rule: 3
+    registers:
+    - 47930
+    - 47929
+  - name: BMS2 Battery Alarm Code
+    rule: 3
+    registers:
+    - 47932
+    - 47931
+  - name: BMS2 Status
+    rule: 1
+    registers:
+    - 47933
+  - name: BMS2 Communication Loss Disable
+    rule: 1
+    registers:
+    - 47934
+  - name: BMS2 Battery String Rate Voltage
+    rule: 1
+    registers:
+    - 47935

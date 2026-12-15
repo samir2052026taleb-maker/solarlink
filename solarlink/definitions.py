@@ -138,7 +138,8 @@ class Definition:
         blocks = self.info.get("blocks")
         if blocks:  # device only answers fixed blocks (e.g. Felicity battery)
             needed = {r for _, r in regs}
-            return [(READ_HOLDING, b[0], b[1]) for b in blocks if any(b[0] <= r < b[0] + b[1] for r in needed)]
+            return [(int(b[2]) if len(b) > 2 and isinstance(b[2], int) else READ_HOLDING, b[0], b[1])
+                    for b in blocks if any(b[0] <= r < b[0] + b[1] for r in needed)]
         out: list[tuple[int, int, int]] = []
         for code, r in sorted(regs):
             if out and out[-1][0] == code and r - out[-1][1] < span and r - (out[-1][1] + out[-1][2] - 1) <= 10:
@@ -191,8 +192,36 @@ def load(name: str, mod: int = 0, mppt: int = 4, phase: int = 3, pack: int = 0) 
     path = name if os.path.isabs(name) else os.path.join(DEF_DIR, name if name.endswith(".yaml") else name + ".yaml")
     with open(path, encoding="utf-8") as f:
         doc = yaml.safe_load(f)
-    info = doc.get("info") or {}
-    default_interval = (doc.get("default") or {}).get("update_interval", 5)
+    info = dict(doc.get("info") or {})
+    default = doc.get("default") or {}
+    for k in ("code", "max_size"):
+        if k in default and k not in info:
+            info[k] = default[k]
+    if "max_size" in info and "max_request" not in info:
+        info["max_request"] = info["max_size"]
+    default_code = info.get("code", READ_HOLDING)
+    ranges = []  # explicit request ranges may carry their own function code
+    for r in doc.get("requests") or []:
+        c = r.get("code", r.get("mb_functioncode"))
+        if c is not None and "start" in r and "end" in r:
+            ranges.append((int(r["start"]), int(r["end"]), int(c) if not isinstance(c, dict) else c))
+    if "requests_fine_control" in doc and doc.get("requests") and "blocks" not in info:
+        info["blocks"] = [[int(r["start"]), int(r["end"]) - int(r["start"]) + 1,
+                           r.get("code", r.get("mb_functioncode", default_code))] for r in doc["requests"]]
+
+    def code_for(raw: dict, group: dict):
+        if raw.get("code") is not None:
+            return raw["code"]
+        if group.get("code") is not None:
+            return group["code"]
+        regs = raw.get("registers") or [s2.get("registers", [None])[0] for s2 in raw.get("sensors") or [] if s2.get("registers")]
+        if regs and regs[0] is not None:
+            for lo, hi, c in ranges:
+                if lo <= regs[0] <= hi:
+                    return c
+        return default_code
+
+    default_interval = default.get("update_interval", 5)
     items: list[Item] = []
     seen: set[str] = set()
     for group in doc.get("parameters") or []:
@@ -203,6 +232,9 @@ def load(name: str, mod: int = 0, mppt: int = 4, phase: int = 3, pack: int = 0) 
         for raw in group.get("items") or []:
             raw = copy.deepcopy(raw)
             _unwrap(raw, mod)
+            code = code_for(raw, group)
+            if code != READ_HOLDING or raw.get("code") is not None:
+                raw["code"] = code
             if not _allowed(raw, params):
                 continue
             if raw.get("sensors"):
@@ -290,6 +322,8 @@ def _numeric(bank: RegisterBank, d: dict, signed: bool, code: int) -> float | in
     if not signed:
         if d.get("mask") is not None:
             value &= d["mask"]
+        if d.get("shift"):
+            value >>= d["shift"]
         if d.get("bit") is not None:
             value = (value >> d["bit"]) & 1
         if d.get("bitmask") is not None:
@@ -354,6 +388,9 @@ def decode(item: Item, bank: RegisterBank) -> Any:
             value = 0
         if "lookup" in d:
             return _lookup(int(value), d["lookup"])
+        if d.get("flags"):
+            on = [str(t) for b, t in sorted(d["flags"].items()) if int(value) >> int(b) & 1]
+            return ", ".join(on) if on else "OK"
         if not _valid(value, d.get("validation")):
             return (d.get("validation") or {}).get("default")
         if isinstance(value, float):

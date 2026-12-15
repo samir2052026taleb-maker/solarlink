@@ -78,7 +78,7 @@ class SimDevice:
         with self.lock:
             if f in (READ_HOLDING, READ_INPUT):
                 start, count = struct.unpack(">HH", pdu[1:5])
-                vals = [self.regs.get((READ_HOLDING, start + n), self.regs.get((f, start + n), 0)) for n in range(count)]
+                vals = [self.regs.get((f, start + n), self.regs.get((READ_HOLDING, start + n), 0)) for n in range(count)]
                 body = b"".join(struct.pack(">H", v) for v in vals)
                 if self.felicity_header:
                     return bytes([f]) + struct.pack(">H", count) + body
@@ -164,5 +164,181 @@ def serve(sim: SimDevice, mode: str = "rtu_tcp", host: str = "127.0.0.1", port: 
     handler = {"rtu_tcp": lambda: _rtu_handler(sim), "modbus_tcp": lambda: _tcp_handler(sim),
                "solarman": lambda: _v5_handler(sim, logger_serial)}[mode]()
     srv = _Server((host, port), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+# ----------------------------------------------------------------------------------------
+# Devices that do not speak Modbus (see protocols.py)
+# ----------------------------------------------------------------------------------------
+
+class ProtocolSim:
+    """Answers like a real Voltronic inverter / Pylontech, Seplos, PACE, JK or Daly BMS, or
+    broadcasts like a CAN battery behind a CAN-to-Ethernet gateway."""
+
+    def __init__(self, protocol: str, address: int = 2):
+        from . import protocols as P
+        self.P, self.protocol, self.address = P, protocol, address
+        self.lock = threading.Lock()
+        self.commands: list[str] = []
+        self.qpiri = ("230.0 21.7 230.0 50.0 21.7 5000 4000 48.0 46.0 42.0 56.4 54.0 2 30 60 0 2 3 9 01 0 0 "
+                      "54.0 0 1").split()
+
+    # request/response protocols: return (bytes used, reply) or None when more bytes are needed
+    def take(self, buf: bytes):
+        P = self.P
+        if self.protocol == "pi30":
+            if b"\r" not in buf:
+                return None
+            n = buf.index(b"\r") + 1
+            cmd = buf[:n - 3].decode("ascii", "replace")
+            with self.lock:
+                self.commands.append(cmd)
+                return n, self._pi30(cmd)
+        if self.protocol in ("pylon", "seplos", "pace"):
+            if b"\r" not in buf:
+                return None
+            n = buf.index(b"\r") + 1
+            frame = buf[:n]
+            body = frame[1:-5]
+            ver, adr, cid2 = int(body[0:2], 16), int(body[2:4], 16), int(body[6:8], 16)
+            if adr != self.address:
+                return n, b""
+            return n, self._pylon(ver, adr, cid2)
+        if self.protocol == "jk":
+            s = buf.find(b"\x4E\x57")
+            if s < 0 or len(buf) < s + 21:
+                return None
+            return s + 21, P.encode_jk([3301 + i for i in range(16)], (31, 29, 27), 52.86, -12.5, 76, 42, 280)
+        if self.protocol == "daly":
+            if len(buf) < 13:
+                return None
+            return 13, self._daly(buf[2])
+        return len(buf), b""
+
+    def _pi30(self, cmd: str) -> bytes:
+        P = self.P
+        if cmd == "QPIGS":
+            text = ("230.1 50.0 229.9 50.0 1150 1035 023 405 52.40 012 076 0039 08.4 270.5 52.38 00000 "
+                    "00010110 00 00 02272 010")
+        elif cmd == "QPIRI":
+            text = " ".join(self.qpiri)
+        elif cmd == "QMOD":
+            text = "B"
+        elif cmd == "QPIWS":
+            text = "00000000000000000000000000000000000"
+        elif cmd == "QID":
+            text = "92932004102443"
+        elif cmd == "QVFW":
+            text = "VERFW:00072.70"
+        else:
+            text = self._pi30_set(cmd)
+        body = ("(" + text).encode()
+        return body + P.pi30_crc(body) + b"\r"
+
+    def _pi30_set(self, cmd: str) -> str:
+        table = {"POP": 16, "PCP": 17, "MUCHGC": 13, "MCHGC": 14, "PBCV": 8, "PSDV": 9, "PCVV": 10, "PBFT": 11,
+                 "PBT": 12, "PBDV": 22}
+        for prefix in sorted(table, key=len, reverse=True):
+            if cmd.startswith(prefix):
+                val = cmd[len(prefix):]
+                try:
+                    f = float(val)
+                except ValueError:
+                    return "NAK"
+                idx = table[prefix]
+                self.qpiri[idx] = f"{f:.1f}" if "." in val else str(int(f))
+                return "ACK"
+        return "NAK"
+
+    def _pylon(self, ver: int, adr: int, cid2: int) -> bytes:
+        P = self.P
+        if cid2 == 0x42:
+            info = P.encode_pylon_analog(self.protocol, adr, [3301 + i for i in range(16)], [25.1, 24.8, 25.6, 26.0, 27.2, 30.0],
+                                         -8.5, 52.86, 74.0, 100.0, 120, soc_pct=74.0, soh_pct=99.0)
+        elif cid2 == 0x44:
+            info = bytes([0, adr, 16]) + bytes(16) + bytes([6]) + bytes(6) + bytes(9)
+        elif cid2 == 0x47:
+            info = bytes([0]) + struct.pack(">HHHhhhHHHhhh", 3650, 3000, 2700, 3231, 2731, 500, 54000, 46000,
+                                            44000, 3331, 2531, -1000)
+        elif cid2 == 0x92:
+            info = bytes([adr]) + struct.pack(">HHhhB", 53250, 45000, 500, -1000, 0xC0)
+        elif cid2 == 0x51:
+            info = b"US3000C\0\0\0" + bytes([1, 2]) + b"PYLON".ljust(20, b"\0")
+        else:
+            return P.pylon_frame(ver, adr, 0x04, cid1=0x46)  # "invalid command"
+        return self._pylon_answer(ver, adr, info)
+
+    def _pylon_answer(self, ver: int, adr: int, info: bytes) -> bytes:
+        P = self.P
+        hexinfo = info.hex().upper().encode()
+        body = f"{ver:02X}{adr:02X}4600{P.pylon_length(len(hexinfo)):04X}".encode() + hexinfo
+        return b"~" + body + f"{P.pylon_checksum(body):04X}".encode() + b"\r"
+
+    def _daly(self, cmd: int) -> bytes:
+        P = self.P
+        if cmd == 0x90:
+            return P.daly_reply(cmd, struct.pack(">HHHH", 528, 528, 30000 + 125, 765))
+        if cmd == 0x91:
+            return P.daly_reply(cmd, struct.pack(">HBHB", 3321, 3, 3298, 9))
+        if cmd == 0x92:
+            return P.daly_reply(cmd, bytes([67, 1, 64, 2]))
+        if cmd == 0x93:
+            return P.daly_reply(cmd, bytes([1, 1, 1, 0]) + struct.pack(">I", 210000))
+        if cmd == 0x94:
+            return P.daly_reply(cmd, bytes([16, 2, 0, 0, 0]) + struct.pack(">H", 55))
+        if cmd == 0x95:
+            out = b""
+            for f in range(6):
+                cells = [3300 + 3 * f + i for i in range(3)]
+                out += P.daly_reply(cmd, bytes([f + 1]) + b"".join(struct.pack(">H", c) for c in cells) + b"\0")
+            return out
+        if cmd == 0x96:
+            return P.daly_reply(cmd, bytes([1, 66, 65, 0, 0, 0, 0, 0]))
+        if cmd == 0x98:
+            return P.daly_reply(cmd, bytes(8))
+        return b""
+
+    def can_burst(self) -> bytes:
+        P = self.P
+        return (P.can_frame(0x351, struct.pack("<HhhH", 532, 500, 1000, 460))
+                + P.can_frame(0x355, struct.pack("<HH", 81, 99))
+                + P.can_frame(0x356, struct.pack("<hhh", 5286, -85, 251))
+                + P.can_frame(0x359, bytes([0, 0, 0, 0, 2, 0x50, 0x4E, 0]))
+                + P.can_frame(0x35C, bytes([0xC0]))
+                + P.can_frame(0x35E, b"PYLON   "))
+
+
+def _proto_handler(sim: ProtocolSim):
+    class H(socketserver.BaseRequestHandler):
+        def handle(self):
+            if sim.protocol == "can":
+                import time
+                self.request.settimeout(0.2)
+                while True:
+                    try:
+                        self.request.sendall(sim.can_burst())
+                    except OSError:
+                        return
+                    time.sleep(0.5)
+            buf = b""
+            while True:
+                data = self.request.recv(1024)
+                if not data:
+                    return
+                buf += data
+                while buf:
+                    got = sim.take(buf)
+                    if got is None:
+                        break
+                    n, reply = got
+                    buf = buf[n:]
+                    if reply:
+                        self.request.sendall(reply)
+    return H
+
+
+def serve_protocol(sim: ProtocolSim, host: str = "127.0.0.1", port: int = 5020) -> _Server:
+    srv = _Server((host, port), _proto_handler(sim))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv

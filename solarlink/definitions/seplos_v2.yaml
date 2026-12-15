@@ -1,0 +1,285 @@
+# Seplos BMS V2 (protocol 2.0, Pylontech-style ASCII), RS485 port, 19200 8N1, address 0 (DIP).
+# Values come from solarlink/protocols.py (PylonTransport, variant "seplos"). Read-only. Not yet tested on a real device.
+#
+info:
+  manufacturer: Seplos
+  model: BMS V2 (16S)
+  protocol: seplos
+  kind: battery
+  default_slave: 0
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Battery
+  items:
+  - name: Battery Voltage
+    rule: 1
+    registers:
+    - 41
+    scale: 0.01
+    uom: V
+  - name: Battery Current
+    rule: 2
+    registers:
+    - 40
+    scale: 0.01
+    uom: A
+  - name: Battery Power
+    rule: 2
+    registers:
+    - 49
+    uom: W
+  - name: Battery SOC
+    rule: 1
+    registers:
+    - 47
+    scale: 0.1
+    uom: '%'
+  - name: Remaining Capacity
+    rule: 3
+    registers:
+    - 42
+    - 43
+    scale: 0.01
+    uom: Ah
+  - name: State of Health
+    rule: 1
+    registers:
+    - 48
+    scale: 0.1
+    uom: '%'
+  - name: Full Capacity
+    rule: 3
+    registers:
+    - 44
+    - 45
+    scale: 0.01
+    uom: Ah
+  - name: Cycles
+    rule: 1
+    registers:
+    - 46
+  - name: Cell Voltage Max
+    rule: 1
+    registers:
+    - 50
+    scale: 0.001
+    uom: V
+  - name: Cell Voltage Min
+    rule: 1
+    registers:
+    - 51
+    scale: 0.001
+    uom: V
+  - name: Cell Voltage Difference
+    rule: 1
+    registers:
+    - 52
+    uom: mV
+  - name: Number of Cells
+    rule: 1
+    registers:
+    - 0
+- group: Cells
+  items:
+  - name: Cell 1 Voltage
+    rule: 1
+    registers:
+    - 1
+    scale: 0.001
+    uom: V
+  - name: Cell 2 Voltage
+    rule: 1
+    registers:
+    - 2
+    scale: 0.001
+    uom: V
+  - name: Cell 3 Voltage
+    rule: 1
+    registers:
+    - 3
+    scale: 0.001
+    uom: V
+  - name: Cell 4 Voltage
+    rule: 1
+    registers:
+    - 4
+    scale: 0.001
+    uom: V
+  - name: Cell 5 Voltage
+    rule: 1
+    registers:
+    - 5
+    scale: 0.001
+    uom: V
+  - name: Cell 6 Voltage
+    rule: 1
+    registers:
+    - 6
+    scale: 0.001
+    uom: V
+  - name: Cell 7 Voltage
+    rule: 1
+    registers:
+    - 7
+    scale: 0.001
+    uom: V
+  - name: Cell 8 Voltage
+    rule: 1
+    registers:
+    - 8
+    scale: 0.001
+    uom: V
+  - name: Cell 9 Voltage
+    rule: 1
+    registers:
+    - 9
+    scale: 0.001
+    uom: V
+  - name: Cell 10 Voltage
+    rule: 1
+    registers:
+    - 10
+    scale: 0.001
+    uom: V
+  - name: Cell 11 Voltage
+    rule: 1
+    registers:
+    - 11
+    scale: 0.001
+    uom: V
+  - name: Cell 12 Voltage
+    rule: 1
+    registers:
+    - 12
+    scale: 0.001
+    uom: V
+  - name: Cell 13 Voltage
+    rule: 1
+    registers:
+    - 13
+    scale: 0.001
+    uom: V
+  - name: Cell 14 Voltage
+    rule: 1
+    registers:
+    - 14
+    scale: 0.001
+    uom: V
+  - name: Cell 15 Voltage
+    rule: 1
+    registers:
+    - 15
+    scale: 0.001
+    uom: V
+  - name: Cell 16 Voltage
+    rule: 1
+    registers:
+    - 16
+    scale: 0.001
+    uom: V
+- group: Temperatures
+  items:
+  - name: Number of Temperature Sensors
+    rule: 1
+    registers:
+    - 30
+  - name: Temperature 1
+    rule: 2
+    registers:
+    - 31
+    scale: 0.1
+    uom: °C
+  - name: Temperature 2
+    rule: 2
+    registers:
+    - 32
+    scale: 0.1
+    uom: °C
+  - name: Temperature 3
+    rule: 2
+    registers:
+    - 33
+    scale: 0.1
+    uom: °C
+  - name: Temperature 4
+    rule: 2
+    registers:
+    - 34
+    scale: 0.1
+    uom: °C
+  - name: Temperature 5
+    rule: 2
+    registers:
+    - 35
+    scale: 0.1
+    uom: °C
+  - name: Temperature 6
+    rule: 2
+    registers:
+    - 36
+    scale: 0.1
+    uom: °C
+- group: Alarms
+  items:
+  - name: Cells with Alarm
+    rule: 1
+    registers:
+    - 60
+  - name: Temperatures with Alarm
+    rule: 1
+    registers:
+    - 61
+  - name: Status Byte 1
+    rule: 1
+    registers:
+    - 62
+  - name: Status Byte 2
+    rule: 1
+    registers:
+    - 63
+  - name: Status Byte 3
+    rule: 1
+    registers:
+    - 64
+  - name: Status Byte 4
+    rule: 1
+    registers:
+    - 65
+  - name: Status Byte 5
+    rule: 1
+    registers:
+    - 66
+  - name: Status Byte 6
+    rule: 1
+    registers:
+    - 67
+- group: Info
+  items:
+  - name: Device Name
+    rule: 5
+    registers:
+    - 200
+    - 201
+    - 202
+    - 203
+    - 204
+  - name: Software Version
+    rule: 7
+    registers:
+    - 205
+    hex: true
+  - name: Manufacturer
+    rule: 5
+    registers:
+    - 206
+    - 207
+    - 208
+    - 209
+    - 210
+    - 211
+    - 212
+    - 213
+    - 214
+    - 215

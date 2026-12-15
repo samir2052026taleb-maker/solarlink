@@ -20,8 +20,10 @@ PV_PART = re.compile(r"^pv\d_(input_)?power$")
 
 
 def summary_keys(defn: Definition) -> dict[str, list[str]]:
+    from .catalog import SUMMARY
     readable = {i.key: i for i in defn.items if not i.writable}
     out: dict[str, list[str]] = {}
+    fixed = SUMMARY.get(defn.file[:-5] if defn.file.endswith(".yaml") else defn.file, {})
     for name, cands in CANDIDATES.items():
         for c in cands:
             if c in readable:
@@ -34,16 +36,24 @@ def summary_keys(defn: Definition) -> dict[str, list[str]]:
     temp = next((i.key for i in defn.items if not i.writable and i.unit == "°C"), None)
     if temp:
         out["temperature"] = [temp]
+    for name, keys in fixed.items():
+        keys = [k for k in keys if k.lstrip("-") in readable]
+        if keys:
+            out[name] = keys
     return out
 
 
 def summarize(defn: Definition, values: dict) -> dict[str, dict]:
     res = {}
     for name, keys in summary_keys(defn).items():
-        vals = [values.get(k) for k in keys]
-        nums = [v for v in vals if isinstance(v, (int, float))]
+        nums = []
+        for k in keys:
+            v = values.get(k.lstrip("-"))
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                nums.append(-v if k.startswith("-") else v)
         if not nums:
             continue
-        unit = defn.item(keys[0]).unit
-        res[name] = {"value": round(sum(nums), 2), "unit": unit, "key": keys[0] if len(keys) == 1 else None}
+        unit = defn.item(keys[0].lstrip("-")).unit
+        res[name] = {"value": round(sum(nums), 2), "unit": unit,
+                     "key": keys[0] if len(keys) == 1 and not keys[0].startswith("-") else None}
     return res

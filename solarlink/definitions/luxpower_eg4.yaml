@@ -1,0 +1,4247 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), eg4/eg4_v58.input_registry_map.csv, eg4/eg4_v58.holding_registry_map.csv
+#
+info:
+  manufacturer: Luxpower / EG4
+  model: LXP / SNA / EG4 18kPV / 6000XP (protocol v58)
+  max_request: 40
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: State
+    rule: 1
+    registers:
+    - 0
+    code: 4
+  - name: PV1 Voltage
+    rule: 1
+    registers:
+    - 1
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV2 Voltage
+    rule: 1
+    registers:
+    - 2
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV3 Voltage
+    rule: 1
+    registers:
+    - 3
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Vbat
+    rule: 1
+    registers:
+    - 4
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: SOC
+    rule: 1
+    registers:
+    - 5
+    mask: 255
+    uom: '%'
+    code: 4
+  - name: SOH
+    rule: 1
+    registers:
+    - 5
+    mask: 65280
+    shift: 8
+    uom: '%'
+    code: 4
+  - name: Internal Fault
+    rule: 1
+    registers:
+    - 6
+    code: 4
+  - name: Ppv1
+    rule: 1
+    registers:
+    - 7
+    uom: W
+    code: 4
+  - name: Ppv2
+    rule: 1
+    registers:
+    - 8
+    uom: W
+    code: 4
+  - name: Ppv3
+    rule: 1
+    registers:
+    - 9
+    uom: W
+    code: 4
+  - name: Pcharge
+    rule: 1
+    registers:
+    - 10
+    uom: W
+    code: 4
+  - name: Pdischarge
+    rule: 1
+    registers:
+    - 11
+    uom: W
+    code: 4
+  - name: VacR
+    rule: 1
+    registers:
+    - 12
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: VacS
+    rule: 1
+    registers:
+    - 13
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: VacT
+    rule: 1
+    registers:
+    - 14
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Hz
+    rule: 1
+    registers:
+    - 15
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Pinv
+    rule: 1
+    registers:
+    - 16
+    uom: W
+    code: 4
+  - name: Prec
+    rule: 1
+    registers:
+    - 17
+    uom: W
+    code: 4
+  - name: IinvRMS
+    rule: 1
+    registers:
+    - 18
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: PF
+    rule: 1
+    registers:
+    - 19
+    scale: 0.001
+    code: 4
+  - name: VepsR
+    rule: 1
+    registers:
+    - 20
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: VepsS
+    rule: 1
+    registers:
+    - 21
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: VepsT
+    rule: 1
+    registers:
+    - 22
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Feps
+    rule: 1
+    registers:
+    - 23
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Peps
+    rule: 1
+    registers:
+    - 24
+    uom: W
+    code: 4
+  - name: Seps
+    rule: 1
+    registers:
+    - 25
+    uom: VA
+    code: 4
+  - name: Ptogrid
+    rule: 1
+    registers:
+    - 26
+    uom: W
+    code: 4
+  - name: Ptouser
+    rule: 1
+    registers:
+    - 27
+    uom: W
+    code: 4
+  - name: Epv1 day
+    rule: 1
+    registers:
+    - 28
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv2 day
+    rule: 1
+    registers:
+    - 29
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv3 day
+    rule: 1
+    registers:
+    - 30
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Einv day
+    rule: 1
+    registers:
+    - 31
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Erec day
+    rule: 1
+    registers:
+    - 32
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echg day
+    rule: 1
+    registers:
+    - 33
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischg day
+    rule: 1
+    registers:
+    - 34
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eeps day
+    rule: 1
+    registers:
+    - 35
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid day
+    rule: 1
+    registers:
+    - 36
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etouser day
+    rule: 1
+    registers:
+    - 37
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Vbus1
+    rule: 1
+    registers:
+    - 38
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Vbus2
+    rule: 1
+    registers:
+    - 39
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Epv1 all L
+    rule: 1
+    registers:
+    - 40
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv1 all
+    rule: 1
+    registers:
+    - 41
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv2 all L
+    rule: 1
+    registers:
+    - 42
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv2 all
+    rule: 1
+    registers:
+    - 43
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv3 all L
+    rule: 1
+    registers:
+    - 44
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv3 all
+    rule: 1
+    registers:
+    - 45
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Einv all L
+    rule: 1
+    registers:
+    - 46
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Einv all
+    rule: 1
+    registers:
+    - 47
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Erec all L
+    rule: 1
+    registers:
+    - 48
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Erec all
+    rule: 1
+    registers:
+    - 49
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echg all L
+    rule: 1
+    registers:
+    - 50
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echg all
+    rule: 1
+    registers:
+    - 51
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischg all L
+    rule: 1
+    registers:
+    - 52
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischg all
+    rule: 1
+    registers:
+    - 53
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eeps all L
+    rule: 1
+    registers:
+    - 54
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eeps all
+    rule: 1
+    registers:
+    - 55
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid all L
+    rule: 1
+    registers:
+    - 56
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid all
+    rule: 1
+    registers:
+    - 57
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etouser all L
+    rule: 1
+    registers:
+    - 58
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etouser all
+    rule: 1
+    registers:
+    - 59
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: FaultCode L
+    rule: 1
+    registers:
+    - 60
+    code: 4
+  - name: FaultCode
+    rule: 1
+    registers:
+    - 61
+    code: 4
+  - name: WarningCode L
+    rule: 1
+    registers:
+    - 62
+    code: 4
+  - name: WarningCode
+    rule: 1
+    registers:
+    - 63
+    code: 4
+  - name: Tinner
+    rule: 1
+    registers:
+    - 64
+    uom: celsius
+    code: 4
+  - name: Tradiator1
+    rule: 1
+    registers:
+    - 65
+    uom: Celsius
+    code: 4
+  - name: Tradiator2
+    rule: 1
+    registers:
+    - 66
+    uom: celsius
+    code: 4
+  - name: Tbat
+    rule: 1
+    registers:
+    - 67
+    uom: celsius
+    code: 4
+  - name: RunningTime L
+    rule: 1
+    registers:
+    - 69
+    uom: second
+    code: 4
+  - name: RunningTime
+    rule: 1
+    registers:
+    - 70
+    uom: second
+    code: 4
+  - name: AutoTestStart
+    rule: 1
+    registers:
+    - 71
+    mask: 15
+    uom: Bit0-3
+    code: 4
+  - name: UbAutoTestStatus
+    rule: 1
+    registers:
+    - 71
+    mask: 240
+    shift: 4
+    uom: Bit4-7
+    code: 4
+  - name: UbAutoTestStep
+    rule: 1
+    registers:
+    - 71
+    mask: 3840
+    shift: 8
+    uom: Bit8-11
+    code: 4
+  - name: WAutoTestLimit
+    rule: 1
+    registers:
+    - 72
+    scale: 0.1
+    uom: V/0. 01Hz
+    code: 4
+  - name: UwAutoTestDefault Time
+    rule: 1
+    registers:
+    - 73
+    uom: ms
+    code: 4
+  - name: UwAutoTestTripValue
+    rule: 1
+    registers:
+    - 74
+    scale: 0.1
+    uom: V/0. 01Hz
+    code: 4
+  - name: UwAutoTestTripTime
+    rule: 1
+    registers:
+    - 75
+    uom: ms
+    code: 4
+  - name: ACInputType
+    rule: 1
+    registers:
+    - 77
+    mask: 1
+    uom: Bit0
+    code: 4
+  - name: ACCoupleInverterFlow
+    rule: 1
+    registers:
+    - 77
+    mask: 2
+    shift: 1
+    uom: Bit1
+    code: 4
+  - name: ACCoupleEn
+    rule: 1
+    registers:
+    - 77
+    mask: 4
+    shift: 2
+    uom: Bit2
+    code: 4
+  - name: BatTypeAndBrand
+    rule: 1
+    registers:
+    - 80
+    mask: 15
+    code: 4
+  - name: BatComType
+    rule: 1
+    registers:
+    - 80
+    mask: 240
+    shift: 4
+    code: 4
+  - name: MaxChgCurr
+    rule: 1
+    registers:
+    - 81
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: MaxDischgCurr
+    rule: 1
+    registers:
+    - 82
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: ChargeVoltRef
+    rule: 1
+    registers:
+    - 83
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: DischgCutVolt
+    rule: 1
+    registers:
+    - 84
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: BatStatus0 BMS
+    rule: 1
+    registers:
+    - 85
+    code: 4
+  - name: BatStatus1 BMS
+    rule: 1
+    registers:
+    - 86
+    code: 4
+  - name: BatStatus2 BMS
+    rule: 1
+    registers:
+    - 87
+    code: 4
+  - name: BatStatus3 BMS
+    rule: 1
+    registers:
+    - 88
+    code: 4
+  - name: BatStatus4 BMS
+    rule: 1
+    registers:
+    - 89
+    code: 4
+  - name: BatStatus5 BMS
+    rule: 1
+    registers:
+    - 90
+    code: 4
+  - name: BatStatus6 BMS
+    rule: 1
+    registers:
+    - 91
+    code: 4
+  - name: BatStatus7 BMS
+    rule: 1
+    registers:
+    - 92
+    code: 4
+  - name: BatStatus8 BMS
+    rule: 1
+    registers:
+    - 93
+    code: 4
+  - name: BatStatus9 BMS
+    rule: 1
+    registers:
+    - 94
+    code: 4
+  - name: BatStatus INV
+    rule: 1
+    registers:
+    - 95
+    code: 4
+  - name: BatParallelNum
+    rule: 1
+    registers:
+    - 96
+    code: 4
+  - name: BatCapacity
+    rule: 1
+    registers:
+    - 97
+    uom: Ah
+    code: 4
+  - name: BatCurrent BMS
+    rule: 2
+    registers:
+    - 98
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: FaultCode BMS
+    rule: 1
+    registers:
+    - 99
+    code: 4
+  - name: WarningCode BMS
+    rule: 1
+    registers:
+    - 100
+    code: 4
+  - name: MaxCellVolt BMS
+    rule: 1
+    registers:
+    - 101
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: MinCellVolt BMS
+    rule: 1
+    registers:
+    - 102
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: MaxCellTemp BMS
+    rule: 2
+    registers:
+    - 103
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: MinCellTemp BMS
+    rule: 2
+    registers:
+    - 104
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: BMSFWUpdateState
+    rule: 1
+    registers:
+    - 105
+    code: 4
+  - name: CycleCnt BMS
+    rule: 1
+    registers:
+    - 106
+    code: 4
+  - name: BatVoltSample INV
+    rule: 1
+    registers:
+    - 107
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: T1
+    rule: 1
+    registers:
+    - 108
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: T2
+    rule: 1
+    registers:
+    - 109
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: T3
+    rule: 1
+    registers:
+    - 110
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: T4
+    rule: 1
+    registers:
+    - 111
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: T5
+    rule: 1
+    registers:
+    - 112
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: MasterOrSlave
+    rule: 1
+    registers:
+    - 113
+    mask: 3
+    uom: Bit0~1
+    code: 4
+  - name: SingleOrThreePhase
+    rule: 1
+    registers:
+    - 113
+    mask: 12
+    shift: 2
+    uom: Bit2~3
+    code: 4
+  - name: Resvd
+    rule: 1
+    registers:
+    - 113
+    mask: 240
+    shift: 4
+    uom: Bit4~7
+    code: 4
+  - name: ParallelNum
+    rule: 1
+    registers:
+    - 113
+    mask: 65280
+    shift: 8
+    uom: Bit8~16
+    code: 4
+  - name: OnGridloadPower
+    rule: 1
+    registers:
+    - 114
+    uom: W
+    code: 4
+  - name: SN 0 Year
+    rule: 1
+    registers:
+    - 115
+    mask: 255
+    code: 4
+  - name: SN 1 week
+    rule: 1
+    registers:
+    - 115
+    mask: 65280
+    shift: 8
+    code: 4
+  - name: SN 2 week
+    rule: 1
+    registers:
+    - 116
+    mask: 255
+    code: 4
+  - name: SN 3 factory
+    rule: 1
+    registers:
+    - 116
+    mask: 65280
+    shift: 8
+    code: 4
+  - name: SN 4 product code
+    rule: 1
+    registers:
+    - 117
+    mask: 255
+    code: 4
+  - name: SN 5 product code
+    rule: 1
+    registers:
+    - 117
+    mask: 65280
+    shift: 8
+    code: 4
+  - name: SN 6 serial number
+    rule: 1
+    registers:
+    - 118
+    mask: 255
+    code: 4
+  - name: SN 7 serial number
+    rule: 1
+    registers:
+    - 118
+    mask: 65280
+    shift: 8
+    code: 4
+  - name: SN 8 serial number
+    rule: 1
+    registers:
+    - 119
+    mask: 255
+    code: 4
+  - name: SN 9 serial number
+    rule: 1
+    registers:
+    - 119
+    mask: 65280
+    shift: 8
+    code: 4
+  - name: Serial Number
+    rule: 5
+    registers:
+    - 115
+    - 116
+    - 117
+    - 118
+    - 119
+    reverse_bytes: true
+    code: 4
+  - name: VBusP
+    rule: 1
+    registers:
+    - 120
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: GenVolt
+    rule: 1
+    registers:
+    - 121
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: GenFreq
+    rule: 1
+    registers:
+    - 122
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: GenPower
+    rule: 1
+    registers:
+    - 123
+    uom: W
+    code: 4
+  - name: Egen day
+    rule: 1
+    registers:
+    - 124
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Egen all L
+    rule: 1
+    registers:
+    - 125
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Egen all
+    rule: 1
+    registers:
+    - 126
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EPSVoltL1N
+    rule: 1
+    registers:
+    - 127
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPSVoltL2N
+    rule: 1
+    registers:
+    - 128
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Peps L1N
+    rule: 1
+    registers:
+    - 129
+    uom: W
+    code: 4
+  - name: Peps L2N
+    rule: 1
+    registers:
+    - 130
+    uom: W
+    code: 4
+  - name: Seps L1N
+    rule: 1
+    registers:
+    - 131
+    uom: VA
+    code: 4
+  - name: Seps L2N
+    rule: 1
+    registers:
+    - 132
+    uom: VA
+    code: 4
+  - name: EepsL1N day
+    rule: 1
+    registers:
+    - 133
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EepsL2N day
+    rule: 1
+    registers:
+    - 134
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EepsL1N all L
+    rule: 1
+    registers:
+    - 135
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EepsL1N all
+    rule: 1
+    registers:
+    - 136
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EepsL2N all L
+    rule: 1
+    registers:
+    - 137
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EepsL2N all
+    rule: 1
+    registers:
+    - 138
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: AFCI CurrCH1
+    rule: 1
+    registers:
+    - 140
+    scale: 0.001
+    uom: A
+    code: 4
+  - name: AFCI CurrCH2
+    rule: 1
+    registers:
+    - 141
+    scale: 0.001
+    uom: A
+    code: 4
+  - name: AFCI CurrCH3
+    rule: 1
+    registers:
+    - 142
+    scale: 0.001
+    uom: A
+    code: 4
+  - name: AFCI CurrCH4
+    rule: 1
+    registers:
+    - 143
+    scale: 0.001
+    uom: A
+    code: 4
+  - name: AFCIFlag ArcAlarmCH1
+    rule: 1
+    registers:
+    - 144
+    mask: 1
+    uom: Bit0
+    code: 4
+  - name: AFCIFlag ArcAlarmCH2
+    rule: 1
+    registers:
+    - 144
+    mask: 2
+    shift: 1
+    uom: Bit1
+    code: 4
+  - name: AFCIFlag ArcAlarmCH3
+    rule: 1
+    registers:
+    - 144
+    mask: 4
+    shift: 2
+    uom: Bit2
+    code: 4
+  - name: AFCIFlag ArcAlarmCH4
+    rule: 1
+    registers:
+    - 144
+    mask: 8
+    shift: 3
+    uom: Bit3
+    code: 4
+  - name: AFCIFlag SelfTestResultCH1
+    rule: 1
+    registers:
+    - 144
+    mask: 16
+    shift: 4
+    uom: Bit4
+    code: 4
+  - name: AFCIFlag SelfTestResultCH2
+    rule: 1
+    registers:
+    - 144
+    mask: 32
+    shift: 5
+    uom: Bit5
+    code: 4
+  - name: AFCIFlag SelfTestResultCH3
+    rule: 1
+    registers:
+    - 144
+    mask: 64
+    shift: 6
+    uom: Bit6
+    code: 4
+  - name: AFCIFlag SelfTestResultCH4
+    rule: 1
+    registers:
+    - 144
+    mask: 128
+    shift: 7
+    uom: Bit7
+    code: 4
+  - name: AFCI ArcAlarm rsvd
+    rule: 1
+    registers:
+    - 144
+    mask: 65280
+    shift: 8
+    uom: Bit8-15
+    code: 4
+  - name: AFCI ArcCH1
+    rule: 1
+    registers:
+    - 145
+    code: 4
+  - name: AFCI ArcCH2
+    rule: 1
+    registers:
+    - 146
+    code: 4
+  - name: AFCI ArcCH3
+    rule: 1
+    registers:
+    - 147
+    code: 4
+  - name: AFCI ArcCH4
+    rule: 1
+    registers:
+    - 148
+    code: 4
+  - name: AFCI MaxArcCH1
+    rule: 1
+    registers:
+    - 149
+    code: 4
+  - name: AFCI MaxArcCH2
+    rule: 1
+    registers:
+    - 150
+    code: 4
+  - name: AFCI MaxArcCH3
+    rule: 1
+    registers:
+    - 151
+    code: 4
+  - name: AFCI MaxArcCH4
+    rule: 1
+    registers:
+    - 152
+    code: 4
+  - name: ACCouplePower
+    rule: 1
+    registers:
+    - 153
+    uom: W
+    code: 4
+  - name: AutoTestTripValue 0
+    rule: 1
+    registers:
+    - 154
+    scale: 0.1
+    uom: V/0. 01Hz
+    code: 4
+  - name: AutoTestTripValue 7
+    rule: 1
+    registers:
+    - 161
+    scale: 0.1
+    uom: V/0. 01Hz
+    code: 4
+  - name: AutoTestTripTime 0
+    rule: 1
+    registers:
+    - 162
+    uom: ms
+    code: 4
+  - name: AutoTestTripTime 7
+    rule: 1
+    registers:
+    - 169
+    uom: ms
+    code: 4
+  - name: Pload
+    rule: 1
+    registers:
+    - 170
+    uom: W
+    code: 4
+  - name: Eload day
+    rule: 1
+    registers:
+    - 171
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eload allL
+    rule: 1
+    registers:
+    - 172
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eload allH
+    rule: 1
+    registers:
+    - 173
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: SwitchState SafetySw
+    rule: 1
+    registers:
+    - 174
+    mask: 15
+    uom: Bit0~4
+    code: 4
+  - name: Pinv S
+    rule: 1
+    registers:
+    - 180
+    uom: W
+    code: 4
+  - name: Pinv T
+    rule: 1
+    registers:
+    - 181
+    uom: W
+    code: 4
+  - name: Prec S
+    rule: 1
+    registers:
+    - 182
+    uom: W
+    code: 4
+  - name: Prec T
+    rule: 1
+    registers:
+    - 183
+    uom: W
+    code: 4
+  - name: Ptogrid S
+    rule: 1
+    registers:
+    - 184
+    uom: W
+    code: 4
+  - name: Ptogrid T
+    rule: 1
+    registers:
+    - 185
+    uom: W
+    code: 4
+  - name: Ptouser S
+    rule: 1
+    registers:
+    - 186
+    uom: W
+    code: 4
+  - name: Ptouser T
+    rule: 1
+    registers:
+    - 187
+    uom: W
+    code: 4
+  - name: GenPower S
+    rule: 1
+    registers:
+    - 188
+    uom: W
+    code: 4
+  - name: GenPower T
+    rule: 1
+    registers:
+    - 189
+    uom: W
+    code: 4
+  - name: IinvRMS S
+    rule: 1
+    registers:
+    - 190
+    scale: 0.01
+    code: 4
+  - name: IinvRMS T
+    rule: 1
+    registers:
+    - 191
+    scale: 0.01
+    code: 4
+  - name: PF S
+    rule: 1
+    registers:
+    - 192
+    scale: 0.001
+    code: 4
+  - name: PF T
+    rule: 1
+    registers:
+    - 193
+    scale: 0.001
+    code: 4
+  - name: PF S
+    rule: 1
+    registers:
+    - 192
+    scale: 0.001
+    code: 4
+  - name: FaultRecord1 YAndM
+    rule: 1
+    registers:
+    - 400
+    code: 4
+  - name: FaultRecord1 DAndH
+    rule: 1
+    registers:
+    - 401
+    code: 4
+  - name: FaultRecord1 MAndS
+    rule: 1
+    registers:
+    - 402
+    code: 4
+  - name: FaultRecord1 Code
+    rule: 1
+    registers:
+    - 403
+    code: 4
+  - name: FaultRecord1 Value
+    rule: 1
+    registers:
+    - 404
+    code: 4
+  - name: FaultRecord1 SetOrClr
+    rule: 1
+    registers:
+    - 405
+    code: 4
+  - name: FaultRecord2 YAndM
+    rule: 1
+    registers:
+    - 406
+    code: 4
+  - name: FaultRecord2 DAndH
+    rule: 1
+    registers:
+    - 407
+    code: 4
+  - name: FaultRecord2 MAndS
+    rule: 1
+    registers:
+    - 408
+    code: 4
+  - name: FaultRecord2 Code
+    rule: 1
+    registers:
+    - 409
+    code: 4
+  - name: FaultRecord2 Value
+    rule: 1
+    registers:
+    - 410
+    code: 4
+  - name: FaultRecord2 SetOrClr
+    rule: 1
+    registers:
+    - 411
+    code: 4
+  - name: FaultRecord100 YAndM
+    rule: 1
+    registers:
+    - 994
+    code: 4
+  - name: FaultRecord100 DAndH
+    rule: 1
+    registers:
+    - 995
+    code: 4
+  - name: FaultRecord100 MAndS
+    rule: 1
+    registers:
+    - 996
+    code: 4
+  - name: FaultRecord100 Code
+    rule: 1
+    registers:
+    - 997
+    code: 4
+  - name: FaultRecord100 Value
+    rule: 1
+    registers:
+    - 998
+    code: 4
+  - name: FaultRecord100 SetOrClr
+    rule: 1
+    registers:
+    - 999
+    code: 4
+  - name: WarnRecord1 YAndM
+    rule: 1
+    registers:
+    - 1000
+    code: 4
+  - name: WarnRecord1 DAndH
+    rule: 1
+    registers:
+    - 1001
+    code: 4
+  - name: WarnRecord1 MAndS
+    rule: 1
+    registers:
+    - 1002
+    code: 4
+  - name: WarnRecord1 Code
+    rule: 1
+    registers:
+    - 1003
+    code: 4
+  - name: WarnRecord1 Value
+    rule: 1
+    registers:
+    - 1004
+    code: 4
+  - name: WarnRecord1 SetOrClr
+    rule: 1
+    registers:
+    - 1005
+    code: 4
+  - name: WarnRecord2 YAndM
+    rule: 1
+    registers:
+    - 1006
+    code: 4
+  - name: WarnRecord2 DAndH
+    rule: 1
+    registers:
+    - 1007
+    code: 4
+  - name: WarnRecord2 MAndS
+    rule: 1
+    registers:
+    - 1008
+    code: 4
+  - name: WarnRecord2 Code
+    rule: 1
+    registers:
+    - 1009
+    code: 4
+  - name: WarnRecord2 Value
+    rule: 1
+    registers:
+    - 1010
+    code: 4
+  - name: WarnRecord2 SetOrClr
+    rule: 1
+    registers:
+    - 1011
+    code: 4
+  - name: WarnRecord100 YAndM
+    rule: 1
+    registers:
+    - 1594
+    code: 4
+  - name: WarnRecord100 DAndH
+    rule: 1
+    registers:
+    - 1595
+    code: 4
+  - name: WarnRecord100 MAndS
+    rule: 1
+    registers:
+    - 1596
+    code: 4
+  - name: WarnRecord100 Code
+    rule: 1
+    registers:
+    - 1597
+    code: 4
+  - name: WarnRecord100 Value
+    rule: 1
+    registers:
+    - 1598
+    code: 4
+  - name: WarnRecord100 SetOrClr
+    rule: 1
+    registers:
+    - 1599
+    code: 4
+  - name: FWCode
+    rule: 5
+    registers:
+    - 7
+    - 8
+  - name: Slave Ver
+    rule: 1
+    registers:
+    - 9
+    mask: 255
+  - name: Com Ver
+    rule: 1
+    registers:
+    - 9
+    mask: 65280
+    shift: 8
+  - name: Cntl Ver
+    rule: 1
+    registers:
+    - 10
+    mask: 255
+  - name: FWVer
+    rule: 1
+    registers:
+    - 10
+    mask: 65280
+    shift: 8
+  - name: ResetSetting EnergyRecordClr
+    rule: 1
+    registers:
+    - 11
+    mask: 1
+  - name: ResetSetting AlltoDefault
+    rule: 1
+    registers:
+    - 11
+    mask: 2
+    shift: 1
+  - name: ResetSetting AdjRatioClr
+    rule: 1
+    registers:
+    - 11
+    mask: 4
+    shift: 2
+  - name: ResetSetting FaultRecordClr
+    rule: 1
+    registers:
+    - 11
+    mask: 8
+    shift: 3
+  - name: ResetSetting InvReboot
+    rule: 1
+    registers:
+    - 11
+    mask: 32
+    shift: 5
+  - name: Time Year
+    rule: 1
+    registers:
+    - 12
+    mask: 255
+  - name: Time Month
+    rule: 1
+    registers:
+    - 12
+    mask: 65280
+    shift: 8
+  - name: Time Date
+    rule: 1
+    registers:
+    - 13
+    mask: 255
+  - name: Time Hour
+    rule: 1
+    registers:
+    - 13
+    mask: 65280
+    shift: 8
+  - name: Time Minute
+    rule: 1
+    registers:
+    - 14
+    mask: 255
+  - name: Time Second
+    rule: 1
+    registers:
+    - 14
+    mask: 65280
+    shift: 8
+  - name: FuncEn EPSEn
+    rule: 1
+    registers:
+    - 21
+    mask: 1
+  - name: FuncEn OVFLoadDerateEn
+    rule: 1
+    registers:
+    - 21
+    mask: 2
+    shift: 1
+  - name: FuncEn DRMSEn
+    rule: 1
+    registers:
+    - 21
+    mask: 4
+    shift: 2
+  - name: FuncEn LVRTEn
+    rule: 1
+    registers:
+    - 21
+    mask: 8
+    shift: 3
+  - name: FuncEn AntiIslandEn
+    rule: 1
+    registers:
+    - 21
+    mask: 16
+    shift: 4
+  - name: FuncEn NeutralDetectEn
+    rule: 1
+    registers:
+    - 21
+    mask: 32
+    shift: 5
+  - name: FuncEn GridOnPowerSSEn
+    rule: 1
+    registers:
+    - 21
+    mask: 64
+    shift: 6
+  - name: FuncEn ACChargeEn
+    rule: 1
+    registers:
+    - 21
+    mask: 128
+    shift: 7
+  - name: FuncEn SWSeamlesslyEn
+    rule: 1
+    registers:
+    - 21
+    mask: 256
+    shift: 8
+  - name: FuncEn SetToStandby
+    rule: 1
+    registers:
+    - 21
+    mask: 512
+    shift: 9
+  - name: FuncEn ForcedDischgEn
+    rule: 1
+    registers:
+    - 21
+    mask: 1024
+    shift: 10
+  - name: FuncEn ForcedChgEn
+    rule: 1
+    registers:
+    - 21
+    mask: 2048
+    shift: 11
+  - name: FuncEn ISOEn
+    rule: 1
+    registers:
+    - 21
+    mask: 4096
+    shift: 12
+  - name: FuncEn GFCIEn
+    rule: 1
+    registers:
+    - 21
+    mask: 8192
+    shift: 13
+  - name: FuncEn DCIEn
+    rule: 1
+    registers:
+    - 21
+    mask: 16384
+    shift: 14
+  - name: FuncEn FeedInGridEn
+    rule: 1
+    registers:
+    - 21
+    mask: 32768
+    shift: 15
+  - name: GridVoltConnLow
+    rule: 1
+    registers:
+    - 25
+    scale: 0.1
+    uom: V
+  - name: GridVoltConnHigh
+    rule: 1
+    registers:
+    - 26
+    scale: 0.1
+    uom: V
+  - name: GridFreqConnLow
+    rule: 1
+    registers:
+    - 27
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqConnHigh
+    rule: 1
+    registers:
+    - 28
+    scale: 0.01
+    uom: Hz
+  - name: GridVoltLimit1Low
+    rule: 1
+    registers:
+    - 29
+    scale: 0.1
+    uom: V
+  - name: GridVoltLimit1High
+    rule: 1
+    registers:
+    - 30
+    scale: 0.1
+    uom: V
+  - name: GridVoltLimit1LowTime
+    rule: 1
+    registers:
+    - 31
+    uom: ms
+  - name: GridVoltLimit1HighTime
+    rule: 1
+    registers:
+    - 32
+    uom: ms
+  - name: GridVoltLimit2Low
+    rule: 1
+    registers:
+    - 33
+    scale: 0.1
+    uom: V
+  - name: GridVoltLimit2High
+    rule: 1
+    registers:
+    - 34
+    scale: 0.1
+    uom: V
+  - name: GridVoltLimit2LowTime
+    rule: 1
+    registers:
+    - 35
+    uom: ms
+  - name: GridVoltLimit2HighTime
+    rule: 1
+    registers:
+    - 36
+    uom: ms
+  - name: GridVoltLimit3Low
+    rule: 1
+    registers:
+    - 37
+    scale: 0.1
+    uom: V
+  - name: GridVoltLimit3High
+    rule: 1
+    registers:
+    - 38
+    scale: 0.1
+    uom: V
+  - name: GridVoltLimit3LowTime
+    rule: 1
+    registers:
+    - 39
+    uom: ms
+  - name: GridVoltLimit3HighTime
+    rule: 1
+    registers:
+    - 40
+    uom: ms
+  - name: GridVoltMovAvgHigh
+    rule: 1
+    registers:
+    - 41
+    scale: 0.1
+    uom: V
+  - name: GridFreqLimit1Low
+    rule: 1
+    registers:
+    - 42
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqLimit1High
+    rule: 1
+    registers:
+    - 43
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqLimit1LowTime
+    rule: 1
+    registers:
+    - 44
+    uom: ms
+  - name: GridFreqLimit1HighTime
+    rule: 1
+    registers:
+    - 45
+    uom: ms
+  - name: GridFreqLimit2Low
+    rule: 1
+    registers:
+    - 46
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqLimit2High
+    rule: 1
+    registers:
+    - 47
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqLimit2LowTime
+    rule: 1
+    registers:
+    - 48
+    uom: ms
+  - name: GridFreqLimit2HighTime
+    rule: 1
+    registers:
+    - 49
+    uom: ms
+  - name: GridFreqLimit3Low
+    rule: 1
+    registers:
+    - 50
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqLimit3High
+    rule: 1
+    registers:
+    - 51
+    scale: 0.01
+    uom: Hz
+  - name: GridFreqLimit3LowTime
+    rule: 1
+    registers:
+    - 52
+    uom: ms
+  - name: GridFreqLimit3HighTime
+    rule: 1
+    registers:
+    - 53
+    uom: ms
+  - name: MaxQPercentForQV
+    rule: 1
+    registers:
+    - 54
+    uom: '%'
+  - name: V1L
+    rule: 1
+    registers:
+    - 55
+    scale: 0.1
+    uom: V
+  - name: V2L
+    rule: 1
+    registers:
+    - 56
+    scale: 0.1
+    uom: V
+  - name: V1H
+    rule: 1
+    registers:
+    - 57
+    scale: 0.1
+    uom: V
+  - name: V2H
+    rule: 1
+    registers:
+    - 58
+    scale: 0.1
+    uom: V
+  - name: ACChgStartHour
+    rule: 1
+    registers:
+    - 68
+    mask: 255
+    uom: h
+  - name: ACChgStartMinute
+    rule: 1
+    registers:
+    - 68
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACChgEndHour
+    rule: 1
+    registers:
+    - 69
+    mask: 255
+    uom: h
+  - name: ACChgEndMinute
+    rule: 1
+    registers:
+    - 69
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACChgStartHour1
+    rule: 1
+    registers:
+    - 70
+    mask: 255
+    uom: h
+  - name: ACChgStartMinute1
+    rule: 1
+    registers:
+    - 70
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACChgEndHour1
+    rule: 1
+    registers:
+    - 71
+    mask: 255
+    uom: h
+  - name: ACChgEndMinute1
+    rule: 1
+    registers:
+    - 71
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACChgStartHour2
+    rule: 1
+    registers:
+    - 72
+    mask: 255
+    uom: h
+  - name: ACChgStartMinute2
+    rule: 1
+    registers:
+    - 72
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACChgEndHour2
+    rule: 1
+    registers:
+    - 73
+    mask: 255
+    uom: h
+  - name: ACChgEndMinute2
+    rule: 1
+    registers:
+    - 73
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ChgFirstStartHour
+    rule: 1
+    registers:
+    - 76
+    mask: 255
+    uom: h
+  - name: ChgFirstStartMinute
+    rule: 1
+    registers:
+    - 76
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ChgFirstEndHour
+    rule: 1
+    registers:
+    - 77
+    mask: 255
+    uom: h
+  - name: ChgFirstEndMinute
+    rule: 1
+    registers:
+    - 77
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ChgFirstStartHour1
+    rule: 1
+    registers:
+    - 78
+    mask: 255
+    uom: h
+  - name: ChgFirstStartMinute1
+    rule: 1
+    registers:
+    - 78
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ChgFirstEndHour1
+    rule: 1
+    registers:
+    - 79
+    mask: 255
+    uom: h
+  - name: ChgFirstEndMinute1
+    rule: 1
+    registers:
+    - 79
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ChgFirstStartHour2
+    rule: 1
+    registers:
+    - 80
+    mask: 255
+    uom: h
+  - name: ChgFirstStartMinute2
+    rule: 1
+    registers:
+    - 80
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ChgFirstEndHour2
+    rule: 1
+    registers:
+    - 81
+    mask: 255
+    uom: h
+  - name: ChgFirstEndMinute2
+    rule: 1
+    registers:
+    - 81
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ForcedDischgStartHour
+    rule: 1
+    registers:
+    - 84
+    mask: 255
+    uom: h
+  - name: ForcedDischgStartMinute
+    rule: 1
+    registers:
+    - 84
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ForcedDischgEndHour
+    rule: 1
+    registers:
+    - 85
+    mask: 255
+    uom: h
+  - name: ForcedDischgEndMinute
+    rule: 1
+    registers:
+    - 85
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ForcedDischgStartHour1
+    rule: 1
+    registers:
+    - 86
+    mask: 255
+    uom: h
+  - name: ForcedDischgStartMinute1
+    rule: 1
+    registers:
+    - 86
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ForcedDischgEndHour1
+    rule: 1
+    registers:
+    - 87
+    mask: 255
+    uom: h
+  - name: ForcedDischgEndMinute1
+    rule: 1
+    registers:
+    - 87
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ForcedDischgStartHour2
+    rule: 1
+    registers:
+    - 88
+    mask: 255
+    uom: h
+  - name: ForcedDischgStartMinute2
+    rule: 1
+    registers:
+    - 88
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ForcedDischgEndHour2
+    rule: 1
+    registers:
+    - 89
+    mask: 255
+    uom: h
+  - name: ForcedDischgEndMinute2
+    rule: 1
+    registers:
+    - 89
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: TemprLowerLimitDischg
+    rule: 1
+    registers:
+    - 106
+    scale: 0.1
+    uom: °C
+  - name: TemprUpperLimitDischg
+    rule: 1
+    registers:
+    - 107
+    scale: 0.1
+    uom: °C
+  - name: TemprLowerLimitChg
+    rule: 1
+    registers:
+    - 108
+    scale: 0.1
+    uom: °C
+  - name: TemprUpperLimitChg
+    rule: 1
+    registers:
+    - 109
+    scale: 0.1
+    uom: °C
+  - name: FunctionEn1 ubPVGridOffEn
+    rule: 1
+    registers:
+    - 110
+    mask: 1
+  - name: FunctionEn1 ubFastZero Export
+    rule: 1
+    registers:
+    - 110
+    mask: 2
+    shift: 1
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 ubMicroGridEn
+    rule: 1
+    registers:
+    - 110
+    mask: 4
+    shift: 2
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 ubBatShared
+    rule: 1
+    registers:
+    - 110
+    mask: 8
+    shift: 3
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 ubChgLastEn
+    rule: 1
+    registers:
+    - 110
+    mask: 16
+    shift: 4
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 CTSampleRatio
+    rule: 1
+    registers:
+    - 110
+    mask: 96
+    shift: 5
+    lookup:
+    - key: 0
+      value: 1/1000
+    - key: 1
+      value: 1/3000
+  - name: FunctionEn1 BuzzerEn
+    rule: 1
+    registers:
+    - 110
+    mask: 128
+    shift: 7
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 PVCTSampleType
+    rule: 1
+    registers:
+    - 110
+    mask: 768
+    shift: 8
+    lookup:
+    - key: 0
+      value: PV power
+    - key: 1
+      value: SpecLoad
+  - name: FunctionEn1 TakeLoadTogether
+    rule: 1
+    registers:
+    - 110
+    mask: 1024
+    shift: 10
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 OnGridWorkingMode
+    rule: 1
+    registers:
+    - 110
+    mask: 2048
+    shift: 11
+  - name: FunctionEn1 PVCTSampleRatio
+    rule: 1
+    registers:
+    - 110
+    mask: 12288
+    shift: 12
+    lookup:
+    - key: 0
+      value: 1/1000
+    - key: 1
+      value: 1/3000
+  - name: FunctionEn1 GreenModeEn
+    rule: 1
+    registers:
+    - 110
+    mask: 16384
+    shift: 14
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: FunctionEn1 EcoModeEn
+    rule: 1
+    registers:
+    - 110
+    mask: 32768
+    shift: 15
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: enable
+  - name: ClearFunction
+    rule: 1
+    registers:
+    - 114
+  - name: PtoUserStartdischg
+    rule: 1
+    registers:
+    - 116
+    uom: W
+  - name: PtoUserStartchg
+    rule: 1
+    registers:
+    - 117
+    uom: W
+  - name: VbatStartDerating
+    rule: 1
+    registers:
+    - 118
+    scale: 0.1
+    uom: V
+  - name: StSysEnable bit HalfHourACChrStartEn
+    rule: 1
+    registers:
+    - 120
+    mask: 1
+    uom: Bit0
+  - name: StSysEnable bit ACChargeType
+    rule: 1
+    registers:
+    - 120
+    mask: 14
+    shift: 1
+    lookup:
+    - key: 0
+      value: disable
+    - key: 1
+      value: according to time
+    - key: 2
+      value: according to voltage
+    - key: 3
+      value: according to SOC
+    - key: 4
+      value: according to VoltageandTime
+    - key: 5
+      value: according to SOC and Time
+  - name: StSysEnable bit DischgCtrlType
+    rule: 1
+    registers:
+    - 120
+    mask: 48
+    shift: 4
+    lookup:
+    - key: 0
+      value: according to voltage
+    - key: 1
+      value: according to SOC
+    - key: 2
+      value: according to both
+  - name: StSysEnable bit OnGridEODType
+    rule: 1
+    registers:
+    - 120
+    mask: 64
+    shift: 6
+    lookup:
+    - key: 0
+      value: according to voltage
+    - key: 1
+      value: according to SOC
+  - name: StSysEnable bit GenChargeType
+    rule: 1
+    registers:
+    - 120
+    mask: 128
+    shift: 7
+    lookup:
+    - key: 0
+      value: According to Battery voltage
+    - key: 1
+      value: According to Battery SOC
+  - name: SOCLowLimitForEPSDischg
+    rule: 1
+    registers:
+    - 125
+    uom: '%'
+  - name: OptimalChg DisChg Time0
+    rule: 1
+    registers:
+    - 126
+    mask: 3
+  - name: OptimalChg DisChg Time1
+    rule: 1
+    registers:
+    - 126
+    mask: 12
+    shift: 2
+  - name: OptimalChg DisChg Time2
+    rule: 1
+    registers:
+    - 126
+    mask: 48
+    shift: 4
+  - name: OptimalChg DisChg Time3
+    rule: 1
+    registers:
+    - 126
+    mask: 192
+    shift: 6
+  - name: OptimalChg DisChg Time4
+    rule: 1
+    registers:
+    - 126
+    mask: 768
+    shift: 8
+  - name: OptimalChg DisChg Time5
+    rule: 1
+    registers:
+    - 126
+    mask: 3072
+    shift: 10
+  - name: OptimalChg DisChg Time6
+    rule: 1
+    registers:
+    - 126
+    mask: 12288
+    shift: 12
+  - name: OptimalChg DisChg Time7
+    rule: 1
+    registers:
+    - 126
+    mask: 49152
+    shift: 14
+  - name: OptimalChg DisChg Time8
+    rule: 1
+    registers:
+    - 127
+    mask: 3
+  - name: OptimalChg DisChg Time9
+    rule: 1
+    registers:
+    - 127
+    mask: 12
+    shift: 2
+  - name: OptimalChg DisChg Time10
+    rule: 1
+    registers:
+    - 127
+    mask: 48
+    shift: 4
+  - name: OptimalChg DisChg Time11
+    rule: 1
+    registers:
+    - 127
+    mask: 192
+    shift: 6
+  - name: OptimalChg DisChg Time12
+    rule: 1
+    registers:
+    - 127
+    mask: 768
+    shift: 8
+  - name: OptimalChg DisChg Time13
+    rule: 1
+    registers:
+    - 127
+    mask: 3072
+    shift: 10
+  - name: OptimalChg DisChg Time14
+    rule: 1
+    registers:
+    - 127
+    mask: 12288
+    shift: 12
+  - name: OptimalChg DisChg Time15
+    rule: 1
+    registers:
+    - 127
+    mask: 49152
+    shift: 14
+  - name: OptimalChg DisChg Time16
+    rule: 1
+    registers:
+    - 128
+    mask: 3
+  - name: OptimalChg DisChg Time17
+    rule: 1
+    registers:
+    - 128
+    mask: 12
+    shift: 2
+  - name: OptimalChg DisChg Time18
+    rule: 1
+    registers:
+    - 128
+    mask: 48
+    shift: 4
+  - name: OptimalChg DisChg Time19
+    rule: 1
+    registers:
+    - 128
+    mask: 192
+    shift: 6
+  - name: OptimalChg DisChg Time20
+    rule: 1
+    registers:
+    - 128
+    mask: 768
+    shift: 8
+  - name: OptimalChg DisChg Time21
+    rule: 1
+    registers:
+    - 128
+    mask: 3072
+    shift: 10
+  - name: OptimalChg DisChg Time22
+    rule: 1
+    registers:
+    - 128
+    mask: 12288
+    shift: 12
+  - name: OptimalChg DisChg Time23
+    rule: 1
+    registers:
+    - 128
+    mask: 49152
+    shift: 14
+  - name: OptimalChg DisChg Time24
+    rule: 1
+    registers:
+    - 129
+    mask: 3
+  - name: OptimalChg DisChg Time25
+    rule: 1
+    registers:
+    - 129
+    mask: 12
+    shift: 2
+  - name: OptimalChg DisChg Time26
+    rule: 1
+    registers:
+    - 129
+    mask: 48
+    shift: 4
+  - name: OptimalChg DisChg Time27
+    rule: 1
+    registers:
+    - 129
+    mask: 192
+    shift: 6
+  - name: OptimalChg DisChg Time28
+    rule: 1
+    registers:
+    - 129
+    mask: 768
+    shift: 8
+  - name: OptimalChg DisChg Time29
+    rule: 1
+    registers:
+    - 129
+    mask: 3072
+    shift: 10
+  - name: OptimalChg DisChg Time30
+    rule: 1
+    registers:
+    - 129
+    mask: 12288
+    shift: 12
+  - name: OptimalChg DisChg Time31
+    rule: 1
+    registers:
+    - 129
+    mask: 49152
+    shift: 14
+  - name: OptimalChg DisChg Time32
+    rule: 1
+    registers:
+    - 130
+    mask: 3
+  - name: OptimalChg DisChg Time33
+    rule: 1
+    registers:
+    - 130
+    mask: 12
+    shift: 2
+  - name: OptimalChg DisChg Time34
+    rule: 1
+    registers:
+    - 130
+    mask: 48
+    shift: 4
+  - name: OptimalChg DisChg Time35
+    rule: 1
+    registers:
+    - 130
+    mask: 192
+    shift: 6
+  - name: OptimalChg DisChg Time36
+    rule: 1
+    registers:
+    - 130
+    mask: 768
+    shift: 8
+  - name: OptimalChg DisChg Time37
+    rule: 1
+    registers:
+    - 130
+    mask: 3072
+    shift: 10
+  - name: OptimalChg DisChg Time38
+    rule: 1
+    registers:
+    - 130
+    mask: 12288
+    shift: 12
+  - name: OptimalChg DisChg Time39
+    rule: 1
+    registers:
+    - 130
+    mask: 49152
+    shift: 14
+  - name: OptimalChg DisChg Time40
+    rule: 1
+    registers:
+    - 131
+    mask: 3
+  - name: OptimalChg DisChg Time41
+    rule: 1
+    registers:
+    - 131
+    mask: 12
+    shift: 2
+  - name: OptimalChg DisChg Time42
+    rule: 1
+    registers:
+    - 131
+    mask: 48
+    shift: 4
+  - name: OptimalChg DisChg Time43
+    rule: 1
+    registers:
+    - 131
+    mask: 192
+    shift: 6
+  - name: OptimalChg DisChg Time44
+    rule: 1
+    registers:
+    - 131
+    mask: 768
+    shift: 8
+  - name: OptimalChg DisChg Time45
+    rule: 1
+    registers:
+    - 131
+    mask: 3072
+    shift: 10
+  - name: OptimalChg DisChg Time46
+    rule: 1
+    registers:
+    - 131
+    mask: 12288
+    shift: 12
+  - name: OptimalChg DisChg Time47
+    rule: 1
+    registers:
+    - 131
+    mask: 49152
+    shift: 14
+  - name: BatCellVoltLow
+    rule: 1
+    registers:
+    - 132
+    mask: 255
+    scale: 0.1
+    uom: V
+  - name: BatCellVoltHigh
+    rule: 1
+    registers:
+    - 132
+    mask: 65280
+    shift: 8
+    scale: 0.1
+    uom: V
+  - name: BatCellSerialNum
+    rule: 1
+    registers:
+    - 133
+    mask: 255
+  - name: BatCellParaNum
+    rule: 1
+    registers:
+    - 133
+    mask: 65280
+    shift: 8
+  - name: SpecLoadCompensate
+    rule: 1
+    registers:
+    - 137
+    uom: W
+  - name: ACFirstStartHour
+    rule: 1
+    registers:
+    - 152
+    mask: 255
+    uom: h
+  - name: ACFirstStartMinute
+    rule: 1
+    registers:
+    - 152
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACFirstEndHour
+    rule: 1
+    registers:
+    - 153
+    mask: 255
+    uom: h
+  - name: ACFirstEndMinute
+    rule: 1
+    registers:
+    - 153
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACFirstStartHour1
+    rule: 1
+    registers:
+    - 154
+    mask: 255
+    uom: h
+  - name: ACFirstStartMinute1
+    rule: 1
+    registers:
+    - 154
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACFirstEndHour1
+    rule: 1
+    registers:
+    - 155
+    mask: 255
+    uom: h
+  - name: ACFirstEndMinute1
+    rule: 1
+    registers:
+    - 155
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACFirstStartHour2
+    rule: 1
+    registers:
+    - 156
+    mask: 255
+    uom: h
+  - name: ACFirstStartMinute2
+    rule: 1
+    registers:
+    - 156
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: ACFirstEndHour2
+    rule: 1
+    registers:
+    - 157
+    mask: 255
+    uom: h
+  - name: ACFirstEndMinute2
+    rule: 1
+    registers:
+    - 157
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: MaxGridInputPower
+    rule: 1
+    registers:
+    - 176
+    uom: W
+  - name: GenRatePower
+    rule: 1
+    registers:
+    - 177
+    uom: W
+  - name: UFunctionEn2 ACCTDirection
+    rule: 1
+    registers:
+    - 179
+    mask: 1
+  - name: UFunctionEn2 PVCTDirection
+    rule: 1
+    registers:
+    - 179
+    mask: 2
+    shift: 1
+  - name: UFunctionEn2 AFCIAlarmClr
+    rule: 1
+    registers:
+    - 179
+    mask: 4
+    shift: 2
+  - name: UFunctionEn2 BatWakeupEn PVSellFirst
+    rule: 1
+    registers:
+    - 179
+    mask: 8
+    shift: 3
+  - name: UFunctionEn2 VoltWattEn
+    rule: 1
+    registers:
+    - 179
+    mask: 16
+    shift: 4
+  - name: UFunctionEn2 TriptimeUnit
+    rule: 1
+    registers:
+    - 179
+    mask: 32
+    shift: 5
+  - name: UFunctionEn2 ActPowerCMDEn
+    rule: 1
+    registers:
+    - 179
+    mask: 64
+    shift: 6
+  - name: UFunctionEn2 ubGridPeakShaving
+    rule: 1
+    registers:
+    - 179
+    mask: 128
+    shift: 7
+  - name: UFunctionEn2 ubGenPeakShaving
+    rule: 1
+    registers:
+    - 179
+    mask: 256
+    shift: 8
+  - name: UFunctionEn2 ubBatChgcontrol
+    rule: 1
+    registers:
+    - 179
+    mask: 512
+    shift: 9
+  - name: UFunctionEn2 ubBatDischgControl
+    rule: 1
+    registers:
+    - 179
+    mask: 1024
+    shift: 10
+  - name: UFunctionEn2 ubACcou pling
+    rule: 1
+    registers:
+    - 179
+    mask: 2048
+    shift: 11
+  - name: UFunctionEn2 ubPVArcEn
+    rule: 1
+    registers:
+    - 179
+    mask: 4096
+    shift: 12
+  - name: UFunctionEn2 ubSmartLoadEn
+    rule: 1
+    registers:
+    - 179
+    mask: 8192
+    shift: 13
+  - name: UFunctionEn2 ubRSDDisable
+    rule: 1
+    registers:
+    - 179
+    mask: 16384
+    shift: 14
+  - name: UFunctionEn2 OnGridAlwaysOn
+    rule: 1
+    registers:
+    - 179
+    mask: 32768
+    shift: 15
+  - name: AFCIArcThreshold
+    rule: 1
+    registers:
+    - 180
+  - name: VoltWatt V1
+    rule: 1
+    registers:
+    - 181
+    scale: 0.1
+    uom: V
+  - name: VoltWatt V2
+    rule: 1
+    registers:
+    - 182
+    scale: 0.1
+    uom: V
+  - name: Vref QV
+    rule: 1
+    registers:
+    - 185
+    scale: 0.1
+    uom: V
+  - name: Q3 QV
+    rule: 1
+    registers:
+    - 187
+    uom: '%'
+  - name: Q4 QV
+    rule: 1
+    registers:
+    - 188
+    uom: '%'
+  - name: P1 QP
+    rule: 1
+    registers:
+    - 189
+    uom: '%'
+  - name: P2 QP
+    rule: 1
+    registers:
+    - 190
+    uom: '%'
+  - name: P3 QP
+    rule: 1
+    registers:
+    - 191
+    uom: '%'
+  - name: P4 QP
+    rule: 1
+    registers:
+    - 192
+    uom: '%'
+  - name: GridRegulation
+    rule: 1
+    registers:
+    - 203
+  - name: PeakShavingStartHour
+    rule: 1
+    registers:
+    - 209
+    mask: 255
+    uom: h
+  - name: PeakShavingStartMinute
+    rule: 1
+    registers:
+    - 209
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: PeakShavingEndHour
+    rule: 1
+    registers:
+    - 210
+    mask: 255
+    uom: h
+  - name: PeakShavingEndMinute
+    rule: 1
+    registers:
+    - 210
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: PeakShavingStartHour1
+    rule: 1
+    registers:
+    - 211
+    mask: 255
+    uom: h
+  - name: PeakShavingStartMinute1
+    rule: 1
+    registers:
+    - 211
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: PeakShavingEndHour1
+    rule: 1
+    registers:
+    - 212
+    mask: 255
+    uom: h
+  - name: PeakShavingEndMinute1
+    rule: 1
+    registers:
+    - 212
+    mask: 65280
+    shift: 8
+    uom: min
+  - name: LCDVersion
+    rule: 1
+    registers:
+    - 224
+    mask: 255
+  - name: LCDScreenType
+    rule: 1
+    registers:
+    - 224
+    mask: 768
+    shift: 8
+    lookup:
+    - key: 0
+      value: big screen
+    - key: 1
+      value: small screen
+    - key: 2
+      value: unknown
+    - key: 3
+      value: unknown
+    - key: 4
+      value: unknown
+    - key: 5
+      value: unknown
+    - key: 6
+      value: unknown
+    - key: 7
+      value: unknown
+  - name: LCDMachineModelCode
+    rule: 1
+    registers:
+    - 224
+    mask: 64512
+    shift: 10
+    lookup:
+    - key: 0
+      value: 12K
+    - key: 1
+      value: All-in-one
+    - key: 2
+      value: Three phase inverter
+  - name: Resvd
+    rule: 1
+    registers:
+    - 226
+    mask: 3
+  - name: Function3 ExCtEn
+    rule: 1
+    registers:
+    - 226
+    mask: 4
+    shift: 2
+  - name: Function3 RunwithoutGrid
+    rule: 1
+    registers:
+    - 226
+    mask: 8
+    shift: 3
+  - name: Function3 NPeRlyEn
+    rule: 1
+    registers:
+    - 226
+    mask: 16
+    shift: 4
+- group: Settings
+  items:
+  - name: Com Addr
+    rule: 1
+    registers:
+    - 15
+    platform: number
+    range:
+      min: 0
+      max: 150
+    code:
+      read: 3
+      write: 6
+  - name: Language
+    rule: 1
+    registers:
+    - 16
+    lookup:
+    - key: 0
+      value: English
+    - key: 1
+      value: German
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: PVInputModel
+    rule: 1
+    registers:
+    - 20
+    platform: number
+    range:
+      min: 0
+      max: 7
+    code:
+      read: 3
+      write: 6
+  - name: StartPVVolt
+    rule: 1
+    registers:
+    - 22
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 900
+      max: 5000
+    code:
+      read: 3
+      write: 6
+  - name: ConnectTime
+    rule: 1
+    registers:
+    - 23
+    uom: s
+    platform: number
+    range:
+      min: 30
+      max: 600
+    code:
+      read: 3
+      write: 6
+  - name: ReconnectTime
+    rule: 1
+    registers:
+    - 24
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 900
+    code:
+      read: 3
+      write: 6
+  - name: ReactivePowerCMDType
+    rule: 1
+    registers:
+    - 59
+    lookup:
+    - key: 0
+      value: unit power factor
+    - key: 1
+      value: fixed PF
+    - key: 2
+      value: 'default PF curve (American machine: Q(P))'
+    - key: 3
+      value: custom PF curve
+    - key: 4
+      value: capacitive reactive power percentage
+    - key: 5
+      value: inductive reactive power percentage
+    - key: 6
+      value: QV curve
+    - key: 7
+      value: QV_Dynamic
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ActivePowerPercentCMD
+    rule: 1
+    registers:
+    - 60
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ReactivePowerPercentCMD
+    rule: 1
+    registers:
+    - 61
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 60
+    code:
+      read: 3
+      write: 6
+  - name: PFCMD
+    rule: 1
+    registers:
+    - 62
+    scale: 0.001
+    platform: number
+    range:
+      min: 750
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: PowerSoftStartSlope
+    rule: 1
+    registers:
+    - 63
+    uom: '%/min'
+    platform: number
+    range:
+      min: 1
+      max: 4000
+    code:
+      read: 3
+      write: 6
+  - name: ChargePowerPercentCMD
+    rule: 1
+    registers:
+    - 64
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: DischgPowerPercentCMD
+    rule: 1
+    registers:
+    - 65
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ACChgPowerCMD
+    rule: 1
+    registers:
+    - 66
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ACChgSOCLimit
+    rule: 1
+    registers:
+    - 67
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ChgFirstPowerCMD
+    rule: 1
+    registers:
+    - 74
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ChgFirstSOCLimit
+    rule: 1
+    registers:
+    - 75
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ForcedDischgPowerCMD
+    rule: 1
+    registers:
+    - 82
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ForcedDischgSOCLimit
+    rule: 1
+    registers:
+    - 83
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: EPSVoltageSet
+    rule: 1
+    registers:
+    - 90
+    uom: V
+    platform: number
+    range:
+      min: 208
+      max: 277
+    code:
+      read: 3
+      write: 6
+  - name: EPSFreqSet
+    rule: 1
+    registers:
+    - 91
+    uom: Hz
+    platform: number
+    range:
+      min: 50
+      max: 60
+    code:
+      read: 3
+      write: 6
+  - name: LockInGridVForPFCurve
+    rule: 1
+    registers:
+    - 92
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 2300
+      max: 3000
+    code:
+      read: 3
+      write: 6
+  - name: LockOutGridVForPFCurve
+    rule: 1
+    registers:
+    - 93
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 1500
+      max: 3000
+    code:
+      read: 3
+      write: 6
+  - name: LockInPowerForQVCurve
+    rule: 1
+    registers:
+    - 94
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: LockOutPowerForQVCurve
+    rule: 1
+    registers:
+    - 95
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: DelayTimeForQVCurve
+    rule: 1
+    registers:
+    - 96
+    uom: ms
+    platform: number
+    range:
+      min: 0
+      max: 2000
+    code:
+      read: 3
+      write: 6
+  - name: DelayTimeForOverFDerate
+    rule: 1
+    registers:
+    - 97
+    uom: ms
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: ChargeVoltRef
+    rule: 1
+    registers:
+    - 99
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 500
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: CutVoltForDischg
+    rule: 1
+    registers:
+    - 100
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 520
+    code:
+      read: 3
+      write: 6
+  - name: ChargeRate ChargeCurr
+    rule: 1
+    registers:
+    - 101
+    uom: A
+    platform: number
+    range:
+      min: 0
+      max: 140
+    code:
+      read: 3
+      write: 6
+  - name: DischgRate DischgCurr
+    rule: 1
+    registers:
+    - 102
+    uom: A
+    platform: number
+    range:
+      min: 0
+      max: 140
+    code:
+      read: 3
+      write: 6
+  - name: MaxBackFlow
+    rule: 1
+    registers:
+    - 103
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: EOD
+    rule: 1
+    registers:
+    - 105
+    uom: '%'
+    platform: number
+    range:
+      min: 10
+      max: 90
+    code:
+      read: 3
+      write: 6
+  - name: SetSystemType
+    rule: 1
+    registers:
+    - 112
+    lookup:
+    - key: 0
+      value: no parallel (single one)
+    - key: 1
+      value: Single-phase parallel operation forms a single-phase system. (Primary, which will not show on off-grid mode)
+    - key: 2
+      value: Secondary (will not show on off-grid mode)
+    - key: 3
+      value: Single phase parallel operation forms a three phase system (Primary, which will not show on off-grid mode)
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: SetComposedPhase
+    rule: 1
+    registers:
+    - 113
+    platform: number
+    range:
+      min: 1
+      max: 3
+    code:
+      read: 3
+      write: 6
+  - name: OVFDerateStartPoint
+    rule: 1
+    registers:
+    - 115
+    scale: 0.01
+    uom: Hz
+    platform: number
+    range:
+      min: 5000
+      max: 5200
+    code:
+      read: 3
+      write: 6
+  - name: WCT PowerOffset
+    rule: 2
+    registers:
+    - 119
+    uom: W
+    platform: number
+    range:
+      min: -1000
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: OVFDerateEndPoint
+    rule: 1
+    registers:
+    - 124
+    scale: 0.01
+    uom: Hz
+    platform: number
+    range:
+      min: 5000
+      max: 5200
+    code:
+      read: 3
+      write: 6
+  - name: UVFDerateStartPoint
+    rule: 1
+    registers:
+    - 134
+    scale: 0.01
+    uom: Hz
+    platform: number
+    range:
+      min: 4500
+      max: 5000
+    code:
+      read: 3
+      write: 6
+  - name: UVFDerateEndPoint
+    rule: 1
+    registers:
+    - 135
+    scale: 0.01
+    uom: Hz
+    platform: number
+    range:
+      min: 4500
+      max: 5000
+    code:
+      read: 3
+      write: 6
+  - name: OVFDerateRatio
+    rule: 1
+    registers:
+    - 136
+    uom: '%Pm/Hz'
+    platform: number
+    range:
+      min: 1
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ChargePowerPercentCMD
+    rule: 1
+    registers:
+    - 138
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: DischgPowerPercentCMD
+    rule: 1
+    registers:
+    - 139
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: ACChgPowerCMD
+    rule: 1
+    registers:
+    - 140
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: ChgFirstPowerCMD
+    rule: 1
+    registers:
+    - 141
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: ForcedDischgPowerCMD
+    rule: 1
+    registers:
+    - 142
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: ActivePowerPercentCMD
+    rule: 1
+    registers:
+    - 143
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: FloatChargeVolt
+    rule: 1
+    registers:
+    - 144
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 500
+      max: 560
+    code:
+      read: 3
+      write: 6
+  - name: OutputPrioConfig
+    rule: 1
+    registers:
+    - 145
+    lookup:
+    - key: 0
+      value: bat first
+    - key: 1
+      value: PV first
+    - key: 2
+      value: AC first
+    - key: 3
+      value: Unknown
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: LineMode
+    rule: 1
+    registers:
+    - 146
+    lookup:
+    - key: 0
+      value: APL(90-280V 20ms)
+    - key: 1
+      value: UPS (170-280V 10ms)
+    - key: 2
+      value: GEN (90-280V 20ms)
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Battery capacity
+    rule: 1
+    registers:
+    - 147
+    uom: Ah
+    platform: number
+    range:
+      min: 0
+      max: 10000
+    code:
+      read: 3
+      write: 6
+  - name: Battery nominal Voltage
+    rule: 1
+    registers:
+    - 148
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: EqualizationVolt
+    rule: 1
+    registers:
+    - 149
+    platform: number
+    range:
+      min: 500
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: EqualizationInterval
+    rule: 1
+    registers:
+    - 150
+    uom: Day
+    platform: number
+    range:
+      min: 0
+      max: 365
+    code:
+      read: 3
+      write: 6
+  - name: EqualizationTime
+    rule: 1
+    registers:
+    - 151
+    uom: h
+    platform: number
+    range:
+      min: 0
+      max: 24
+    code:
+      read: 3
+      write: 6
+  - name: ACChgStartVolt
+    rule: 1
+    registers:
+    - 158
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 385
+      max: 520
+    code:
+      read: 3
+      write: 6
+  - name: ACChgEndVolt
+    rule: 1
+    registers:
+    - 159
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: ACChgStartSOC
+    rule: 1
+    registers:
+    - 160
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 90
+    code:
+      read: 3
+      write: 6
+  - name: BatLowVoltage
+    rule: 1
+    registers:
+    - 162
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 500
+    code:
+      read: 3
+      write: 6
+  - name: BatLowBackVoltage
+    rule: 1
+    registers:
+    - 163
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 420
+      max: 520
+    code:
+      read: 3
+      write: 6
+  - name: BatLowSOC
+    rule: 1
+    registers:
+    - 164
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 90
+    code:
+      read: 3
+      write: 6
+  - name: BatLowBackSOC
+    rule: 1
+    registers:
+    - 165
+    uom: '%'
+    platform: number
+    range:
+      min: 20
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: BatLowtoUtilityVoltage
+    rule: 1
+    registers:
+    - 166
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 444
+      max: 514
+    code:
+      read: 3
+      write: 6
+  - name: BatLowtoUtilitySOC
+    rule: 1
+    registers:
+    - 167
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ACCharge Bat Current
+    rule: 1
+    registers:
+    - 168
+    uom: A
+    platform: number
+    range:
+      min: 0
+      max: 140
+    code:
+      read: 3
+      write: 6
+  - name: OngridEOD Voltage
+    rule: 1
+    registers:
+    - 169
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 560
+    code:
+      read: 3
+      write: 6
+  - name: SOCCurve BatVolt1
+    rule: 1
+    registers:
+    - 171
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 600
+    code:
+      read: 3
+      write: 6
+  - name: SOCCurve BatVolt 2
+    rule: 1
+    registers:
+    - 172
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 600
+    code:
+      read: 3
+      write: 6
+  - name: SOCCurve SOC1
+    rule: 1
+    registers:
+    - 173
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: SOCCurve SOC2
+    rule: 1
+    registers:
+    - 174
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: SOCCurve InnerResista nce
+    rule: 1
+    registers:
+    - 175
+    uom: m?
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: VoltWatt DelayTime
+    rule: 1
+    registers:
+    - 183
+    uom: ms
+    platform: number
+    range:
+      min: 500
+      max: 60000
+    code:
+      read: 3
+      write: 6
+  - name: VoltWatt P2
+    rule: 1
+    registers:
+    - 184
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 200
+    code:
+      read: 3
+      write: 6
+  - name: Vref filtertime
+    rule: 1
+    registers:
+    - 186
+    uom: s
+    platform: number
+    range:
+      min: 300
+      max: 5000
+    code:
+      read: 3
+      write: 6
+  - name: UVFIncreaseRatio
+    rule: 1
+    registers:
+    - 193
+    uom: '%Pm/Hz'
+    platform: number
+    range:
+      min: 1
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: GenChgStartVolt
+    rule: 1
+    registers:
+    - 194
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 384
+      max: 520
+    code:
+      read: 3
+      write: 6
+  - name: GenChgEndVolt
+    rule: 1
+    registers:
+    - 195
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: GenChgStartSOC
+    rule: 1
+    registers:
+    - 196
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 90
+    code:
+      read: 3
+      write: 6
+  - name: GenChgEndSOC
+    rule: 1
+    registers:
+    - 197
+    uom: '%'
+    platform: number
+    range:
+      min: 20
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: MaxGenChgBatCurr
+    rule: 1
+    registers:
+    - 198
+    uom: A
+    platform: number
+    range:
+      min: 0
+      max: 60
+    code:
+      read: 3
+      write: 6
+  - name: OverTempDeratePoint
+    rule: 1
+    registers:
+    - 199
+    scale: 0.1
+    uom: °C
+    platform: number
+    range:
+      min: 600
+      max: 900
+    code:
+      read: 3
+      write: 6
+  - name: ChgFirstEndVolt
+    rule: 1
+    registers:
+    - 201
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: ForceDichgEndVolt
+    rule: 1
+    registers:
+    - 202
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 560
+    code:
+      read: 3
+      write: 6
+  - name: LeadCapacity
+    rule: 1
+    registers:
+    - 204
+    uom: Ah
+    platform: number
+    range:
+      min: 50
+      max: 850
+    code:
+      read: 3
+      write: 6
+  - name: GridType
+    rule: 1
+    registers:
+    - 205
+    lookup:
+    - key: 0
+      value: Split240V
+    - key: 1
+      value: Split208V
+    - key: 2
+      value: Single240V
+    - key: 3
+      value: Single230V
+    - key: 4
+      value: Split200V
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: GridPeakShavingPower
+    rule: 1
+    registers:
+    - 206
+    scale: 0.1
+    uom: kW
+    platform: number
+    range:
+      min: 0
+      max: 255
+    code:
+      read: 3
+      write: 6
+  - name: GridPeakShavingSOC
+    rule: 1
+    registers:
+    - 207
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: GridPeakShavingVolt
+    rule: 1
+    registers:
+    - 208
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: SmartLoadOnVolt
+    rule: 1
+    registers:
+    - 213
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: SmartLoadOffVolt
+    rule: 1
+    registers:
+    - 214
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 520
+    code:
+      read: 3
+      write: 6
+  - name: SmartLoadOnSOC
+    rule: 1
+    registers:
+    - 215
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: SmartLoadOffSOC
+    rule: 1
+    registers:
+    - 216
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: StartPVpower
+    rule: 1
+    registers:
+    - 217
+    scale: 0.1
+    uom: kW
+    platform: number
+    range:
+      min: 0
+      max: 120
+    code:
+      read: 3
+      write: 6
+  - name: GridPeakShavingSOC1
+    rule: 1
+    registers:
+    - 218
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: GridPeakShavingVolt1
+    rule: 1
+    registers:
+    - 219
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 590
+    code:
+      read: 3
+      write: 6
+  - name: ACCoupleStartSOC
+    rule: 1
+    registers:
+    - 220
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 80
+    code:
+      read: 3
+      write: 6
+  - name: ACCoupleEndSOC
+    rule: 1
+    registers:
+    - 221
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: ACCoupleStartVolt
+    rule: 1
+    registers:
+    - 222
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 520
+    code:
+      read: 3
+      write: 6
+  - name: ACCoupleEndVolt
+    rule: 1
+    registers:
+    - 223
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 560
+    code:
+      read: 3
+      write: 6

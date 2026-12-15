@@ -1,0 +1,412 @@
+# Voltronic Power PI30 ASCII protocol (QPIGS / QPIRI / QMOD / QPIWS), RS232 2400 8N1.
+# Used by Axpert (King, VM II/III, MKS, MAX), MPP Solar PIP, EASUN ISolar SMx, MUST PH1800,
+# PowMr / Mecer / Infinisolar off-grid models that answer "QPIGS".
+# Values come from solarlink/protocols.py (Pi30Transport) as virtual registers.
+# Settings are sent as POP / PCP / MCHGC / MUCHGC / PBCV / PBDV / PSDV / PCVV / PBFT / PBT commands.
+# Not yet tested on a real device.
+#
+info:
+  manufacturer: Voltronic (Axpert / MPP / EASUN / MUST)
+  model: PI30 off-grid / hybrid
+  protocol: pi30
+  max_request: 30
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Live
+  items:
+  - name: Grid Voltage
+    rule: 1
+    registers:
+    - 0
+    scale: 0.1
+    uom: V
+  - name: Grid Frequency
+    rule: 1
+    registers:
+    - 1
+    scale: 0.1
+    uom: Hz
+  - name: AC Output Voltage
+    rule: 1
+    registers:
+    - 2
+    scale: 0.1
+    uom: V
+  - name: AC Output Frequency
+    rule: 1
+    registers:
+    - 3
+    scale: 0.1
+    uom: Hz
+  - name: AC Output Apparent Power
+    rule: 1
+    registers:
+    - 4
+    uom: VA
+  - name: Load Power
+    rule: 1
+    registers:
+    - 5
+    uom: W
+  - name: Load Percent
+    rule: 1
+    registers:
+    - 6
+    uom: '%'
+  - name: Bus Voltage
+    rule: 1
+    registers:
+    - 7
+    uom: V
+  - name: Battery Voltage
+    rule: 1
+    registers:
+    - 8
+    scale: 0.01
+    uom: V
+  - name: Battery Charging Current
+    rule: 1
+    registers:
+    - 9
+    uom: A
+  - name: Battery SOC
+    rule: 1
+    registers:
+    - 10
+    uom: '%'
+  - name: Heatsink Temperature
+    rule: 2
+    registers:
+    - 11
+    uom: °C
+  - name: PV Input Current
+    rule: 1
+    registers:
+    - 12
+    scale: 0.1
+    uom: A
+  - name: PV Input Voltage
+    rule: 1
+    registers:
+    - 13
+    scale: 0.1
+    uom: V
+  - name: Battery Voltage from SCC
+    rule: 1
+    registers:
+    - 14
+    scale: 0.01
+    uom: V
+  - name: Battery Discharge Current
+    rule: 1
+    registers:
+    - 15
+    uom: A
+  - name: Battery Power
+    rule: 2
+    registers:
+    - 21
+    uom: W
+  - name: PV Power
+    rule: 1
+    registers:
+    - 22
+    uom: W
+  - name: Device Status Bits
+    rule: 1
+    registers:
+    - 16
+    flags:
+      7: SBU priority version
+      6: Configuration changed
+      5: SCC firmware updated
+      4: Load on
+      3: Battery steady while charging
+      2: Charging on
+      1: SCC charging on
+      0: AC charging on
+  - name: Mode
+    rule: 1
+    registers:
+    - 200
+    lookup:
+    - key: 0
+      value: Power on
+    - key: 1
+      value: Standby
+    - key: 2
+      value: Line (grid)
+    - key: 3
+      value: Battery
+    - key: 4
+      value: Fault
+    - key: 5
+      value: Power saving
+    - key: 6
+      value: Shutdown
+    - key: 99
+      value: Unknown
+  - name: Warnings
+    rule: 3
+    registers:
+    - 210
+    - 211
+    flags:
+      0: Reserved
+      1: Inverter fault
+      2: Bus over
+      3: Bus under
+      4: Bus soft fail
+      5: Line fail
+      6: OPV short
+      7: Inverter voltage too low
+      8: Inverter voltage too high
+      9: Over temperature
+      10: Fan locked
+      11: Battery voltage high
+      12: Battery low alarm
+      14: Battery under shutdown
+      16: Over load
+      17: EEPROM fault
+      18: Inverter over current
+      19: Inverter soft fail
+      20: Self test fail
+      21: OP DC voltage over
+      22: Battery open
+      23: Current sensor fail
+      24: Battery short
+      25: Power limit
+      26: PV voltage high
+      27: MPPT overload fault
+      28: MPPT overload warning
+      29: Battery too low to charge
+- group: Rated
+  items:
+  - name: Grid Rating Voltage
+    rule: 1
+    registers:
+    - 100
+    scale: 0.1
+    uom: V
+  - name: Grid Rating Current
+    rule: 1
+    registers:
+    - 101
+    scale: 0.1
+    uom: A
+  - name: AC Output Rating Voltage
+    rule: 1
+    registers:
+    - 102
+    scale: 0.1
+    uom: V
+  - name: AC Output Rating Frequency
+    rule: 1
+    registers:
+    - 103
+    scale: 0.1
+    uom: Hz
+  - name: AC Output Rating Current
+    rule: 1
+    registers:
+    - 104
+    scale: 0.1
+    uom: A
+  - name: AC Output Rating Apparent Power
+    rule: 1
+    registers:
+    - 105
+    uom: VA
+  - name: AC Output Rating Active Power
+    rule: 1
+    registers:
+    - 106
+    uom: W
+  - name: Battery Rating Voltage
+    rule: 1
+    registers:
+    - 107
+    scale: 0.1
+    uom: V
+  - name: Parallel Max Number
+    rule: 1
+    registers:
+    - 118
+  - name: Machine Type
+    rule: 1
+    registers:
+    - 119
+    lookup:
+    - key: 0
+      value: Grid tie
+    - key: 1
+      value: Off grid
+    - key: 10
+      value: Hybrid
+  - name: Topology
+    rule: 1
+    registers:
+    - 120
+    lookup:
+    - key: 0
+      value: Transformerless
+    - key: 1
+      value: Transformer
+  - name: Output Mode
+    rule: 1
+    registers:
+    - 121
+    lookup:
+    - key: 0
+      value: Single
+    - key: 1
+      value: Parallel
+    - key: 2
+      value: Phase 1 of 3
+    - key: 3
+      value: Phase 2 of 3
+    - key: 4
+      value: Phase 3 of 3
+  - name: Input Voltage Range
+    rule: 1
+    registers:
+    - 115
+    lookup:
+    - key: 0
+      value: Appliance
+    - key: 1
+      value: UPS
+  - name: Serial Number
+    rule: 5
+    registers:
+    - 220
+    - 221
+    - 222
+    - 223
+    - 224
+    - 225
+    - 226
+    - 227
+    - 228
+    - 229
+  - name: Firmware
+    rule: 5
+    registers:
+    - 235
+    - 236
+    - 237
+    - 238
+    - 239
+    - 240
+    - 241
+    - 242
+- group: Settings
+  items:
+  - name: Output Source Priority
+    rule: 1
+    registers:
+    - 116
+    platform: select
+    lookup:
+    - key: 0
+      value: Utility first
+    - key: 1
+      value: Solar first
+    - key: 2
+      value: SBU (solar, battery, utility)
+  - name: Charger Source Priority
+    rule: 1
+    registers:
+    - 117
+    platform: select
+    lookup:
+    - key: 0
+      value: Utility first
+    - key: 1
+      value: Solar first
+    - key: 2
+      value: Solar and utility
+    - key: 3
+      value: Only solar
+  - name: Battery Type
+    rule: 1
+    registers:
+    - 112
+    platform: select
+    lookup:
+    - key: 0
+      value: AGM
+    - key: 1
+      value: Flooded
+    - key: 2
+      value: User
+  - name: Max Utility Charging Current
+    rule: 1
+    registers:
+    - 113
+    uom: A
+    platform: number
+    range:
+      min: 2
+      max: 120
+  - name: Max Charging Current
+    rule: 1
+    registers:
+    - 114
+    uom: A
+    platform: number
+    range:
+      min: 10
+      max: 150
+  - name: Battery Recharge Voltage
+    rule: 1
+    registers:
+    - 108
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 440
+      max: 510
+  - name: Battery Re-discharge Voltage
+    rule: 1
+    registers:
+    - 122
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 0
+      max: 580
+  - name: Battery Cut-off Voltage
+    rule: 1
+    registers:
+    - 109
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 400
+      max: 480
+  - name: Battery Bulk (CV) Voltage
+    rule: 1
+    registers:
+    - 110
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 584
+  - name: Battery Float Voltage
+    rule: 1
+    registers:
+    - 111
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 480
+      max: 584

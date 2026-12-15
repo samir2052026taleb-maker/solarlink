@@ -1,0 +1,354 @@
+# JK BMS (B1A..B2A, BD6A..BD4A ...) "4E 57" protocol on the RS485 / UART (GPS) port, 115200 8N1.
+# Needs a JK RS485 adapter, then an RS485-to-Ethernet gateway (raw TCP) or USB adapter. Read-only.
+# Values come from solarlink/protocols.py (JkTransport). Not yet tested on a real device.
+#
+info:
+  manufacturer: JK BMS
+  model: JK BMS (4E57 protocol)
+  protocol: jk
+  kind: battery
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Battery
+  items:
+  - name: Battery Voltage
+    rule: 1
+    registers:
+    - 43
+    scale: 0.01
+    uom: V
+  - name: Battery Current
+    rule: 2
+    registers:
+    - 44
+    scale: 0.01
+    uom: A
+  - name: Battery Power
+    rule: 2
+    registers:
+    - 51
+    uom: W
+  - name: Battery SOC
+    rule: 1
+    registers:
+    - 45
+    uom: '%'
+  - name: Cycles
+    rule: 1
+    registers:
+    - 46
+  - name: Total Cycle Capacity
+    rule: 3
+    registers:
+    - 47
+    - 48
+    uom: Ah
+  - name: Battery Capacity Setting
+    rule: 3
+    registers:
+    - 55
+    - 56
+    uom: Ah
+  - name: Cell Voltage Max
+    rule: 1
+    registers:
+    - 52
+    scale: 0.001
+    uom: V
+  - name: Cell Voltage Min
+    rule: 1
+    registers:
+    - 53
+    scale: 0.001
+    uom: V
+  - name: Cell Voltage Difference
+    rule: 1
+    registers:
+    - 54
+    uom: mV
+  - name: Number of Cells
+    rule: 1
+    registers:
+    - 0
+  - name: Cell Count Setting
+    rule: 1
+    registers:
+    - 57
+  - name: MOSFET Temperature
+    rule: 2
+    registers:
+    - 40
+    uom: °C
+  - name: Box Temperature
+    rule: 2
+    registers:
+    - 41
+    uom: °C
+  - name: Battery Temperature
+    rule: 2
+    registers:
+    - 42
+    uom: °C
+  - name: Status
+    rule: 1
+    registers:
+    - 50
+    flags:
+      0: Charge MOS on
+      1: Discharge MOS on
+      2: Balancer on
+      3: Battery disconnected
+  - name: Warnings
+    rule: 1
+    registers:
+    - 49
+    flags:
+      0: Low capacity
+      1: MOS over temperature
+      2: Charge over voltage
+      3: Discharge under voltage
+      4: Battery over temperature
+      5: Charge over current
+      6: Discharge over current
+      7: Cell difference
+      8: Box over temperature
+      9: Battery low temperature
+      10: Cell over voltage
+      11: Cell under voltage
+      12: 309_A protection
+      13: 309_B protection
+- group: Cells
+  items:
+  - name: Cell 1 Voltage
+    rule: 1
+    registers:
+    - 1
+    scale: 0.001
+    uom: V
+  - name: Cell 2 Voltage
+    rule: 1
+    registers:
+    - 2
+    scale: 0.001
+    uom: V
+  - name: Cell 3 Voltage
+    rule: 1
+    registers:
+    - 3
+    scale: 0.001
+    uom: V
+  - name: Cell 4 Voltage
+    rule: 1
+    registers:
+    - 4
+    scale: 0.001
+    uom: V
+  - name: Cell 5 Voltage
+    rule: 1
+    registers:
+    - 5
+    scale: 0.001
+    uom: V
+  - name: Cell 6 Voltage
+    rule: 1
+    registers:
+    - 6
+    scale: 0.001
+    uom: V
+  - name: Cell 7 Voltage
+    rule: 1
+    registers:
+    - 7
+    scale: 0.001
+    uom: V
+  - name: Cell 8 Voltage
+    rule: 1
+    registers:
+    - 8
+    scale: 0.001
+    uom: V
+  - name: Cell 9 Voltage
+    rule: 1
+    registers:
+    - 9
+    scale: 0.001
+    uom: V
+  - name: Cell 10 Voltage
+    rule: 1
+    registers:
+    - 10
+    scale: 0.001
+    uom: V
+  - name: Cell 11 Voltage
+    rule: 1
+    registers:
+    - 11
+    scale: 0.001
+    uom: V
+  - name: Cell 12 Voltage
+    rule: 1
+    registers:
+    - 12
+    scale: 0.001
+    uom: V
+  - name: Cell 13 Voltage
+    rule: 1
+    registers:
+    - 13
+    scale: 0.001
+    uom: V
+  - name: Cell 14 Voltage
+    rule: 1
+    registers:
+    - 14
+    scale: 0.001
+    uom: V
+  - name: Cell 15 Voltage
+    rule: 1
+    registers:
+    - 15
+    scale: 0.001
+    uom: V
+  - name: Cell 16 Voltage
+    rule: 1
+    registers:
+    - 16
+    scale: 0.001
+    uom: V
+  - name: Cell 17 Voltage
+    rule: 1
+    registers:
+    - 17
+    scale: 0.001
+    uom: V
+  - name: Cell 18 Voltage
+    rule: 1
+    registers:
+    - 18
+    scale: 0.001
+    uom: V
+  - name: Cell 19 Voltage
+    rule: 1
+    registers:
+    - 19
+    scale: 0.001
+    uom: V
+  - name: Cell 20 Voltage
+    rule: 1
+    registers:
+    - 20
+    scale: 0.001
+    uom: V
+  - name: Cell 21 Voltage
+    rule: 1
+    registers:
+    - 21
+    scale: 0.001
+    uom: V
+  - name: Cell 22 Voltage
+    rule: 1
+    registers:
+    - 22
+    scale: 0.001
+    uom: V
+  - name: Cell 23 Voltage
+    rule: 1
+    registers:
+    - 23
+    scale: 0.001
+    uom: V
+  - name: Cell 24 Voltage
+    rule: 1
+    registers:
+    - 24
+    scale: 0.001
+    uom: V
+- group: Protection Settings
+  items:
+  - name: Total Over Voltage Protection
+    rule: 1
+    registers:
+    - 60
+    scale: 0.01
+    uom: V
+  - name: Total Under Voltage Protection
+    rule: 1
+    registers:
+    - 61
+    scale: 0.01
+    uom: V
+  - name: Cell Over Voltage Protection
+    rule: 1
+    registers:
+    - 62
+    scale: 0.001
+    uom: V
+  - name: Cell Over Voltage Recovery
+    rule: 1
+    registers:
+    - 63
+    scale: 0.001
+    uom: V
+  - name: Cell Under Voltage Protection
+    rule: 1
+    registers:
+    - 64
+    scale: 0.001
+    uom: V
+  - name: Cell Under Voltage Recovery
+    rule: 1
+    registers:
+    - 65
+    scale: 0.001
+    uom: V
+  - name: Cell Difference Protection
+    rule: 1
+    registers:
+    - 66
+    uom: mV
+  - name: Discharge Over Current Protection
+    rule: 1
+    registers:
+    - 67
+    uom: A
+  - name: Charge Over Current Protection
+    rule: 1
+    registers:
+    - 68
+    uom: A
+  - name: Balance Start Voltage
+    rule: 1
+    registers:
+    - 69
+    scale: 0.001
+    uom: V
+  - name: Balance Trigger Difference
+    rule: 1
+    registers:
+    - 70
+    uom: mV
+  - name: Charge High Temperature Protection
+    rule: 1
+    registers:
+    - 71
+    uom: °C
+  - name: Discharge High Temperature Protection
+    rule: 1
+    registers:
+    - 72
+    uom: °C
+- group: Info
+  items:
+  - name: Software Version
+    rule: 5
+    registers:
+    - 80
+    - 81
+    - 82
+    - 83
+    - 84
+    - 85
+    - 86
+    - 87

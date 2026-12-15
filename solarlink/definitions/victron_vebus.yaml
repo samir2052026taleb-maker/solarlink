@@ -1,0 +1,1037 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), victron/victron_gx_v3.3.holding_registry_map.csv
+#
+info:
+  manufacturer: Victron
+  model: MultiPlus / Quattro via GX (VE.Bus, unit ID 227)
+  default_slave: 227
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: VE.Bus
+  items:
+  - name: Vebus Ac ActiveIn L1 V
+    rule: 1
+    registers:
+    - 3
+    scale: 0.1
+    uom: V
+  - name: Vebus Ac ActiveIn L2 V
+    rule: 1
+    registers:
+    - 4
+    scale: 0.1
+    uom: V
+  - name: Vebus Ac ActiveIn L3 V
+    rule: 1
+    registers:
+    - 5
+    scale: 0.1
+    uom: V
+  - name: Vebus Ac ActiveIn L1 I
+    rule: 2
+    registers:
+    - 6
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac ActiveIn L2 I
+    rule: 2
+    registers:
+    - 7
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac ActiveIn L3 I
+    rule: 2
+    registers:
+    - 8
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac ActiveIn L1 F
+    rule: 2
+    registers:
+    - 9
+    scale: 0.01
+    uom: Hz
+  - name: Vebus Ac ActiveIn L2 F
+    rule: 2
+    registers:
+    - 10
+    scale: 0.01
+    uom: Hz
+  - name: Vebus Ac ActiveIn L3 F
+    rule: 2
+    registers:
+    - 11
+    scale: 0.01
+    uom: Hz
+  - name: Vebus Ac ActiveIn L1 P
+    rule: 2
+    registers:
+    - 12
+  - name: Vebus Ac ActiveIn L2 P
+    rule: 2
+    registers:
+    - 13
+  - name: Vebus Ac ActiveIn L3 P
+    rule: 2
+    registers:
+    - 14
+  - name: Vebus Ac Out L1 V
+    rule: 1
+    registers:
+    - 15
+    scale: 0.1
+    uom: V
+  - name: Vebus Ac Out L2 V
+    rule: 1
+    registers:
+    - 16
+    scale: 0.1
+    uom: V
+  - name: Vebus Ac Out L3 V
+    rule: 1
+    registers:
+    - 17
+    scale: 0.1
+    uom: V
+  - name: Vebus Ac Out L1 I
+    rule: 2
+    registers:
+    - 18
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac Out L2 I
+    rule: 2
+    registers:
+    - 19
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac Out L3 I
+    rule: 2
+    registers:
+    - 20
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac Out L1 F
+    rule: 2
+    registers:
+    - 21
+    scale: 0.01
+    uom: Hz
+  - name: Vebus Ac ActiveIn CurrentLimit
+    rule: 2
+    registers:
+    - 22
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac Out L1 P
+    rule: 2
+    registers:
+    - 23
+  - name: Vebus Ac Out L2 P
+    rule: 2
+    registers:
+    - 24
+  - name: Vebus Ac Out L3 P
+    rule: 2
+    registers:
+    - 25
+  - name: Vebus Dc 0 Voltage
+    rule: 1
+    registers:
+    - 26
+    scale: 0.01
+    uom: V
+  - name: Vebus Dc 0 Current
+    rule: 2
+    registers:
+    - 27
+    scale: 0.1
+    uom: A
+  - name: Vebus Ac NumberOfPhases
+    rule: 1
+    registers:
+    - 28
+    uom: count
+  - name: Vebus Ac ActiveIn ActiveInput
+    rule: 1
+    registers:
+    - 29
+    lookup:
+    - key: 0
+      value: AC Input 1
+    - key: 1
+      value: AC Input 2
+    - key: 240
+      value: Disconnected
+  - name: Vebus Soc
+    rule: 1
+    registers:
+    - 30
+    scale: 0.1
+    uom: '%'
+  - name: Vebus State
+    rule: 1
+    registers:
+    - 31
+    lookup:
+    - key: 0
+      value: 'Off'
+    - key: 1
+      value: Low Power
+    - key: 2
+      value: Fault
+    - key: 3
+      value: Bulk
+    - key: 4
+      value: Absorption
+    - key: 5
+      value: Float
+    - key: 6
+      value: Storage
+    - key: 7
+      value: Equalize
+    - key: 8
+      value: Passthru
+    - key: 9
+      value: Inverting
+    - key: 10
+      value: Power assist
+    - key: 11
+      value: Power supply
+    - key: 244
+      value: Sustain
+    - key: 252
+      value: External control
+  - name: Vebus VebusError
+    rule: 1
+    registers:
+    - 32
+    lookup:
+    - key: 0
+      value: No error
+    - key: 1
+      value: 'VE.Bus Error 1: Device is switched off because one of the other phases in the system has switched off'
+    - key: 2
+      value: 'VE.Bus Error 2: New and old types MK2 are mixed in the system'
+    - key: 3
+      value: 'VE.Bus Error 3: Not all- or more than- the expected devices were found in the system'
+    - key: 4
+      value: 'VE.Bus Error 4: No other device whatsoever detected'
+    - key: 5
+      value: 'VE.Bus Error 5: Overvoltage on AC-out'
+    - key: 6
+      value: 'VE.Bus Error 6: Error in DDC Program'
+    - key: 7
+      value: VE.Bus BMS connected- which requires an Assistant- but no assistant found
+    - key: 10
+      value: 'VE.Bus Error 10: System time synchronisation problem occurred'
+    - key: 14
+      value: 'VE.Bus Error 14: Device cannot transmit data'
+    - key: 16
+      value: 'VE.Bus Error 16: Dongle missing'
+    - key: 17
+      value: 'VE.Bus Error 17: One of the devices assumed master status because the original master failed'
+    - key: 18
+      value: 'VE.Bus Error 18: AC Overvoltage on the output of a slave has occurred while already switched off'
+    - key: 22
+      value: 'VE.Bus Error 22: This device cannot function as slave'
+    - key: 24
+      value: 'VE.Bus Error 24: Switch-over system protection initiated'
+    - key: 25
+      value: 'VE.Bus Error 25: Firmware incompatibility. The firmware of one of the connected device is not sufficiently up to date to operate in conjunction with this device'
+    - key: 26
+      value: 'VE.Bus Error 26: Internal error'
+  - name: Vebus Mode
+    rule: 1
+    registers:
+    - 33
+    lookup:
+    - key: 1
+      value: Charger Only
+    - key: 2
+      value: Inverter Only
+    - key: 3
+      value: 'On'
+    - key: 4
+      value: 'Off'
+  - name: Vebus Alarms HighTemperature
+    rule: 1
+    registers:
+    - 34
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms LowBattery
+    rule: 1
+    registers:
+    - 35
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms Overload
+    rule: 1
+    registers:
+    - 36
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Hub4 L1 AcPowerSetpoint
+    rule: 2
+    registers:
+    - 37
+    uom: W
+  - name: Vebus Hub4 DisableCharge
+    rule: 1
+    registers:
+    - 38
+    lookup:
+    - key: 0
+      value: Charge allowed
+    - key: 1
+      value: Charge disabled
+  - name: Vebus Hub4 DisableFeedIn
+    rule: 1
+    registers:
+    - 39
+  - name: Vebus Hub4 L2 AcPowerSetpoint
+    rule: 2
+    registers:
+    - 40
+    uom: W
+  - name: Vebus Hub4 L3 AcPowerSetpoint
+    rule: 2
+    registers:
+    - 41
+    uom: W
+  - name: Vebus Alarms TemperatureSensor
+    rule: 1
+    registers:
+    - 42
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms VoltageSensor
+    rule: 1
+    registers:
+    - 43
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L1 HighTemperature
+    rule: 1
+    registers:
+    - 44
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L1 LowBattery
+    rule: 1
+    registers:
+    - 45
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L1 Overload
+    rule: 1
+    registers:
+    - 46
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L1 Ripple
+    rule: 1
+    registers:
+    - 47
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L2 HighTemperature
+    rule: 1
+    registers:
+    - 48
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L2 LowBattery
+    rule: 1
+    registers:
+    - 49
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L2 Overload
+    rule: 1
+    registers:
+    - 50
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L2 Ripple
+    rule: 1
+    registers:
+    - 51
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L3 HighTemperature
+    rule: 1
+    registers:
+    - 52
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L3 LowBattery
+    rule: 1
+    registers:
+    - 53
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L3 Overload
+    rule: 1
+    registers:
+    - 54
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus Alarms L3 Ripple
+    rule: 1
+    registers:
+    - 55
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+    - key: 2
+      value: Alarm
+  - name: Vebus PvInverter Disable
+    rule: 1
+    registers:
+    - 56
+    lookup:
+    - key: 0
+      value: PV enabled
+    - key: 1
+      value: PV disabled
+  - name: Vebus Bms AllowToCharge
+    rule: 1
+    registers:
+    - 57
+    lookup:
+    - key: 0
+      value: 'No'
+    - key: 1
+      value: 'Yes'
+  - name: Vebus Bms AllowToDischarge
+    rule: 1
+    registers:
+    - 58
+    lookup:
+    - key: 0
+      value: 'No'
+    - key: 1
+      value: 'Yes'
+  - name: Vebus Bms BmsExpected
+    rule: 1
+    registers:
+    - 59
+    lookup:
+    - key: 0
+      value: 'No'
+    - key: 1
+      value: 'Yes'
+  - name: Vebus Bms Error
+    rule: 1
+    registers:
+    - 60
+    lookup:
+    - key: 0
+      value: 'No'
+    - key: 1
+      value: 'Yes'
+  - name: Vebus Dc 0 Temperature
+    rule: 2
+    registers:
+    - 61
+    scale: 0.1
+    uom: Degrees celsius
+  - name: Vebus SystemReset
+    rule: 1
+    registers:
+    - 62
+  - name: Vebus Alarms PhaseRotation
+    rule: 1
+    registers:
+    - 63
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 1
+      value: Warning
+  - name: Vebus Alarms GridLost
+    rule: 1
+    registers:
+    - 64
+    lookup:
+    - key: 0
+      value: Ok
+    - key: 2
+      value: Alarm
+  - name: Vebus Hub4 DoNotFeedInOvervoltage
+    rule: 1
+    registers:
+    - 65
+    lookup:
+    - key: 0
+      value: Feed in overvoltage
+    - key: 1
+      value: Do not feed in overvoltage
+  - name: Vebus Hub4 L1 MaxFeedInPower
+    rule: 1
+    registers:
+    - 66
+    scale: 100.0
+    uom: W
+  - name: Vebus Hub4 L2 MaxFeedInPower
+    rule: 1
+    registers:
+    - 67
+    scale: 100.0
+    uom: W
+  - name: Vebus Hub4 L3 MaxFeedInPower
+    rule: 1
+    registers:
+    - 68
+    scale: 100.0
+    uom: W
+  - name: Vebus Ac State IgnoreAcIn1
+    rule: 1
+    registers:
+    - 69
+    lookup:
+    - key: 0
+      value: AC input not ignored
+    - key: 1
+      value: AC input ignored
+  - name: Vebus Ac State IgnoreAcIn2
+    rule: 1
+    registers:
+    - 70
+    lookup:
+    - key: 0
+      value: AC input not ignored
+    - key: 1
+      value: AC input ignored
+  - name: Vebus Hub4 TargetPowerIsMaxFeedIn
+    rule: 1
+    registers:
+    - 71
+  - name: Vebus Hub4 FixSolarOffsetTo100mV
+    rule: 1
+    registers:
+    - 72
+    lookup:
+    - key: 0
+      value: OvervoltageFeedIn uses 1V offset
+    - key: 1
+      value: OvervoltageFeedIn uses 0.1V offset
+  - name: Vebus Hub4 Sustain
+    rule: 1
+    registers:
+    - 73
+    lookup:
+    - key: 0
+      value: Sustain inactive
+    - key: 1
+      value: Sustain active
+  - name: Vebus Energy AcIn1ToAcOut
+    rule: 3
+    registers:
+    - 75
+    - 74
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy AcIn1ToInverter
+    rule: 3
+    registers:
+    - 77
+    - 76
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy AcIn2ToAcOut
+    rule: 3
+    registers:
+    - 79
+    - 78
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy AcIn2ToInverter
+    rule: 3
+    registers:
+    - 81
+    - 80
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy AcOutToAcIn1
+    rule: 3
+    registers:
+    - 83
+    - 82
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy AcOutToAcIn2
+    rule: 3
+    registers:
+    - 85
+    - 84
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy InverterToAcIn1
+    rule: 3
+    registers:
+    - 87
+    - 86
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy InverterToAcIn2
+    rule: 3
+    registers:
+    - 89
+    - 88
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy InverterToAcOut
+    rule: 3
+    registers:
+    - 91
+    - 90
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Energy OutToInverter
+    rule: 3
+    registers:
+    - 93
+    - 92
+    scale: 0.01
+    uom: kWh
+  - name: Vebus Alarms BmsPreAlarm
+    rule: 1
+    registers:
+    - 94
+    lookup:
+    - key: 0
+      value: OK
+    - key: 1
+      value: Warning
+  - name: Vebus VebusChargeState
+    rule: 1
+    registers:
+    - 95
+    lookup:
+    - key: 0
+      value: Initialising
+    - key: 1
+      value: Bulk
+    - key: 2
+      value: Absorption
+    - key: 3
+      value: Float
+    - key: 4
+      value: Storage
+    - key: 5
+      value: Absorb repeat
+    - key: 6
+      value: Forced absorb
+    - key: 7
+      value: Equalise
+    - key: 8
+      value: Bulk stopped
+    - key: 9
+      value: Unknown
+  - name: Vebus Hub4 L1 AcPowerSetpoint
+    rule: 4
+    registers:
+    - 97
+    - 96
+    uom: W
+  - name: Vebus Hub4 L2 AcPowerSetpoint
+    rule: 4
+    registers:
+    - 99
+    - 98
+    uom: W
+  - name: Vebus Hub4 L3 AcPowerSetpoint
+    rule: 4
+    registers:
+    - 101
+    - 100
+    uom: W
+  - name: Vebus Dc 0 PreferRenewableEnergy
+    rule: 1
+    registers:
+    - 102
+    lookup:
+    - key: 0
+      value: Renewable energy not preferred
+    - key: 1
+      value: Renewable energy preferred
+  - name: Vebus Ac Control RemoteGeneratorSelected
+    rule: 1
+    registers:
+    - 103
+    lookup:
+    - key: 0
+      value: Generator not selected
+    - key: 1
+      value: Generator selected
+  - name: Vebus Ac State RemoteGeneratorSelected
+    rule: 1
+    registers:
+    - 104
+    lookup:
+    - key: 0
+      value: Generator not selected
+    - key: 1
+      value: Generator selected
+  - name: Vebus RedetectSystem
+    rule: 1
+    registers:
+    - 105
+    lookup:
+    - key: 0
+      value: No action
+    - key: 1
+      value: Redetect system
+  - name: Vebus Devices 0 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 106
+    scale: 0.01
+  - name: Vebus Devices 1 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 107
+    scale: 0.01
+  - name: Vebus Devices 2 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 108
+    scale: 0.01
+  - name: Vebus Devices 3 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 109
+    scale: 0.01
+  - name: Vebus Devices 4 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 110
+    scale: 0.01
+  - name: Vebus Devices 5 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 111
+    scale: 0.01
+  - name: Vebus Devices 6 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 112
+    scale: 0.01
+  - name: Vebus Devices 7 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 113
+    scale: 0.01
+  - name: Vebus Devices 8 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 114
+    scale: 0.01
+  - name: Vebus Devices 9 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 115
+    scale: 0.01
+  - name: Vebus Devices 10 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 116
+    scale: 0.01
+  - name: Vebus Devices 11 Settings AssistCurrentBoostFactor
+    rule: 1
+    registers:
+    - 117
+    scale: 0.01
+  - name: Vebus Devices 0 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 118
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 1 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 119
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 2 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 120
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 3 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 121
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 4 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 122
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 5 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 123
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 6 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 124
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 7 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 125
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 8 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 126
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 9 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 127
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 10 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 128
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 11 Settings InverterOutputVoltage
+    rule: 1
+    registers:
+    - 129
+    scale: 0.01
+    uom: V
+  - name: Vebus Devices 0 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 130
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 1 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 131
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 2 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 132
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 3 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 133
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 4 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 134
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 5 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 135
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 6 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 136
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 7 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 137
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 8 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 138
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 9 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 139
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 10 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 140
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 11 Settings PowerAssistEnabled
+    rule: 1
+    registers:
+    - 141
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 0 Settings UpsFunction
+    rule: 1
+    registers:
+    - 142
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 1 Settings UpsFunction
+    rule: 1
+    registers:
+    - 143
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+  - name: Vebus Devices 2 Settings UpsFunction
+    rule: 1
+    registers:
+    - 144
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
