@@ -1,0 +1,170 @@
+#
+# Felicity | IVEM off-grid / hybrid inverters (IVEM3024, IVEM5048, IVEM6048 ...)
+#
+# Port: RJ45 marked "RS232" or "COM" (pin 1 RX, pin 2 TX, pin 8 GND).
+# Line: 2400 baud 8N1, Modbus RTU, address 1. Writes use function 0x06.
+# Source: Felicity-Inverter-Monitor by dj-nitehawk (MIT), FelicityInverter.cs.
+#
+
+info:
+  manufacturer: Felicity
+  model: IVEM series
+  models: [IVEM3024, IVEM5048, IVEM6048]
+  connection: "RS232 Modbus RTU, 2400 8N1, address 1 (needs an RS232-to-Ethernet gateway)"
+
+default:
+  update_interval: 5
+
+parameters:
+  - group: Status
+    items:
+      - name: Working Mode
+        rule: 1
+        registers: [0x1101]
+        lookup:
+          - { key: 0, value: "Power on" }
+          - { key: 1, value: "Standby" }
+          - { key: 2, value: "Bypass" }
+          - { key: 3, value: "Battery" }
+          - { key: 4, value: "Fault" }
+          - { key: 5, value: "Line" }
+          - { key: 6, value: "Charging" }
+      - name: Charge Stage
+        rule: 1
+        registers: [0x1102]
+        lookup:
+          - { key: 0, value: "None" }
+          - { key: 1, value: "Bulk" }
+          - { key: 2, value: "Absorb" }
+          - { key: 3, value: "Float" }
+
+  - group: Battery
+    items:
+      - name: Battery Voltage
+        rule: 1
+        registers: [0x1108]
+        scale: 0.01
+        uom: V
+      - name: Battery Current
+        description: "Positive = charging, negative = discharging"
+        rule: 2
+        registers: [0x1109]
+        uom: A
+      - name: Battery Power
+        description: "Positive = charging, negative = discharging"
+        rule: 2
+        registers: [0x110A]
+        uom: W
+
+  - group: Output
+    items:
+      - name: AC Output Voltage
+        rule: 1
+        registers: [0x1111]
+        scale: 0.1
+        uom: V
+      - name: AC Output Power
+        rule: 1
+        registers: [0x111E]
+        uom: W
+      - name: Load Percentage
+        rule: 1
+        registers: [0x1120]
+        uom: "%"
+
+  - group: Grid
+    items:
+      - name: Grid Voltage
+        rule: 1
+        registers: [0x1117]
+        scale: 0.1
+        uom: V
+
+  - group: PV
+    items:
+      - name: PV Voltage
+        rule: 1
+        registers: [0x1126]
+        scale: 0.1
+        uom: V
+      - name: PV Power
+        rule: 2
+        registers: [0x112A]
+        uom: W
+
+  - group: Settings
+    update_interval: 60
+    items:
+      - name: Battery Cut-off Voltage
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x211F]
+        scale: 0.1
+        uom: V
+        configurable: { min: 40.0, max: 54.0, step: 0.1 }
+      - name: Battery Bulk (C.V.) Voltage
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x2122]
+        scale: 0.1
+        uom: V
+        configurable: { min: 48.0, max: 60.0, step: 0.1 }
+      - name: Battery Float Voltage
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x2123]
+        scale: 0.1
+        uom: V
+        configurable: { min: 48.0, max: 60.0, step: 0.1 }
+      - name: Output Source Priority
+        platform: select
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x212A]
+        lookup:
+          - { key: 0, value: "Utility first" }
+          - { key: 1, value: "Solar first" }
+          - { key: 2, value: "Solar > Battery > Utility (SBU)" }
+      - name: Charging Source Priority
+        platform: select
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x212C]
+        lookup:
+          - { key: 0, value: "Utility first" }
+          - { key: 1, value: "Solar first" }
+          - { key: 2, value: "Solar and utility" }
+          - { key: 3, value: "Only solar" }
+      - name: Max Charging Current
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x212E]
+        uom: A
+        configurable: { min: 0, max: 120, step: 1 }
+      - name: Max AC Charging Current
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x2130]
+        uom: A
+        configurable: { min: 0, max: 100, step: 1 }
+      - name: Back To Grid Voltage
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x2156]
+        scale: 0.1
+        uom: V
+        configurable: { min: 44.0, max: 54.0, step: 0.1 }
+      - name: Back To Battery Voltage
+        platform: number
+        code: { read: 3, write: 6 }
+        rule: 1
+        registers: [0x2159]
+        scale: 0.1
+        uom: V
+        configurable: { min: 48.0, max: 60.0, step: 0.1 }

@@ -1,0 +1,8 @@
+{
+  "devices": [
+    {"name": "Deye 1", "model": "deye_hybrid", "connection": {"type": "rtu_tcp", "host": "192.168.1.200", "port": 502}, "slave": 1, "interval": 5},
+    {"name": "Deye 3 phase", "model": "deye_p3", "mod": 0, "connection": {"type": "solarman", "host": "192.168.1.50", "port": 8899, "logger_serial": 2712345678}, "interval": 5},
+    {"name": "Felicity IVEM", "model": "felicity_ivem", "connection": {"type": "rtu_tcp", "host": "192.168.1.201", "port": 502}, "interval": 10},
+    {"name": "Felicity battery 1", "model": "felicity_battery", "connection": {"type": "rtu_tcp", "host": "192.168.1.202", "port": 502}, "slave": 1, "interval": 5, "read_only": true}
+  ]
+}

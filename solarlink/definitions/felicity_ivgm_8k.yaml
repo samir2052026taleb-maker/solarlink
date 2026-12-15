@@ -1,0 +1,2364 @@
+# Felicity | IVGM 8K single phase (provisional)
+# Generated from ha_felicity (ivgm.ivgm_8k); do not edit by hand.
+
+info:
+  manufacturer: Felicity
+  model: IVGM 8K single phase (provisional)
+  models:
+  - IVGM-8KLP1G1
+  connection: RS485 Modbus RTU, 9600 8N1, address 1
+  source: ha_felicity by partach (MIT), converted by tools/convert_felicity.py
+default:
+  update_interval: 5
+parameters:
+- group: Status
+  items:
+  - name: WorkMode
+    key: work_mode_status
+    rule: 1
+    registers:
+    - 4352
+  - name: State1
+    key: state1
+    rule: 1
+    registers:
+    - 4353
+  - name: State2
+    key: state2
+    rule: 1
+    registers:
+    - 4354
+  - name: State3
+    key: state3
+    rule: 1
+    registers:
+    - 4355
+  - name: State4
+    key: state4
+    rule: 1
+    registers:
+    - 4356
+  - name: Warn Code
+    key: alarm_codes
+    rule: 1
+    registers:
+    - 4361
+  - name: Fault Code
+    key: fault_codes
+    rule: 1
+    registers:
+    - 4362
+  - name: WarnState1
+    key: warn_state1
+    rule: 1
+    registers:
+    - 4363
+  - name: WarnState2
+    key: warn_state2
+    rule: 1
+    registers:
+    - 4364
+  - name: WarnState3
+    key: warn_state3
+    rule: 1
+    registers:
+    - 4365
+  - name: WarnState4
+    key: warn_state4
+    rule: 1
+    registers:
+    - 4366
+  - name: WarnState5
+    key: warn_state5
+    rule: 1
+    registers:
+    - 4367
+  - name: WarnState6
+    key: warn_state6
+    rule: 1
+    registers:
+    - 4368
+  - name: FaultCode1
+    key: fault_code1
+    rule: 1
+    registers:
+    - 4369
+  - name: FaultCode2
+    key: fault_code2
+    rule: 1
+    registers:
+    - 4370
+  - name: FaultCode3
+    key: fault_code3
+    rule: 1
+    registers:
+    - 4371
+  - name: FaultCode4
+    key: fault_code4
+    rule: 1
+    registers:
+    - 4372
+  - name: FaultCode5
+    key: fault_code5
+    rule: 1
+    registers:
+    - 4373
+  - name: FaultCode6
+    key: fault_code6
+    rule: 1
+    registers:
+    - 4374
+  - name: FaultCode7
+    key: fault_code7
+    rule: 1
+    registers:
+    - 4375
+  - name: BMS/WIFI/Bat/Meter/Status
+    key: bms_wifi_bat_meter_status
+    rule: 1
+    registers:
+    - 4605
+  - name: BMS Status
+    key: bms_status
+    rule: 1
+    registers:
+    - 4613
+    - 4612
+  - name: BMS Fault Flag High
+    key: bms_fault_flag_high
+    rule: 1
+    registers:
+    - 4614
+  - name: Fault Flag Low
+    key: fault_flag_low
+    rule: 1
+    registers:
+    - 4615
+  - name: Alarm Flag
+    key: alarm_flag
+    rule: 1
+    registers:
+    - 4617
+    - 4616
+  - name: BMS Parallel Status
+    key: bms_parallel_status
+    rule: 1
+    registers:
+    - 4629
+  - name: Battery 1 Low Alarm Voltage
+    key: battery_1_low_alarm_voltage
+    rule: 1
+    registers:
+    - 8504
+    scale: 0.1
+    uom: V
+  - name: Battery Low Alarm SOC
+    key: battery_low_alarm_soc
+    rule: 1
+    registers:
+    - 8507
+    uom: '%'
+  - name: Work Mode
+    key: system_mode
+    rule: 1
+    registers:
+    - 8516
+  - name: Dispatch mode active power given
+    key: dispatch_mode_active_power_given
+    rule: 2
+    registers:
+    - 8524
+    uom: W
+  - name: Reactive power control mode
+    key: reactive_power_control_mode
+    rule: 1
+    registers:
+    - 8526
+  - name: Gen Mode
+    key: gen_mode
+    rule: 1
+    registers:
+    - 8759
+- group: Energy
+  items:
+  - name: 'Time: Year-Month'
+    key: time_year_month
+    rule: 1
+    registers:
+    - 4357
+  - name: 'Time: Day-Time'
+    key: time_day_time
+    rule: 1
+    registers:
+    - 4358
+  - name: Energy Pattern
+    key: energy_pattern
+    rule: 1
+    registers:
+    - 8525
+- group: Info
+  items:
+  - name: 'Time: minutes-seconds'
+    key: time_minutes_seconds
+    rule: 1
+    registers:
+    - 4359
+  - name: 'Time: Week'
+    key: time_week
+    rule: 1
+    registers:
+    - 4360
+  - name: PowerFlowMsg2
+    key: power_flow_msg2
+    rule: 1
+    registers:
+    - 4495
+  - name: PowerFlowMsg
+    key: power_flow_msg
+    rule: 1
+    registers:
+    - 4496
+  - name: SN1
+    key: sn1
+    rule: 1
+    registers:
+    - 4640
+  - name: SN2
+    key: sn2
+    rule: 1
+    registers:
+    - 4641
+  - name: SN3
+    key: sn3
+    rule: 1
+    registers:
+    - 4642
+  - name: SN4
+    key: sn4
+    rule: 1
+    registers:
+    - 4643
+  - name: SN5
+    key: sn5
+    rule: 1
+    registers:
+    - 4644
+  - name: ATS Start Signal
+    key: ats_start_signal
+    rule: 1
+    registers:
+    - 4654
+  - name: Max Sell Power
+    key: max_sell_power
+    rule: 2
+    registers:
+    - 8519
+    uom: W
+  - name: Zero Export Power Hysteresis
+    key: zero_export_power_hysteresis
+    rule: 2
+    registers:
+    - 8522
+    uom: W
+  - name: Reactive power given VA
+    key: reactive_power_given_va
+    rule: 1
+    registers:
+    - 8527
+  - name: Given power factor
+    key: given_power_factor
+    rule: 1
+    registers:
+    - 8528
+    scale: 0.01
+  - name: Active power change rate 0.01(%/S)
+    key: active_power_change_rate_0_01_s
+    rule: 1
+    registers:
+    - 8529
+  - name: Reactive power change rate 0.01(%/S)
+    key: reactive_power_change_rate_0_01_s
+    rule: 1
+    registers:
+    - 8530
+  - name: Turn On Ramp Rate 0.01(%/S)
+    key: turn_on_ramp_rate_0_01_s
+    rule: 1
+    registers:
+    - 8531
+  - name: ECO_EffectiveWeek
+    key: eco_effectiveweek
+    rule: 1
+    registers:
+    - 8712
+  - name: AC_Couple_Frz_High
+    key: ac_couple_frz_high
+    rule: 1
+    registers:
+    - 8768
+    scale: 0.01
+    uom: Hz
+  - name: AC_Couple_OnSide
+    key: ac_couple_on_side
+    rule: 1
+    registers:
+    - 8770
+  - name: Device TypeID
+    key: device_type_id
+    rule: 1
+    registers:
+    - 63488
+  - name: Device SubTypeID
+    key: device_sub_type_id
+    rule: 1
+    registers:
+    - 63489
+  - name: Communication Protocol Information VersionID
+    key: communication_protocol_information_version_id
+    rule: 1
+    registers:
+    - 63490
+  - name: Communication Protocol InformationID
+    key: communication_protocol_information_id
+    rule: 1
+    registers:
+    - 63491
+  - name: Machine Serial NumberSNID
+    key: machine_serial_number_snid
+    rule: 1
+    registers:
+    - 63492
+  - name: Machine Serial NumberSNLenID
+    key: machine_serial_number_snlen_id
+    rule: 1
+    registers:
+    - 63497
+  - name: Display Board Software Number VersionID
+    key: display_board_software_number_version_id
+    rule: 1
+    registers:
+    - 63498
+  - name: MCU1 Software VersionID
+    key: mcu1_software_version_id
+    rule: 1
+    registers:
+    - 63499
+  - name: MCU2 Software VersionID
+    key: mcu2_software_version_id
+    rule: 1
+    registers:
+    - 63500
+  - name: Display Board Hardware VersionID
+    key: display_board_hardware_version_id
+    rule: 1
+    registers:
+    - 63501
+  - name: Control Board Hardware VersionID
+    key: control_board_hardware_version_id
+    rule: 1
+    registers:
+    - 63502
+  - name: Power Board Hardware VersionID
+    key: power_board_hardware_version_id
+    rule: 1
+    registers:
+    - 63503
+  - name: Flash Data VersionID
+    key: flash_data_version_id
+    rule: 1
+    registers:
+    - 63508
+- group: PV
+  items:
+  - name: PV1 voltage
+    key: pv1_voltage
+    rule: 1
+    registers:
+    - 4376
+    scale: 0.1
+    uom: V
+  - name: PV2 voltage
+    key: pv2_voltage
+    rule: 1
+    registers:
+    - 4377
+    scale: 0.1
+    uom: V
+  - name: PV1 Current
+    key: pv1_current
+    rule: 2
+    registers:
+    - 4380
+    scale: 0.1
+    uom: A
+  - name: PV2 Current
+    key: pv2_current
+    rule: 2
+    registers:
+    - 4381
+    scale: 0.1
+    uom: A
+  - name: PV1 Power
+    key: pv1_power
+    rule: 2
+    registers:
+    - 4392
+    scale: 0.01
+    uom: kW
+  - name: PV2 Power
+    key: pv2_power
+    rule: 2
+    registers:
+    - 4393
+    scale: 0.01
+    uom: kW
+  - name: PV1 Total Gen Energy
+    key: pv1_total_gen_energy
+    rule: 1
+    registers:
+    - 4502
+    - 4501
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Total Gen Energy
+    key: pv2_total_gen_energy
+    rule: 1
+    registers:
+    - 4504
+    - 4503
+    scale: 0.1
+    uom: kWh
+  - name: PV1 Day Gen Energy
+    key: pv1_day_gen_energy
+    rule: 1
+    registers:
+    - 4529
+    scale: 0.1
+    uom: kWh
+  - name: PV1 Month Gen Energy
+    key: pv1_month_gen_energy
+    rule: 1
+    registers:
+    - 4531
+    - 4530
+    scale: 0.1
+    uom: kWh
+  - name: PV1 Year Gen Energy
+    key: pv1_year_gen_energy
+    rule: 1
+    registers:
+    - 4533
+    - 4532
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Day Gen Energy
+    key: pv2_day_gen_energy
+    rule: 1
+    registers:
+    - 4534
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Month Gen Energy
+    key: pv2_month_gen_energy
+    rule: 1
+    registers:
+    - 4536
+    - 4535
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Year Gen Energy
+    key: pv2_year_gen_energy
+    rule: 1
+    registers:
+    - 4538
+    - 4537
+    scale: 0.1
+    uom: kWh
+  - name: PV4 Day Gen Energy
+    key: pv4_day_gen_energy_8_k_donot_0_1_kwh_support
+    rule: 1
+    registers:
+    - 4544
+  - name: PV Total Gen Energy
+    key: pv_total_gen_energy
+    rule: 1
+    registers:
+    - 4550
+    - 4549
+    scale: 0.1
+    uom: kWh
+  - name: Max PV Input Power
+    key: max_pv_input_power
+    rule: 2
+    registers:
+    - 8456
+    uom: W
+  - name: SmartLoad_CloseMinPvPower
+    key: smart_load_close_min_pv_power
+    rule: 2
+    registers:
+    - 8775
+    uom: W
+- group: Load / Output
+  items:
+  - name: Home Load A
+    key: phase_a_home_load_power
+    rule: 2
+    registers:
+    - 4384
+    scale: 0.01
+    uom: kW
+  - name: Home Load B
+    key: phase_b_home_load_power
+    rule: 2
+    registers:
+    - 4385
+    scale: 0.01
+    uom: kW
+  - name: Inverter temperature
+    key: inverter_temperature
+    rule: 2
+    registers:
+    - 4421
+    scale: 0.1
+    uom: °C
+  - name: Inverter A Voltage
+    key: inverter_a_voltage
+    rule: 1
+    registers:
+    - 4435
+    scale: 0.1
+    uom: V
+  - name: Inverter B Voltage
+    key: inverter_b_voltage
+    rule: 1
+    registers:
+    - 4436
+    scale: 0.1
+    uom: V
+  - name: Load A Voltage
+    key: load_a_voltage
+    rule: 1
+    registers:
+    - 4438
+    scale: 0.1
+    uom: V
+  - name: Load B Voltage
+    key: load_b_voltage
+    rule: 1
+    registers:
+    - 4439
+    scale: 0.1
+    uom: V
+  - name: Inverter A Current
+    key: inverter_a_current
+    rule: 2
+    registers:
+    - 4447
+    scale: 0.1
+    uom: A
+  - name: Inverter B Current
+    key: inverter_b_current
+    rule: 2
+    registers:
+    - 4448
+    scale: 0.1
+    uom: A
+  - name: Load A Current
+    key: load_a_current
+    rule: 2
+    registers:
+    - 4450
+    scale: 0.1
+    uom: A
+  - name: Load B Current
+    key: load_b_current
+    rule: 2
+    registers:
+    - 4451
+    scale: 0.1
+    uom: A
+  - name: Inverter frequency
+    key: inverter_frequency
+    rule: 1
+    registers:
+    - 4462
+    scale: 0.01
+    uom: Hz
+  - name: Load frequency
+    key: load_frequency
+    rule: 1
+    registers:
+    - 4463
+    scale: 0.01
+    uom: Hz
+  - name: Inverter APhase Power
+    key: inverter_aphase_power
+    rule: 2
+    registers:
+    - 4470
+    scale: 0.01
+    uom: kW
+  - name: Inverter BPhase Power
+    key: inverter_bphase_power
+    rule: 2
+    registers:
+    - 4471
+    scale: 0.01
+    uom: kW
+  - name: Load APhase Power
+    key: load_aphase_power
+    rule: 2
+    registers:
+    - 4473
+    scale: 0.01
+    uom: kW
+  - name: Load BPhase Power
+    key: load_bphase_power
+    rule: 2
+    registers:
+    - 4474
+    scale: 0.01
+    uom: kW
+  - name: Load A Persent
+    key: load_a_persent
+    rule: 1
+    registers:
+    - 4479
+    uom: '%'
+  - name: Load B Persent
+    key: load_b_persent
+    rule: 1
+    registers:
+    - 4480
+    uom: '%'
+  - name: Mirco Inverter Loaction
+    key: mirco_inverter_loaction
+    rule: 1
+    registers:
+    - 4491
+  - name: Load Total Power
+    key: total_load_power
+    rule: 2
+    registers:
+    - 4499
+    scale: 0.01
+    uom: kW
+  - name: Load Total Cost Energy
+    key: load_total_cost_energy
+    rule: 1
+    registers:
+    - 4522
+    - 4521
+    scale: 0.1
+    uom: kWh
+  - name: SmartLoad Total Cost Energy
+    key: smart_load_total_cost_energy
+    rule: 1
+    registers:
+    - 4526
+    - 4525
+    scale: 0.1
+    uom: kWh
+  - name: HomeLoad Total Cost Energy
+    key: home_load_total_cost_energy
+    rule: 1
+    registers:
+    - 4528
+    - 4527
+    scale: 0.1
+    uom: kWh
+  - name: Load Day Cost Energy
+    key: load_day_cost_energy
+    rule: 1
+    registers:
+    - 4581
+    scale: 0.1
+    uom: kWh
+  - name: Load Month Cost Energy
+    key: load_month_cost_energy
+    rule: 1
+    registers:
+    - 4583
+    - 4582
+    scale: 0.1
+    uom: kWh
+  - name: Load Year Cost Energy
+    key: load_year_cost_energy
+    rule: 1
+    registers:
+    - 4585
+    - 4584
+    scale: 0.1
+    uom: kWh
+  - name: Micro Inverter Day Gen Energy
+    key: microinverter_day_cost_energy
+    rule: 1
+    registers:
+    - 4591
+    scale: 0.1
+    uom: kWh
+  - name: HomeLoad Day Cost Energy
+    key: homeload_day_cost_energy
+    rule: 1
+    registers:
+    - 4596
+    scale: 0.1
+    uom: kWh
+  - name: HomeLoad Month Cost Energy
+    key: home_load_month_cost_energy
+    rule: 1
+    registers:
+    - 4598
+    - 4597
+    scale: 0.1
+    uom: kWh
+  - name: HomeLoad Year Cost Energy
+    key: home_load_year_cost_energy
+    rule: 1
+    registers:
+    - 4600
+    - 4599
+    scale: 0.1
+    uom: kWh
+  - name: Zero Export To Load Sell Enable
+    key: zero_export_to_load_sell_enable
+    rule: 1
+    registers:
+    - 8517
+  - name: SmartLoad Close Enable
+    key: smart_load_close_enable
+    rule: 1
+    registers:
+    - 8763
+- group: Battery
+  items:
+  - name: Bat1 Voltage
+    key: bat1_voltage
+    rule: 1
+    registers:
+    - 4396
+    scale: 0.1
+    uom: V
+  - name: Bat1 Current
+    key: bat1_current
+    rule: 2
+    registers:
+    - 4400
+    scale: 0.1
+    uom: A
+  - name: Bat1Power
+    key: bat1_power
+    rule: 2
+    registers:
+    - 4401
+    scale: 0.01
+    uom: kW
+  - name: Bat1 SOC
+    key: bat1_soc
+    rule: 1
+    registers:
+    - 4408
+    scale: 0.1
+    uom: '%'
+  - name: Battery 1 Total Charge
+    key: battery_1_total_charge
+    rule: 1
+    registers:
+    - 4510
+    - 4509
+    scale: 0.1
+    uom: kWh
+  - name: Battery 1 Total DisCharge
+    key: battery_1_total_dis_charge
+    rule: 1
+    registers:
+    - 4512
+    - 4511
+    scale: 0.1
+    uom: kWh
+  - name: Battery 2 Total Charge High
+    key: battery_2_total_charge_high_8_k_donot_0_1_kwh_support
+    rule: 1
+    registers:
+    - 4513
+  - name: Battery 1 Day Charge
+    key: battery_1_day_charge
+    rule: 1
+    registers:
+    - 4551
+    scale: 0.1
+    uom: kWh
+  - name: Battery 1 Month Charge
+    key: battery_1_month_charge
+    rule: 1
+    registers:
+    - 4553
+    - 4552
+    scale: 0.1
+    uom: kWh
+  - name: Battery 1 Year Charge
+    key: battery_1_year_charge
+    rule: 1
+    registers:
+    - 4555
+    - 4554
+    scale: 0.1
+    uom: kWh
+  - name: Battery 1 Day DisCharge
+    key: battery_1_day_dis_charge
+    rule: 1
+    registers:
+    - 4556
+    scale: 0.1
+    uom: kWh
+  - name: Battery 1 Month DisCharge
+    key: battery_1_month_dis_charge
+    rule: 1
+    registers:
+    - 4558
+    - 4557
+    scale: 0.1
+    uom: kWh
+  - name: Battery 1 Year DisCharge
+    key: battery_1_year_dis_charge
+    rule: 1
+    registers:
+    - 4560
+    - 4559
+    scale: 0.1
+    uom: kWh
+  - name: The current address of BMS data
+    key: the_current_address_of_bms_data
+    rule: 1
+    registers:
+    - 4606
+  - name: BMS current effective communication bit
+    key: bms_current_effective_communication_bit
+    rule: 1
+    registers:
+    - 4607
+  - name: BMS Charge Voltage Limit
+    key: bms_charge_voltage_limit
+    rule: 1
+    registers:
+    - 4608
+    scale: 0.1
+    uom: V
+  - name: BMS Discharge Voltage Limit
+    key: bms_discharge_voltage_limit
+    rule: 1
+    registers:
+    - 4609
+    scale: 0.1
+    uom: V
+  - name: BMS Charge Current Limit
+    key: bms_charge_current_limit
+    rule: 2
+    registers:
+    - 4610
+    scale: 0.1
+    uom: A
+  - name: BMS Discharge Current Limit
+    key: bms_discharge_current_limit
+    rule: 2
+    registers:
+    - 4611
+    scale: 0.1
+    uom: A
+  - name: BMS Total Current
+    key: bms_total_current
+    rule: 2
+    registers:
+    - 4620
+    scale: 0.1
+    uom: A
+  - name: BMS Total Voltage
+    key: bms_total_voltage
+    rule: 1
+    registers:
+    - 4621
+    scale: 0.01
+    uom: V
+  - name: BMS Total SOC
+    key: bms_total_soc
+    rule: 1
+    registers:
+    - 4624
+    scale: 0.1
+    uom: '%'
+  - name: BMS Parallel Number
+    key: bms_parallel_number
+    rule: 1
+    registers:
+    - 4628
+  - name: BMS Maximum Cell Voltage No
+    key: bms_maximum_cell_voltage_no
+    rule: 1
+    registers:
+    - 4632
+  - name: BMS Maximum Cell Voltage
+    key: bms_maximum_cell_voltage
+    rule: 1
+    registers:
+    - 4633
+    uom: mV
+  - name: BMS Minimum Cell Voltage No
+    key: bms_minimum_cell_voltage_no
+    rule: 1
+    registers:
+    - 4634
+  - name: BMS Minimum Cell Voltage
+    key: bms_minimum_cell_voltage
+    rule: 1
+    registers:
+    - 4635
+    uom: mV
+  - name: BMS Maximum Cell temperature No
+    key: bms_maximum_cell_temperature_no
+    rule: 1
+    registers:
+    - 4636
+  - name: BMS Maximum Cell temperature
+    key: bms_maximum_cell_temperature
+    rule: 2
+    registers:
+    - 4637
+    scale: 0.1
+    uom: °C
+  - name: BMS Minimum Cell temperature No
+    key: bms_minimum_cell_temperature_no
+    rule: 1
+    registers:
+    - 4638
+  - name: BMS Minmum Cell temperature
+    key: bms_minmum_cell_temperature
+    rule: 2
+    registers:
+    - 4639
+    scale: 0.1
+    uom: °C
+  - name: Bat1 Max Charge Current Value
+    key: bat1_max_charge_current_value
+    rule: 2
+    registers:
+    - 8471
+    scale: 0.1
+    uom: A
+  - name: Bat1 Max DisCharge Current Value
+    key: bat1_max_dis_charge_current_value
+    rule: 2
+    registers:
+    - 8472
+    scale: 0.1
+    uom: A
+  - name: On Grid Battery Auto Start Charge SOC
+    key: on_grid_battery_auto_start_charge_soc
+    rule: 1
+    registers:
+    - 8480
+  - name: On Grid Battery Exit Auto Charge SOC
+    key: on_grid_battery_exit_auto_charge_soc
+    rule: 1
+    registers:
+    - 8481
+  - name: On Gen Battery Auto Start Charge SOC
+    key: on_gen_battery_auto_start_charge_soc
+    rule: 1
+    registers:
+    - 8482
+  - name: On Gen Battery Exit Auto Charge SOC
+    key: on_gen_battery_exit_auto_charge_soc
+    rule: 1
+    registers:
+    - 8483
+  - name: Grid Charge Battery Current
+    key: grid_charge_battery_current
+    rule: 2
+    registers:
+    - 8484
+    scale: 0.1
+    uom: A
+  - name: Gen Charge Battery Current
+    key: gen_charge_battery_current
+    rule: 2
+    registers:
+    - 8485
+    scale: 0.1
+    uom: A
+  - name: Grid Charge Battery Total Enable
+    key: grid_charge_battery_total_enable
+    rule: 1
+    registers:
+    - 8487
+  - name: Gen Charge Battery Total Enable
+    key: gen_charge_battery_total_enable
+    rule: 1
+    registers:
+    - 8488
+  - name: On Grid Battery 1 Auto Start Charge Voltage
+    key: on_grid_battery_1_auto_start_charge_voltage
+    rule: 1
+    registers:
+    - 8490
+    scale: 0.1
+    uom: V
+  - name: On Grid Battery 1 Exit Auto Charge Voltage
+    key: on_grid_battery_1_exit_auto_charge_voltage
+    rule: 1
+    registers:
+    - 8491
+    scale: 0.1
+    uom: V
+  - name: On Gen Battery 1 Auto Start Charge Voltage
+    key: on_gen_battery_1_auto_start_charge_voltage
+    rule: 1
+    registers:
+    - 8492
+    scale: 0.1
+    uom: V
+  - name: On Gen Battery 1 Exit Auto Charge Voltage
+    key: on_gen_battery_1_exit_auto_charge_voltage
+    rule: 1
+    registers:
+    - 8493
+    scale: 0.1
+    uom: V
+  - name: Battery Equalization Voltage
+    key: battery_equalization_voltage
+    rule: 1
+    registers:
+    - 8495
+    scale: 0.1
+    uom: V
+  - name: Battery Equalization Days
+    key: battery_equalization_days
+    rule: 1
+    registers:
+    - 8496
+    uom: d
+  - name: Battery Equalization Hours
+    key: battery_equalization_hours
+    rule: 1
+    registers:
+    - 8497
+    scale: 0.1
+    uom: h
+  - name: Battery Absorption Voltage
+    key: battery_absorption_voltage
+    rule: 1
+    registers:
+    - 8499
+    scale: 0.1
+    uom: V
+  - name: Battery 1 Float Voltage
+    key: battery_1_float_voltage
+    rule: 1
+    registers:
+    - 8500
+    scale: 0.1
+    uom: V
+  - name: Temperature coefficient of battery
+    key: temperature_coefficient_of_battery
+    rule: 1
+    registers:
+    - 8501
+  - name: Battery Resistance
+    key: battery_resistance
+    rule: 1
+    registers:
+    - 8502
+    uom: mΩ
+  - name: Battery 1 AC Restart Voltage
+    key: battery_1_ac_restart_voltage
+    rule: 1
+    registers:
+    - 8503
+    scale: 0.1
+    uom: V
+  - name: Battery 1 Low ShutDown Voltage
+    key: battery_1_low_shut_down_voltage
+    rule: 1
+    registers:
+    - 8505
+    scale: 0.1
+    uom: V
+  - name: Battery AC Restart SOC
+    key: battery_ac_restart_soc
+    rule: 1
+    registers:
+    - 8506
+    uom: '%'
+  - name: Battery Low Shut Down SOC
+    key: battery_low_shut_down_soc
+    rule: 1
+    registers:
+    - 8508
+    uom: '%'
+  - name: SmartLoad_CloseBatVolt
+    key: smart_load_close_bat_volt
+    rule: 1
+    registers:
+    - 8764
+    scale: 0.1
+    uom: V
+  - name: SmartLoad Open Battery Voltage
+    key: smart_load_open_battery_voltage
+    rule: 1
+    registers:
+    - 8765
+    scale: 0.1
+    uom: V
+  - name: SmartLoad_CloseSOC
+    key: smart_load_close_soc
+    rule: 1
+    registers:
+    - 8766
+    uom: '%'
+  - name: SmartLoad_OpenSOC
+    key: smart_load_open_soc
+    rule: 1
+    registers:
+    - 8767
+    uom: '%'
+  - name: Micro_Close Battage Voltage
+    key: micro_close_battage_voltage
+    rule: 1
+    registers:
+    - 8771
+    scale: 0.1
+    uom: V
+  - name: Micro_Open Battage Voltage
+    key: micro_open_battage_voltage
+    rule: 1
+    registers:
+    - 8772
+    scale: 0.1
+    uom: V
+  - name: Micro_CloseSOC
+    key: micro_close_soc
+    rule: 1
+    registers:
+    - 8773
+    uom: '%'
+  - name: Micro_OpenSOC
+    key: micro_open_soc
+    rule: 1
+    registers:
+    - 8774
+    uom: '%'
+- group: Temperature
+  items:
+  - name: Boost temperature
+    key: boost_temperature
+    rule: 2
+    registers:
+    - 4420
+    scale: 0.1
+    uom: °C
+  - name: Environment temperature
+    key: environment_temperature
+    rule: 2
+    registers:
+    - 4422
+    scale: 0.1
+    uom: °C
+  - name: Lead Acid Tempe
+    key: lead_acid_tempe
+    rule: 2
+    registers:
+    - 4423
+    scale: 0.1
+    uom: °C
+- group: Generator
+  items:
+  - name: Generator A Current
+    key: generator_a_current
+    rule: 2
+    registers:
+    - 4426
+    scale: 0.1
+    uom: A
+  - name: Generator B Current
+    key: generator_b_current
+    rule: 2
+    registers:
+    - 4427
+    scale: 0.1
+    uom: A
+  - name: Generator A Voltage
+    key: generator_a_voltage
+    rule: 1
+    registers:
+    - 4429
+    scale: 0.1
+    uom: V
+  - name: Generator B Voltage
+    key: generator_b_voltage
+    rule: 1
+    registers:
+    - 4430
+    scale: 0.1
+    uom: V
+  - name: Generator frequency
+    key: generator_frequency
+    rule: 1
+    registers:
+    - 4460
+    scale: 0.01
+    uom: Hz
+  - name: Generator A Phase Power
+    key: generator_a_phase_power
+    rule: 2
+    registers:
+    - 4464
+    scale: 0.01
+    uom: kW
+  - name: Generator B Phase Power
+    key: generator_b_phase_power
+    rule: 2
+    registers:
+    - 4465
+    scale: 0.01
+    uom: kW
+  - name: Mirco Inverter Total Gen Energy
+    key: mirco_inverter_total_gen_energy
+    rule: 1
+    registers:
+    - 4493
+    - 4492
+    scale: 0.1
+    uom: kWh
+  - name: Genstart signal
+    key: genstart_signal
+    rule: 2
+    registers:
+    - 4497
+    scale: 0.01
+    uom: kW
+  - name: Gen Total Power
+    key: total_generator_power
+    rule: 2
+    registers:
+    - 4498
+    scale: 0.01
+    uom: kW
+  - name: Grid Total Gen Energy
+    key: grid_total_gen_energy
+    rule: 1
+    registers:
+    - 4520
+    - 4519
+    scale: 0.1
+    uom: kWh
+  - name: Gen Total Cost Energy
+    key: gen_total_cost_energy
+    rule: 1
+    registers:
+    - 4524
+    - 4523
+    scale: 0.1
+    uom: kWh
+  - name: Grid Day Gen Energy
+    key: grid_day_gen_energy
+    rule: 1
+    registers:
+    - 4576
+    scale: 0.1
+    uom: kWh
+  - name: Grid Month Gen Energy
+    key: grid_month_gen_energy
+    rule: 1
+    registers:
+    - 4578
+    - 4577
+    scale: 0.1
+    uom: kWh
+  - name: Grid Year Gen Energy
+    key: grid_year_gen_energy
+    rule: 1
+    registers:
+    - 4580
+    - 4579
+    scale: 0.1
+    uom: kWh
+  - name: Gen Day Cost Energy
+    key: generator_day_cost_energy
+    rule: 1
+    registers:
+    - 4586
+    scale: 0.1
+    uom: kWh
+  - name: Gen Month Cost Energy
+    key: gen_month_cost_energy
+    rule: 1
+    registers:
+    - 4588
+    - 4587
+    scale: 0.1
+    uom: kWh
+  - name: Gen Year Cost Energy
+    key: gen_year_cost_energy
+    rule: 1
+    registers:
+    - 4590
+    - 4589
+    scale: 0.1
+    uom: kWh
+  - name: Micro Inverter Month Gen Energy
+    key: micro_inverter_month_gen_energy
+    rule: 1
+    registers:
+    - 4593
+    - 4592
+    scale: 0.1
+    uom: kWh
+  - name: Micro Inverter Year Gen Energy
+    key: micro_inverter_year_gen_energy
+    rule: 1
+    registers:
+    - 4595
+    - 4594
+    scale: 0.1
+    uom: kWh
+  - name: Gen Force Run
+    key: gen_force_run
+    rule: 1
+    registers:
+    - 8479
+  - name: Gen Start Signal
+    key: gen_start_signal
+    rule: 1
+    registers:
+    - 8486
+  - name: Gen Input Rate Power
+    key: gen_input_rate_power
+    rule: 2
+    registers:
+    - 8760
+    uom: W
+  - name: Gen Power Peak Shaving
+    key: gen_power_peak_shaving
+    rule: 1
+    registers:
+    - 8761
+  - name: Gen Connect To Grid Port Enable
+    key: gen_connect_to_grid_port_enable
+    rule: 1
+    registers:
+    - 8762
+  - name: Gen1 Over Voltage Value
+    key: gen1_over_voltage_value
+    rule: 1
+    registers:
+    - 8778
+    uom: '%'
+  - name: Gen1 Over Voltage Time
+    key: gen1_over_voltage_time
+    rule: 1
+    registers:
+    - 8779
+    scale: 0.01
+    uom: s
+  - name: Gen2 Over Voltage Value
+    key: gen2_over_voltage_value
+    rule: 1
+    registers:
+    - 8780
+    uom: '%'
+  - name: Gen2 Over Voltage Time
+    key: gen2_over_voltage_time
+    rule: 1
+    registers:
+    - 8781
+    scale: 0.01
+    uom: s
+  - name: Gen1 Under Voltage Value
+    key: gen1_under_voltage_value
+    rule: 1
+    registers:
+    - 8782
+    uom: '%'
+  - name: Gen1 Under Voltage Time
+    key: gen1_under_voltage_time
+    rule: 1
+    registers:
+    - 8783
+    scale: 0.01
+    uom: s
+  - name: Gen2 Under Voltage Value
+    key: gen2_under_voltage_value
+    rule: 1
+    registers:
+    - 8784
+    uom: '%'
+  - name: Gen2 Under Voltage Time
+    key: gen2_under_voltage_time
+    rule: 1
+    registers:
+    - 8785
+    scale: 0.01
+    uom: s
+  - name: Gen1 Over frequency Value
+    key: gen1_over_frequency_value
+    rule: 1
+    registers:
+    - 8786
+    scale: 0.01
+    uom: Hz
+  - name: Gen1 Over frequency Time
+    key: gen1_over_frequency_time
+    rule: 1
+    registers:
+    - 8787
+    scale: 0.01
+    uom: s
+  - name: Gen2 Over frequency Value
+    key: gen2_over_frequency_value
+    rule: 1
+    registers:
+    - 8788
+    scale: 0.01
+    uom: Hz
+  - name: Gen2 Over frequency Time
+    key: gen2_over_frequency_time
+    rule: 1
+    registers:
+    - 8789
+    scale: 0.01
+    uom: s
+  - name: Gen1 Under frequency Value
+    key: gen1_under_frequency_value
+    rule: 1
+    registers:
+    - 8790
+    scale: 0.01
+    uom: Hz
+  - name: Gen1 Under frequency Time
+    key: gen1_under_frequency_time
+    rule: 1
+    registers:
+    - 8791
+    scale: 0.01
+    uom: s
+  - name: Gen2 Under frequency Value
+    key: gen2_under_frequency_value
+    rule: 1
+    registers:
+    - 8792
+    scale: 0.01
+    uom: Hz
+  - name: Gen2 Under frequency Time
+    key: gen2_under_frequency_time
+    rule: 1
+    registers:
+    - 8793
+    scale: 0.01
+    uom: s
+- group: Grid
+  items:
+  - name: Grid A Voltage
+    key: grid_a_voltage
+    rule: 1
+    registers:
+    - 4432
+    scale: 0.1
+    uom: V
+  - name: Grid B Voltage
+    key: grid_b_voltage
+    rule: 1
+    registers:
+    - 4433
+    scale: 0.1
+    uom: V
+  - name: Outside CT A Current
+    key: phase_a_ct_current
+    rule: 2
+    registers:
+    - 4441
+    scale: 0.1
+    uom: A
+  - name: Outside CT B Current
+    key: phase_b_ct_current
+    rule: 2
+    registers:
+    - 4442
+    scale: 0.1
+    uom: A
+  - name: Grid A Current
+    key: grid_a_current
+    rule: 2
+    registers:
+    - 4444
+    scale: 0.1
+    uom: A
+  - name: Grid B Current
+    key: grid_b_current
+    rule: 2
+    registers:
+    - 4445
+    scale: 0.1
+    uom: A
+  - name: Grid frequency
+    key: grid_frequency
+    rule: 1
+    registers:
+    - 4461
+    scale: 0.01
+    uom: Hz
+  - name: Grid A Phase Power
+    key: grid_a_phase_power
+    rule: 2
+    registers:
+    - 4467
+    scale: 0.01
+    uom: kW
+  - name: Grid B Phase Power
+    key: grid_b_phase_power
+    rule: 2
+    registers:
+    - 4468
+    scale: 0.01
+    uom: kW
+  - name: Grid CT APhase Power
+    key: phase_a_ct_active_power
+    rule: 2
+    registers:
+    - 4482
+    scale: 0.01
+    uom: kW
+  - name: Grid CT BPhase Power
+    key: phase_b_ct_active_power
+    rule: 2
+    registers:
+    - 4483
+    scale: 0.01
+    uom: kW
+  - name: Grid Total Power
+    key: total_grid_power
+    rule: 2
+    registers:
+    - 4500
+    scale: 0.01
+    uom: kW
+  - name: Grid Total Cost Energy
+    key: grid_total_cost_energy
+    rule: 1
+    registers:
+    - 4518
+    - 4517
+    scale: 0.1
+    uom: kWh
+  - name: Grid Day Cost Energy
+    key: grid_day_cost_energy
+    rule: 1
+    registers:
+    - 4571
+    scale: 0.1
+    uom: kWh
+  - name: Grid Month Cost Energy
+    key: grid_month_cost_energy
+    rule: 1
+    registers:
+    - 4573
+    - 4572
+    scale: 0.1
+    uom: kWh
+  - name: Grid Year Cost Energy
+    key: grid_year_cost_energy
+    rule: 1
+    registers:
+    - 4575
+    - 4574
+    scale: 0.1
+    uom: kWh
+  - name: Grid Start Signal
+    key: grid_start_signal
+    rule: 1
+    registers:
+    - 8477
+  - name: Zero Export To CT Sell Enable
+    key: zero_export_to_ct_sell_enable
+    rule: 1
+    registers:
+    - 8518
+  - name: Grid Peak Shaving Enable
+    key: grid_peak_shaving_enable
+    rule: 1
+    registers:
+    - 8520
+  - name: Grid Peak Shaving Power
+    key: grid_peak_shaving_power
+    rule: 2
+    registers:
+    - 8521
+    uom: W
+  - name: Recconnect Ramp Rate 0.01(%/S)
+    key: recconnect_ramp_rate_0_01_s
+    rule: 1
+    registers:
+    - 8532
+  - name: Recconect Wait Time s
+    key: recconect_wait_time_s
+    rule: 1
+    registers:
+    - 8533
+  - name: Grid Normal Connect High Voltage
+    key: grid_normal_connect_high_voltage
+    rule: 1
+    registers:
+    - 8624
+    uom: '%'
+  - name: Grid Normal Connect Low Voltage
+    key: grid_normal_connect_low_voltage
+    rule: 1
+    registers:
+    - 8625
+    uom: '%'
+  - name: Grid Normal Connect High Frequency
+    key: grid_normal_connect_high_frequency
+    rule: 1
+    registers:
+    - 8626
+    scale: 0.01
+    uom: Hz
+  - name: Grid Normal Connect Low Frequency
+    key: grid_normal_connect_low_frequency
+    rule: 1
+    registers:
+    - 8627
+    scale: 0.01
+    uom: Hz
+  - name: Grid RecConnect High Voltage
+    key: grid_rec_connect_high_voltage
+    rule: 1
+    registers:
+    - 8628
+    uom: '%'
+  - name: Grid RecConnect Low Voltage
+    key: grid_rec_connect_low_voltage
+    rule: 1
+    registers:
+    - 8629
+    uom: '%'
+  - name: Grid RecConnect High Frequency
+    key: grid_rec_connect_high_frequency
+    rule: 1
+    registers:
+    - 8630
+    scale: 0.01
+    uom: Hz
+  - name: Grid RecConnect Low Frequency
+    key: grid_rec_connect_low_frequency
+    rule: 1
+    registers:
+    - 8631
+    scale: 0.01
+    uom: Hz
+  - name: Grid1 Over Voltage Value
+    key: grid1_over_voltage_value
+    rule: 1
+    registers:
+    - 8666
+    uom: '%'
+  - name: Grid1 Over Voltage Time
+    key: grid1_over_voltage_time
+    rule: 1
+    registers:
+    - 8667
+    scale: 0.01
+    uom: s
+  - name: Grid2 Over Voltage Value
+    key: grid2_over_voltage_value
+    rule: 1
+    registers:
+    - 8668
+    uom: '%'
+  - name: Grid2 Over Voltage Time
+    key: grid2_over_voltage_time
+    rule: 1
+    registers:
+    - 8669
+    scale: 0.01
+    uom: s
+  - name: Grid3 Over Voltage Value
+    key: grid3_over_voltage_value
+    rule: 1
+    registers:
+    - 8670
+    uom: '%'
+  - name: Grid1 under Voltage Value
+    key: grid1_under_voltage_value
+    rule: 1
+    registers:
+    - 8676
+    uom: '%'
+  - name: Grid1 under Voltage Time
+    key: grid1_under_voltage_time
+    rule: 1
+    registers:
+    - 8677
+    scale: 0.01
+    uom: s
+  - name: Grid2 under Voltage Value
+    key: grid2_under_voltage_value
+    rule: 1
+    registers:
+    - 8678
+    uom: '%'
+  - name: Grid2 under Voltage Time
+    key: grid2_under_voltage_time
+    rule: 1
+    registers:
+    - 8679
+    scale: 0.01
+    uom: s
+  - name: Grid3 under Voltage Value
+    key: grid3_under_voltage_value
+    rule: 1
+    registers:
+    - 8680
+    uom: '%'
+  - name: Grid1 Over frequency Value
+    key: grid1_over_frequency_value
+    rule: 1
+    registers:
+    - 8688
+    scale: 0.01
+    uom: Hz
+  - name: Grid1 Over frequency Time
+    key: grid1_over_frequency_time
+    rule: 1
+    registers:
+    - 8689
+    scale: 0.01
+    uom: s
+  - name: Grid2 Over frequency Value
+    key: grid2_over_frequency_value
+    rule: 1
+    registers:
+    - 8690
+    scale: 0.01
+    uom: Hz
+  - name: Grid2 Over frequency Time
+    key: grid2_over_frequency_time
+    rule: 1
+    registers:
+    - 8691
+    scale: 0.01
+    uom: s
+  - name: Grid3 Over frequency Value
+    key: grid3_over_frequency_value
+    rule: 1
+    registers:
+    - 8692
+    scale: 0.01
+    uom: Hz
+  - name: Grid1 under frequency Value
+    key: grid1_under_frequency_value
+    rule: 1
+    registers:
+    - 8698
+    scale: 0.01
+    uom: Hz
+  - name: Grid1 under frequency Time
+    key: grid1_under_frequency_time
+    rule: 1
+    registers:
+    - 8699
+    scale: 0.01
+    uom: s
+  - name: Grid2 under frequency Value
+    key: grid2_under_frequency_value
+    rule: 1
+    registers:
+    - 8700
+    scale: 0.01
+    uom: Hz
+  - name: Grid2 under frequency Time
+    key: grid2_under_frequency_time
+    rule: 1
+    registers:
+    - 8701
+    scale: 0.01
+    uom: s
+  - name: Grid3 under frequency Value
+    key: grid3_under_frequency_value
+    rule: 1
+    registers:
+    - 8702
+    scale: 0.01
+    uom: Hz
+  - name: 10 minute overvoltage threshold of the grid
+    key: 10_minute_overvoltage_threshold_of_the_grid
+    rule: 1
+    registers:
+    - 8709
+    uom: '%'
+  - name: SmartLoad_offGridimmediatelyOff
+    key: smart_load_off_gridimmediately_off
+    rule: 1
+    registers:
+    - 8776
+- group: Settings
+  items:
+  - name: ECO_TimeOfUse
+    key: eco_timeofuse
+    rule: 1
+    registers:
+    - 8711
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_GridChargeEnable
+    key: econ_rule_1_grid_charge_enable
+    rule: 1
+    registers:
+    - 8713
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_GenChargeEnable
+    key: econ_rule_1_gen_charge_enable
+    rule: 1
+    registers:
+    - 8714
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_StartTime
+    key: econ_rule_1_start_time
+    rule: 9
+    registers:
+    - 8715
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_StopTime
+    key: econ_rule_1_stop_time
+    rule: 9
+    registers:
+    - 8716
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_Voltage
+    key: econ_rule_1_voltage
+    rule: 1
+    registers:
+    - 8717
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_SOC
+    key: econ_rule_1_soc
+    rule: 1
+    registers:
+    - 8718
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO1_Power
+    key: econ_rule_1_power
+    rule: 2
+    registers:
+    - 8719
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 8000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_GridChargeEnable
+    key: econ_rule_2_grid_charge_enable
+    rule: 1
+    registers:
+    - 8720
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_GenChargeEnable
+    key: econ_rule_2_gen_charge_enable
+    rule: 1
+    registers:
+    - 8721
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_StartTime
+    key: econ_rule_2_start_time
+    rule: 9
+    registers:
+    - 8722
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_StopTime
+    key: econ_rule_2_stop_time
+    rule: 9
+    registers:
+    - 8723
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_Voltage
+    key: econ_rule_2_voltage
+    rule: 1
+    registers:
+    - 8724
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_SOC
+    key: econ_rule_2_soc
+    rule: 1
+    registers:
+    - 8725
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO2_Power
+    key: econ_rule_2_power
+    rule: 2
+    registers:
+    - 8726
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 8000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_GridChargeEnable
+    key: econ_rule_3_grid_charge_enable
+    rule: 1
+    registers:
+    - 8727
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_GenChargeEnable
+    key: econ_rule_3_gen_charge_enable
+    rule: 1
+    registers:
+    - 8728
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_StartTime
+    key: econ_rule_3_start_time
+    rule: 9
+    registers:
+    - 8729
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_StopTime
+    key: econ_rule_3_stop_time
+    rule: 9
+    registers:
+    - 8730
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_Voltage
+    key: econ_rule_3_voltage
+    rule: 1
+    registers:
+    - 8731
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_SOC
+    key: econ_rule_3_soc
+    rule: 1
+    registers:
+    - 8732
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO3_Power
+    key: econ_rule_3_power
+    rule: 2
+    registers:
+    - 8733
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 8000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_GridChargeEnable
+    key: econ_rule_4_grid_charge_enable
+    rule: 1
+    registers:
+    - 8734
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_GenChargeEnable
+    key: econ_rule_4_gen_charge_enable
+    rule: 1
+    registers:
+    - 8735
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_StartTime
+    key: econ_rule_4_start_time
+    rule: 9
+    registers:
+    - 8736
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_StopTime
+    key: econ_rule_4_stop_time
+    rule: 9
+    registers:
+    - 8737
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_Voltage
+    key: econ_rule_4_voltage
+    rule: 1
+    registers:
+    - 8738
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_SOC
+    key: econ_rule_4_soc
+    rule: 1
+    registers:
+    - 8739
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO4_Power
+    key: econ_rule_4_power
+    rule: 2
+    registers:
+    - 8740
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 8000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_GridChargeEnable
+    key: econ_rule_5_grid_charge_enable
+    rule: 1
+    registers:
+    - 8741
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_GenChargeEnable
+    key: econ_rule_5_gen_charge_enable
+    rule: 1
+    registers:
+    - 8742
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_StartTime
+    key: econ_rule_5_start_time
+    rule: 9
+    registers:
+    - 8743
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_StopTime
+    key: econ_rule_5_stop_time
+    rule: 9
+    registers:
+    - 8744
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_Voltage
+    key: econ_rule_5_voltage
+    rule: 1
+    registers:
+    - 8745
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_SOC
+    key: econ_rule_5_soc
+    rule: 1
+    registers:
+    - 8746
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO5_Power
+    key: econ_rule_5_power
+    rule: 2
+    registers:
+    - 8747
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 8000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_GridChargeEnable
+    key: econ_rule_6_grid_charge_enable
+    rule: 1
+    registers:
+    - 8748
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_GenChargeEnable
+    key: econ_rule_6_gen_charge_enable
+    rule: 1
+    registers:
+    - 8749
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Enabled
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_StartTime
+    key: econ_rule_6_start_time
+    rule: 9
+    registers:
+    - 8750
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_StopTime
+    key: econ_rule_6_stop_time
+    rule: 9
+    registers:
+    - 8751
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_Voltage
+    key: econ_rule_6_voltage
+    rule: 1
+    registers:
+    - 8752
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_SOC
+    key: econ_rule_6_soc
+    rule: 1
+    registers:
+    - 8753
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: ECO6_Power
+    key: econ_rule_6_power
+    rule: 2
+    registers:
+    - 8754
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 8000
+      step: 100
+    code:
+      read: 3
+      write: 6

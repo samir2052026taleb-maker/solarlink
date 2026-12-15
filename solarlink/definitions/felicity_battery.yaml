@@ -1,0 +1,167 @@
+#
+# Felicity | LiFePO4 battery (LPBF48xxx, LPBA48xxx, FLB48100, FLB48314TG1 ...), RS485 "Voltronic LIB" protocol
+#
+# Port: RJ45, RS485 B on pin 5, A on pin 6 (CAN is pins 7-8). 9600 8N1. Address = DIP switch (1, 2, 3 ...).
+# Replies use a 2-byte register count instead of the Modbus byte count, so the gateway must be
+# in TRANSPARENT mode (connection type rtu_tcp), not "Modbus TCP".
+# Only one master on the bus: if the inverter already reads the battery over RS485, read the
+# battery through the inverter instead.
+# Source: felicity-battery-modbus by Krzysztof Hajdamowicz (MIT), docs/protocol.md.
+# Scale: "HD" firmware reports cells and pack voltage in mV (as below). Older firmware uses 0.1 V;
+# pick felicity_battery_legacy for those.
+#
+
+info:
+  manufacturer: Felicity
+  model: LiFePO4 battery (Voltronic LIB)
+  models: [LPBF24xxx, LPBF48100, LPBF48150, LPBF48200, LPBF48300, LPBA48xxx, FLB48100, FLB48314TG1]
+  connection: "RS485, 9600 8N1, address from DIP switch, gateway in transparent mode"
+  max_request: 21
+  blocks: [[1, 6], [16, 21], [37, 17], [54, 7], [112, 5]]
+
+default:
+  update_interval: 5
+
+parameters:
+  - group: Info
+    update_interval: 3600
+    items:
+      - { name: BMS Firmware Major, rule: 1, registers: [0x0003] }
+      - { name: BMS Firmware Minor, rule: 1, registers: [0x0004] }
+      - { name: BMS Hardware Major, rule: 1, registers: [0x0005] }
+      - { name: BMS Hardware Minor, rule: 1, registers: [0x0006] }
+
+  - group: Battery
+    items:
+      - name: State of Charge
+        rule: 1
+        registers: [0x0033]
+        uom: "%"
+      - name: Pack Voltage
+        rule: 1
+        registers: [0x0032]
+        scale: 0.001
+        uom: V
+      - name: Charge Current
+        rule: 1
+        registers: [0x0030]
+        scale: 0.1
+        uom: A
+      - name: Discharge Current
+        rule: 2
+        registers: [0x0031]
+        scale: 0.1
+        magnitude: true
+        uom: A
+      - name: Full Charge Capacity
+        rule: 3
+        registers: [0x0035, 0x0034]
+        scale: 0.001
+        uom: Ah
+      - name: Temperature Sensors
+        rule: 1
+        registers: [0x0025]
+      - name: Temperature 1
+        rule: 1
+        registers: [0x0026]
+        scale: 0.1
+        offset: 2731.5
+        uom: "°C"
+        validation: { min: -40, max: 120 }
+      - name: Temperature 2
+        rule: 1
+        registers: [0x0027]
+        scale: 0.1
+        offset: 2731.5
+        uom: "°C"
+        validation: { min: -40, max: 120 }
+      - name: Temperature 3
+        rule: 1
+        registers: [0x0028]
+        scale: 0.1
+        offset: 2731.5
+        uom: "°C"
+        validation: { min: -40, max: 120 }
+      - name: Temperature 4
+        rule: 1
+        registers: [0x0029]
+        scale: 0.1
+        offset: 2731.5
+        uom: "°C"
+        validation: { min: -40, max: 120 }
+      - name: MOSFET Temperature
+        rule: 1
+        registers: [0x002B]
+        scale: 0.1
+        offset: 2731.5
+        uom: "°C"
+        validation: { min: -40, max: 120 }
+
+  - group: Cells
+    update_interval: 20
+    items:
+      - name: Number of Cells
+        rule: 1
+        registers: [0x0010]
+      - { name: Cell 1 Voltage, rule: 1, registers: [0x0011], scale: 0.001, uom: V }
+      - { name: Cell 2 Voltage, rule: 1, registers: [0x0012], scale: 0.001, uom: V }
+      - { name: Cell 3 Voltage, rule: 1, registers: [0x0013], scale: 0.001, uom: V }
+      - { name: Cell 4 Voltage, rule: 1, registers: [0x0014], scale: 0.001, uom: V }
+      - { name: Cell 5 Voltage, rule: 1, registers: [0x0015], scale: 0.001, uom: V }
+      - { name: Cell 6 Voltage, rule: 1, registers: [0x0016], scale: 0.001, uom: V }
+      - { name: Cell 7 Voltage, rule: 1, registers: [0x0017], scale: 0.001, uom: V }
+      - { name: Cell 8 Voltage, rule: 1, registers: [0x0018], scale: 0.001, uom: V }
+      - { name: Cell 9 Voltage, rule: 1, registers: [0x0019], scale: 0.001, uom: V }
+      - { name: Cell 10 Voltage, rule: 1, registers: [0x001A], scale: 0.001, uom: V }
+      - { name: Cell 11 Voltage, rule: 1, registers: [0x001B], scale: 0.001, uom: V }
+      - { name: Cell 12 Voltage, rule: 1, registers: [0x001C], scale: 0.001, uom: V }
+      - { name: Cell 13 Voltage, rule: 1, registers: [0x001D], scale: 0.001, uom: V }
+      - { name: Cell 14 Voltage, rule: 1, registers: [0x001E], scale: 0.001, uom: V }
+      - { name: Cell 15 Voltage, rule: 1, registers: [0x001F], scale: 0.001, uom: V }
+      - { name: Cell 16 Voltage, rule: 1, registers: [0x0020], scale: 0.001, uom: V }
+
+  - group: Alarms
+    update_interval: 15
+    items:
+      - name: Charge Alarm
+        rule: 1
+        registers: [0x0037]
+        lookup:
+          - { key: 0, value: "OK" }
+          - { bit: 0, mode: "|", value: "Charge over-temperature" }
+          - { bit: 1, mode: "|", value: "Cell over-voltage" }
+          - { bit: 2, mode: "|", value: "Charge low temperature" }
+          - { bit: 3, mode: "|", value: "Charge over-current" }
+          - { key: default, value: "Alarm" }
+      - name: Discharge Alarm
+        rule: 1
+        registers: [0x0038]
+        lookup:
+          - { key: 0, value: "OK" }
+          - { bit: 0, mode: "|", value: "Discharge over-temperature" }
+          - { bit: 1, mode: "|", value: "Discharge low temperature" }
+          - { bit: 2, mode: "|", value: "MOSFET over-temperature" }
+          - { bit: 3, mode: "|", value: "Cell under-voltage" }
+          - { key: default, value: "Alarm" }
+      - { name: Charge Protect Flags, rule: 6, registers: [0x0039] }
+      - { name: Charge Protect Flags 2, rule: 6, registers: [0x003A] }
+      - { name: Discharge Protect Flags, rule: 6, registers: [0x003B] }
+      - { name: Discharge Protect Flags 2, rule: 6, registers: [0x003C] }
+
+  - group: Limits
+    update_interval: 60
+    items:
+      - { name: Charge Voltage Limit, rule: 1, registers: [0x0070], scale: 0.1, uom: V }
+      - { name: Discharge Voltage Limit, rule: 1, registers: [0x0071], scale: 0.1, uom: V }
+      - { name: Charge Current Limit, rule: 1, registers: [0x0072], scale: 0.1, uom: A }
+      - { name: Discharge Current Limit, rule: 1, registers: [0x0073], scale: 0.1, uom: A }
+      - name: Charge Enabled
+        rule: 1
+        registers: [0x0074]
+        bit: 7
+        lookup: [{ key: 0, value: "No" }, { key: 1, value: "Yes" }]
+      - name: Discharge Enabled
+        rule: 1
+        registers: [0x0074]
+        bit: 6
+        lookup: [{ key: 0, value: "No" }, { key: 1, value: "Yes" }]

@@ -1,0 +1,302 @@
+# Felicity | IVAM 6K (monitoring only)
+# Generated from ha_felicity (ivam._REGISTERS_IVAM_SIX); do not edit by hand.
+
+info:
+  manufacturer: Felicity
+  model: IVAM 6K (monitoring only)
+  models:
+  - IVAM6048P1G1
+  connection: RS485 Modbus RTU, 9600 8N1, address 1
+  source: ha_felicity by partach (MIT), converted by tools/convert_felicity.py
+default:
+  update_interval: 5
+parameters:
+- group: Status
+  items:
+  - name: Alarm Code
+    key: alarm_codes
+    rule: 1
+    registers:
+    - 4361
+  - name: Fault Code
+    key: fault_codes
+    rule: 1
+    registers:
+    - 4362
+- group: PV
+  items:
+  - name: PV1 input voltage
+    key: pv1_voltage
+    rule: 1
+    registers:
+    - 4376
+    scale: 0.1
+    uom: V
+  - name: PV2 input voltage
+    key: pv2_voltage
+    rule: 1
+    registers:
+    - 4377
+    scale: 0.1
+    uom: V
+  - name: PV1 Current
+    key: pv1_current
+    rule: 2
+    registers:
+    - 4380
+    scale: 0.1
+    uom: A
+  - name: PV2 Current
+    key: pv2_current
+    rule: 2
+    registers:
+    - 4381
+    scale: 0.1
+    uom: A
+  - name: PV1 input power
+    key: pv1_power
+    rule: 2
+    registers:
+    - 4392
+    uom: W
+  - name: PV2 input power
+    key: pv2_power
+    rule: 2
+    registers:
+    - 4393
+    uom: W
+  - name: PV1 Generated energy inquiry Total
+    key: pv1_total_gen_energy
+    rule: 1
+    registers:
+    - 4502
+    - 4501
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Generated energy inquiry Total
+    key: pv2_total_gen_energy
+    rule: 1
+    registers:
+    - 4504
+    - 4503
+    scale: 0.1
+    uom: kWh
+  - name: PV1 Generated energy inquiry This day
+    key: pv1_day_gen_energy
+    rule: 1
+    registers:
+    - 4529
+    scale: 0.1
+    uom: kWh
+  - name: PV1 Generated energy inquiry This month
+    key: pv1_month_gen_energy
+    rule: 1
+    registers:
+    - 4531
+    - 4530
+    scale: 0.1
+    uom: kWh
+  - name: PV1 Generated energy inquiry This year
+    key: pv1_year_gen_energy
+    rule: 1
+    registers:
+    - 4533
+    - 4532
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Generated energy inquiry This day
+    key: pv2_day_gen_energy
+    rule: 1
+    registers:
+    - 4534
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Generated energy inquiry This month
+    key: pv2_month_gen_energy
+    rule: 1
+    registers:
+    - 4536
+    - 4535
+    scale: 0.1
+    uom: kWh
+  - name: PV2 Generated energy inquiry This year
+    key: pv2_year_gen_energy
+    rule: 1
+    registers:
+    - 4538
+    - 4537
+    scale: 0.1
+    uom: kWh
+- group: Battery
+  items:
+  - name: Battery voltage
+    key: bat1_voltage
+    rule: 1
+    registers:
+    - 4396
+    scale: 0.1
+    uom: V
+  - name: Battery current
+    key: bat1_current
+    rule: 2
+    registers:
+    - 4400
+    scale: 0.1
+    uom: A
+  - name: Battery power
+    key: bat1_power
+    rule: 2
+    registers:
+    - 4401
+    uom: W
+  - name: Battery SOC
+    key: bat1_soc
+    rule: 1
+    registers:
+    - 4408
+    scale: 0.1
+    uom: '%'
+- group: Temperature
+  items:
+  - name: SccHs temperature
+    key: scc_heatsink_temperature
+    rule: 2
+    registers:
+    - 4420
+    uom: °C
+- group: Generator
+  items:
+  - name: Generater current
+    key: generator_a_current
+    rule: 2
+    registers:
+    - 4426
+    scale: 0.1
+    uom: A
+  - name: Generater voltage
+    key: generator_a_voltage
+    rule: 1
+    registers:
+    - 4429
+    scale: 0.1
+    uom: V
+  - name: Generater Power
+    key: generator_a_phase_power
+    rule: 2
+    registers:
+    - 4464
+    uom: W
+- group: Grid
+  items:
+  - name: Grid voltage
+    key: grid_a_voltage
+    rule: 1
+    registers:
+    - 4432
+    scale: 0.1
+    uom: V
+  - name: Grid current
+    key: grid_a_current
+    rule: 2
+    registers:
+    - 4444
+    scale: 0.1
+    uom: A
+  - name: Grid Power
+    key: grid_a_phase_power
+    rule: 2
+    registers:
+    - 4467
+    uom: W
+- group: Load / Output
+  items:
+  - name: Load voltage
+    key: load_a_voltage
+    rule: 1
+    registers:
+    - 4438
+    scale: 0.1
+    uom: V
+  - name: Load current
+    key: load_a_current
+    rule: 2
+    registers:
+    - 4450
+    scale: 0.1
+    uom: A
+  - name: Load frequency
+    key: load_frequency
+    rule: 1
+    registers:
+    - 4463
+    scale: 0.01
+    uom: Hz
+  - name: Load Power
+    key: load_aphase_power
+    rule: 2
+    registers:
+    - 4473
+    uom: W
+  - name: Load apparent power
+    key: load_apparent_power
+    rule: 1
+    registers:
+    - 4476
+    uom: VA
+  - name: Load percentage
+    key: load_percentage
+    rule: 1
+    registers:
+    - 4479
+    uom: '%'
+  - name: Smart Load voltage
+    key: smart_load_voltage
+    rule: 1
+    registers:
+    - 4485
+    scale: 0.1
+    uom: V
+  - name: Smart Load current
+    key: smart_load_current
+    rule: 2
+    registers:
+    - 4488
+    scale: 0.1
+    uom: A
+  - name: Smart Load power
+    key: smart_load_power
+    rule: 2
+    registers:
+    - 4492
+    uom: W
+  - name: Load consumption energy inquiry Total
+    key: load_total_cost_energy
+    rule: 1
+    registers:
+    - 4522
+    - 4521
+    scale: 0.1
+    uom: kWh
+  - name: Load consumption energy inquiry This day
+    key: load_day_cost_energy
+    rule: 1
+    registers:
+    - 4581
+    scale: 0.1
+    uom: kWh
+  - name: Load consumption energy inquiry This month
+    key: load_month_cost_energy
+    rule: 1
+    registers:
+    - 4583
+    - 4582
+    scale: 0.1
+    uom: kWh
+  - name: Load consumption energy inquiry This year
+    key: load_year_cost_energy
+    rule: 1
+    registers:
+    - 4585
+    - 4584
+    scale: 0.1
+    uom: kWh

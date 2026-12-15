@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarLink</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7; --surface-1: #ffffff; --surface-2: #f0f1f4; --border: #e1e3e8;
+  --text-primary: #191919; --text-secondary: #666666; --accent: #257de0; --accent-ink: #ffffff;
+  --series-1: #257de0; --grid: #e6e7eb;
+  --good: #0a7d24; --good-bg: #e3f4e6; --warn: #9a6200; --warn-bg: #fdf1d8; --bad: #c62828; --bad-bg: #fde7e7;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 8px rgba(0,0,0,.04);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111214; --surface-1: #191919; --surface-2: #222326; --border: #2e3034;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --accent: #338ced; --accent-ink: #ffffff;
+  --series-1: #338ced; --grid: #2c2e32;
+  --good: #4cc764; --good-bg: #16301c; --warn: #f2b632; --warn-bg: #33290f; --bad: #ff6b6b; --bad-bg: #3a1717;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; background: var(--bg); color: var(--text-primary); }
+header { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--surface-1); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+header .brand { font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+header .brand span { color: var(--accent); }
+nav { display: flex; gap: 4px; }
+nav button, .tabs button { background: none; border: 0; padding: 7px 12px; border-radius: 8px; color: var(--text-secondary); font: inherit; cursor: pointer; }
+nav button.active, .tabs button.active { background: var(--surface-2); color: var(--text-primary); font-weight: 600; }
+.spacer { flex: 1; }
+.iconbtn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; }
+main { padding: 20px; max-width: 1280px; margin: 0 auto; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+h3 { font-size: 14px; margin: 18px 0 8px; color: var(--text-secondary); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.card.click { cursor: pointer; transition: border-color .15s; }
+.card.click:hover { border-color: var(--accent); }
+.card-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.card-head .name { font-weight: 700; font-size: 16px; }
+.card-head .model { color: var(--text-secondary); font-size: 12px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status.ok { color: var(--good); background: var(--good-bg); }
+.status.bad { color: var(--bad); background: var(--bad-bg); }
+.status.wait { color: var(--warn); background: var(--warn-bg); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .unit { font-size: 12px; color: var(--text-secondary); margin-inline-start: 3px; font-weight: 400; }
+.tile .sub { font-size: 11px; color: var(--text-secondary); }
+.socbar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.socbar > div { height: 100%; background: var(--good); border-radius: 3px; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 12px; }
+.empty { text-align: center; padding: 50px 20px; }
+.tabs { display: flex; gap: 4px; margin: 4px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: middle; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+td.key { color: var(--text-secondary); font-size: 11px; direction: ltr; text-align: end; }
+input, select { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+input[type=number] { width: 120px; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.secondary { background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--border); }
+.btn.danger { background: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px; }
+.form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+.form-grid input, .form-grid select { width: 100%; }
+.form-grid input[type=checkbox] { width: auto; }
+.form-grid label.check { flex-direction: row; align-items: center; align-self: end; padding-bottom: 8px; font-size: 13px; color: var(--text-primary); }
+.hint { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+.search { width: 260px; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 20; }
+.modal { background: var(--surface-1); border-radius: 12px; padding: 20px; width: min(460px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.modal .change { font-size: 18px; margin: 14px 0; font-variant-numeric: tabular-nums; }
+.modal .change b { color: var(--accent); }
+.toast { position: fixed; bottom: 20px; inset-inline-start: 20px; padding: 10px 16px; border-radius: 8px; color: #fff; z-index: 30; box-shadow: var(--shadow); }
+.toast.ok { background: #0a7d24; } .toast.bad { background: #c62828; }
+.chart-wrap { position: relative; }
+.chart-tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; box-shadow: var(--shadow); white-space: nowrap; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.warnline { color: var(--warn); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Solar<span>Link</span></div>
+  <nav id="nav"></nav>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="langBtn"></button>
+  <button class="iconbtn" id="themeBtn"></button>
+</header>
+<main id="main"></main>
+<div id="modal"></div>
+
+<script>
+"use strict";
+const T = {
+  ar: {
+    overview: "نظرة عامة", setup: "الأجهزة", changes: "سجل التغييرات", lang: "English",
+    online: "متصل", offline: "مقطوع", waiting: "عم يتصل…", updated: "آخر قراءة", ago: "من", s: "ث", m: "د",
+    pv: "الطاقة الشمسية", soc: "شحن البطارية", battery_power: "البطارية", battery_voltage: "فولت البطارية",
+    grid: "الشبكة", load: "الأحمال", temperature: "الحرارة", charging: "عم تشحن", discharging: "عم تفرّغ", idle: "واقفة",
+    noDevices: "ما في أجهزة لسا.", addFirst: "زيد أول جهاز", live: "القراءات", settings: "الإعدادات", history: "الرسوم البيانية",
+    search: "دوّر…", name: "الاسم", value: "القيمة", current: "الحالية", newValue: "الجديدة", change: "غيّر",
+    confirmTitle: "تأكيد التغيير", confirmText: "رح ينبعت هالتغيير للجهاز:", confirm: "أكّد وابعت", cancel: "إلغاء",
+    writeOk: "انحفظ التغيير", writeFail: "ما انحفظ", readOnly: "هالجهاز محطوط قراءة بس، ما فيك تغيّر إعدادات.",
+    limits: "المسموح", metric: "القيمة", range: "المدة", h1: "ساعة", h6: "6 ساعات", h24: "يوم", d7: "أسبوع",
+    exportCsv: "تصدير Excel (CSV)", table: "جدول", chart: "رسمة", noData: "ما في بيانات لهالمدة بعد. البرنامج بيحفظ قراءة كل دقيقة.",
+    time: "الوقت", device: "الجهاز", setting: "الإعداد", old: "القديم", new: "الجديد", result: "النتيجة",
+    addDevice: "زيد جهاز", save: "احفظ", test: "جرّب الاتصال", remove: "شيل", model: "الموديل", connType: "طريقة الاتصال",
+    host: "عنوان IP", port: "البورت", logger: "رقم الـ logger", slave: "عنوان الجهاز (Slave ID)", variant: "النوع",
+    packs: "عدد بطاريات HV", interval: "كل كم ثانية يقرا", readonly: "قراءة بس", enabled: "شغّال",
+    rtu_tcp: "محوّل RS485/RS232 (Transparent)", modbus_tcp: "محوّل بوضع Modbus TCP", solarman: "Deye logger (Solarman)",
+    saved: "انحفظت الأجهزة", testing: "عم جرّب…", testOk: "الاتصال شغّال", testFail: "ما في رد",
+    maxNote: "البرنامج بيقرا كل الأجهزة سوا، لحد 8 أجهزة.", conn: "إعدادات المحوّل",
+    valuesN: "قيمة", settingsN: "إعداد", back: "رجوع", noChanges: "ما في تغييرات لسا.", on: "شغّال", off: "مطفي",
+    failedBlocks: "في قسم من القيم ما ردّ عليه الجهاز", unsaved: "في تعديلات ما انحفظت",
+  },
+  en: {
+    overview: "Overview", setup: "Devices", changes: "Change log", lang: "عربي",
+    online: "Online", offline: "Offline", waiting: "Connecting…", updated: "Last reading", ago: "ago", s: "s", m: "m",
+    pv: "Solar", soc: "Battery charge", battery_power: "Battery", battery_voltage: "Battery voltage",
+    grid: "Grid", load: "Load", temperature: "Temperature", charging: "charging", discharging: "discharging", idle: "idle",
+    noDevices: "No devices yet.", addFirst: "Add the first device", live: "Live values", settings: "Settings", history: "Charts",
+    search: "Search…", name: "Name", value: "Value", current: "Current", newValue: "New", change: "Change",
+    confirmTitle: "Confirm change", confirmText: "This change will be sent to the device:", confirm: "Confirm and send", cancel: "Cancel",
+    writeOk: "Change saved", writeFail: "Not saved", readOnly: "This device is read-only; settings cannot be changed.",
+    limits: "Allowed", metric: "Value", range: "Range", h1: "1 hour", h6: "6 hours", h24: "1 day", d7: "1 week",
+    exportCsv: "Export Excel (CSV)", table: "Table", chart: "Chart", noData: "No data for this range yet. A reading is stored every minute.",
+    time: "Time", device: "Device", setting: "Setting", old: "Old", new: "New", result: "Result",
+    addDevice: "Add device", save: "Save", test: "Test connection", remove: "Remove", model: "Model", connType: "Connection",
+    host: "IP address", port: "Port", logger: "Logger serial", slave: "Device address (slave ID)", variant: "Variant",
+    packs: "HV battery packs", interval: "Read every (s)", readonly: "Read-only", enabled: "Enabled",
+    rtu_tcp: "RS485/RS232 gateway (transparent)", modbus_tcp: "Gateway in Modbus TCP mode", solarman: "Deye logger (Solarman)",
+    saved: "Devices saved", testing: "Testing…", testOk: "Connection works", testFail: "No reply",
+    maxNote: "All devices are read at the same time. Up to 8.", conn: "Gateway settings",
+    valuesN: "values", settingsN: "settings", back: "Back", noChanges: "No changes yet.", on: "On", off: "Off",
+    failedBlocks: "Part of the values did not answer", unsaved: "Unsaved edits",
+  },
+};
+const GROUPS_AR = {
+  "Info": "معلومات", "Control": "تحكم", "PV": "الطاقة الشمسية", "Meter": "العدّاد", "Battery": "البطارية", "Grid": "الشبكة",
+  "Load": "الأحمال", "Settings": "الإعدادات", "Parameters": "معاملات", "Work Mode": "وضع العمل", "BMS": "نظام البطارية BMS",
+  "State": "الحالة", "Status": "الحالة", "Output": "الخرج", "UPS": "UPS", "Generator/SmartLoad/Microinverter": "المولد وSmartLoad",
+  "Grid Parameters": "إعدادات الشبكة", "Cells": "الخلايا", "Alarms": "الإنذارات", "Limits": "الحدود", "Temperature": "الحرارة",
+  "Energy": "الطاقة", "Generator": "المولد", "Load / Output": "الأحمال والخرج",
+};
+
+let lang = localStorage.getItem("lang") || "ar";
+let theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+let route = { page: "overview" };
+let models = [];
+let timer = null;
+const t = k => (T[lang][k] ?? k);
+const grp = g => lang === "ar" ? (GROUPS_AR[g] || g) : g;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = v => typeof v === "number" ? (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : (+v.toFixed(2)).toString()) : (v ?? "–");
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json", "X-SolarLink": "1" }, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function toast(msg, ok) {
+  const d = document.createElement("div");
+  d.className = "toast " + (ok ? "ok" : "bad"); d.textContent = msg; document.body.appendChild(d);
+  setTimeout(() => d.remove(), 4000);
+}
+function applyChrome() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("langBtn").textContent = t("lang");
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀" : "☾";
+  const nav = document.getElementById("nav");
+  nav.innerHTML = ["overview", "setup", "changes"].map(p =>
+    `<button data-p="${p}" class="${route.page === p || (p === "overview" && route.page === "device") ? "active" : ""}">${t(p)}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => go({ page: b.dataset.p }));
+}
+document.getElementById("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("lang", lang); render(); };
+document.getElementById("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("theme", theme); render(); };
+
+function go(r) { route = r; render(); }
+function schedule(fn, ms) { clearInterval(timer); timer = setInterval(fn, ms); }
+
+function ago(ts) {
+  if (!ts) return "";
+  const s = Math.max(0, Math.round(Date.now() / 1000 - ts));
+  const txt = s < 90 ? `${s}${t("s")}` : `${Math.round(s / 60)}${t("m")}`;
+  return lang === "ar" ? `${t("ago")} ${txt}` : `${txt} ${t("ago")}`;
+}
+function statusChip(d) {
+  if (d.ok === true) return `<span class="status ok">${t("online")}</span>`;
+  if (d.ok === false) return `<span class="status bad" title="${esc(d.error)}">${t("offline")}</span>`;
+  return `<span class="status wait">${t("waiting")}</span>`;
+}
+function modelTitle(id) { const m = models.find(x => x.id === id); return m ? `${m.manufacturer} · ${m.title}` : id; }
+
+// ------------------------------------------------------------------ overview
+async function renderOverview() {
+  const main = document.getElementById("main");
+  const list = await api("/api/overview");
+  if (!list.length) {
+    main.innerHTML = `<div class="card empty"><p>${t("noDevices")}</p><button class="btn" id="addFirst">${t("addFirst")}</button></div>`;
+    document.getElementById("addFirst").onclick = () => go({ page: "setup" });
+    return;
+  }
+  main.innerHTML = `<div class="grid">${list.map(card).join("")}</div>`;
+  main.querySelectorAll("[data-dev]").forEach(c => c.onclick = () => go({ page: "device", name: c.dataset.dev, tab: "live" }));
+}
+function card(d) {
+  const s = d.summary || {};
+  const tile = (k, extra = "") => s[k] ? `<div class="tile"><div class="label">${t(k)}</div><div class="value">${fmt(s[k].value)}<span class="unit">${esc(s[k].unit)}</span></div>${extra}</div>` : "";
+  let batt = "";
+  if (s.battery_power) {
+    const p = s.battery_power.value;
+    batt = tile("battery_power", `<div class="sub">${p > 0 ? t("charging") : p < 0 ? t("discharging") : t("idle")}</div>`);
+  }
+  const soc = s.soc ? tile("soc", `<div class="socbar"><div style="width:${Math.max(0, Math.min(100, s.soc.value))}%"></div></div>`) : "";
+  return `<div class="card click" data-dev="${esc(d.name)}">
+    <div class="card-head"><span class="name">${esc(d.name)}</span><span class="model">${esc(modelTitle(d.model))}</span><span class="spacer"></span>${statusChip(d)}</div>
+    <div class="tiles">${tile("pv")}${soc}${batt}${tile("grid")}${tile("load")}${tile("temperature")}${s.battery_voltage && !s.battery_power ? tile("battery_voltage") : ""}</div>
+    <div class="small muted" style="margin-top:10px">${d.time ? `${t("updated")} ${ago(d.time)}` : ""}${d.ok === false ? ` · <span class="ltr">${esc(d.error)}</span>` : ""}</div>
+  </div>`;
+}
+
+// ------------------------------------------------------------------ device page
+async function renderDevice() {
+  const main = document.getElementById("main");
+  const d = await api(`/api/device/${encodeURIComponent(route.name)}`);
+  const tabs = ["live", "settings", "history", "changes"];
+  const writable = d.items.filter(i => i.writable).length;
+  const head = `<div class="row" style="margin-bottom:6px"><button class="iconbtn" id="back">${lang === "ar" ? "→" : "←"} ${t("back")}</button>
+    <h2 style="margin:0">${esc(d.name)}</h2><span class="muted">${esc(modelTitle(d.model))}</span>${statusChip(d)}
+    <span class="small muted">${d.time ? ago(d.time) : ""}</span></div>
+    <div class="tabs">${tabs.map(x => `<button data-t="${x}" class="${route.tab === x ? "active" : ""}">${t(x)}${x === "settings" ? ` (${writable})` : ""}</button>`).join("")}</div>
+    <div id="tab"></div>`;
+  if (!document.getElementById("tab") || main.dataset.dev !== d.name || main.dataset.tab !== route.tab || main.dataset.lang !== lang) {
+    main.innerHTML = head; main.dataset.dev = d.name; main.dataset.tab = route.tab; main.dataset.lang = lang;
+    document.getElementById("back").onclick = () => go({ page: "overview" });
+    main.querySelectorAll("[data-t]").forEach(b => b.onclick = () => go({ ...route, tab: b.dataset.t }));
+    main.querySelector(".tabs").nextElementSibling.dataset.fresh = "1";
+  }
+  const tab = document.getElementById("tab");
+  if (route.tab === "live") return renderLive(tab, d);
+  if (route.tab === "settings") return renderSettings(tab, d);
+  if (route.tab === "history") return renderHistory(tab, d);
+  if (route.tab === "changes") return renderChanges(tab, d.name);
+}
+function groups(items) {
+  const g = new Map();
+  for (const i of items) { if (!g.has(i.group)) g.set(i.group, []); g.get(i.group).push(i); }
+  return g;
+}
+let liveFilter = "";
+function renderLive(tab, d) {
+  if (tab.dataset.fresh) {
+    tab.innerHTML = `<div class="row"><input class="search" id="q" placeholder="${t("search")}" value="${esc(liveFilter)}"><span class="small muted">${d.items.length} ${t("valuesN")}</span></div><div id="liveBody"></div>`;
+    document.getElementById("q").oninput = e => { liveFilter = e.target.value; renderLive(tab, d); };
+    delete tab.dataset.fresh;
+  }
+  const q = liveFilter.trim().toLowerCase();
+  const items = d.items.filter(i => !i.writable && i.value !== null && i.value !== undefined && (!q || i.name.toLowerCase().includes(q) || i.key.includes(q)));
+  let html = "";
+  for (const [g, rows] of groups(items)) {
+    html += `<div class="card" style="margin-top:12px"><h3 style="margin-top:0">${esc(grp(g))}</h3><table>${rows.map(r =>
+      `<tr><td>${esc(r.name)}</td><td class="num ltr">${esc(Array.isArray(r.value) ? r.value.join(" ") : fmt(r.value))} <span class="muted">${esc(r.unit)}</span></td><td class="key">${esc(r.key)}</td></tr>`).join("")}</table></div>`;
+  }
+  document.getElementById("liveBody").innerHTML = html || `<div class="card empty muted">${d.ok === false ? esc(d.error) : t("waiting")}</div>`;
+}
+
+let settingsDirty = false;
+function renderSettings(tab, d) {
+  if (!tab.dataset.fresh && (settingsDirty || tab.contains(document.activeElement))) return; // do not wipe what the user is typing
+  delete tab.dataset.fresh;
+  if (d.read_only) { tab.innerHTML = `<div class="card">${t("readOnly")}</div>`; return; }
+  const items = d.items.filter(i => i.writable && i.kind !== "button" && i.kind !== "datetime");
+  let html = `<div class="row"><span class="small muted">${items.length} ${t("settingsN")}</span></div>`;
+  for (const [g, rows] of groups(items)) {
+    html += `<div class="card" style="margin-top:12px"><h3 style="margin-top:0">${esc(grp(g))}</h3><table>
+      <tr><th>${t("name")}</th><th>${t("current")}</th><th>${t("newValue")}</th><th>${t("limits")}</th><th></th></tr>
+      ${rows.map(r => `<tr data-key="${esc(r.key)}"><td>${esc(r.name)}</td><td class="num ltr">${esc(fmt(r.value))} <span class="muted">${esc(r.unit)}</span></td>
+        <td>${editor(r)}</td><td class="small muted ltr">${limitText(r)}</td><td><button class="btn secondary" data-change>${t("change")}</button></td></tr>`).join("")}
+    </table></div>`;
+  }
+  tab.innerHTML = html;
+  tab.querySelectorAll("input,select").forEach(el => el.addEventListener("input", () => settingsDirty = true));
+  tab.querySelectorAll("[data-change]").forEach(b => b.onclick = () => {
+    const tr = b.closest("tr"); const item = d.items.find(i => i.key === tr.dataset.key);
+    const el = tr.querySelector("[data-in]");
+    let v = el.type === "checkbox" ? el.checked : el.value;
+    if (item.kind === "number") {
+      if (v === "" || isNaN(+v)) return toast(`${item.name}: ?`, false);
+      v = +v;
+      if ((item.min !== undefined && v < item.min) || (item.max !== undefined && v > item.max)) return toast(`${item.name}: ${limitText(item)}`, false);
+    }
+    confirmWrite(d.name, item, v);
+  });
+}
+function editor(r) {
+  if (r.kind === "select" || r.options) return `<select data-in>${(r.options || []).map(o => `<option ${o === r.value ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  if (r.kind === "switch") { const on = r.value && r.value !== 0 && r.value !== "Off" && r.value !== "Disabled"; return `<label class="row small"><input type="checkbox" data-in ${on ? "checked" : ""}> ${t("on")}</label>`; }
+  if (r.kind === "time") return `<input type="time" data-in value="${esc(r.value || "")}">`;
+  return `<input type="number" data-in value="${typeof r.value === "number" ? r.value : ""}" ${r.min !== undefined ? `min="${r.min}"` : ""} ${r.max !== undefined ? `max="${r.max}"` : ""} step="${r.step || "any"}">`;
+}
+function limitText(r) {
+  if (r.min === undefined && r.max === undefined) return "";
+  return `${r.min ?? ""} … ${r.max ?? ""} ${r.unit || ""}`;
+}
+function confirmWrite(dev, item, value) {
+  const m = document.getElementById("modal");
+  const shown = typeof value === "boolean" ? (value ? t("on") : t("off")) : value;
+  m.innerHTML = `<div class="modal-bg"><div class="modal"><h2>${t("confirmTitle")}</h2>
+    <div class="muted">${t("confirmText")}</div>
+    <div style="margin-top:10px"><b>${esc(dev)}</b> · ${esc(item.name)}</div>
+    <div class="change ltr">${esc(fmt(item.value))} ${esc(item.unit)} → <b>${esc(shown)} ${esc(item.unit)}</b></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn secondary" id="mc">${t("cancel")}</button><button class="btn" id="mo">${t("confirm")}</button></div></div></div>`;
+  document.getElementById("mc").onclick = () => m.innerHTML = "";
+  document.getElementById("mo").onclick = async e => {
+    e.target.disabled = true;
+    try {
+      const r = await api(`/api/device/${encodeURIComponent(dev)}/write`, { key: item.key, value, confirm: true });
+      toast(r.ok ? `${t("writeOk")}: ${item.name} = ${fmt(r.readback)}` : `${t("writeFail")}: ${r.message}`, r.ok);
+    } catch (err) { toast(`${t("writeFail")}: ${err.message}`, false); }
+    m.innerHTML = ""; settingsDirty = false; const tab = document.getElementById("tab"); tab.dataset.fresh = "1"; render();
+  };
+}
+
+// ------------------------------------------------------------------ history chart
+let hist = { key: null, hours: 24, view: "chart" };
+async function renderHistory(tab, d) {
+  if (!tab.dataset.fresh && tab.dataset.drawn === `${hist.key}|${hist.hours}|${hist.view}|${theme}` && Date.now() - (+tab.dataset.at || 0) < 60000) return;
+  delete tab.dataset.fresh;
+  const numeric = d.items.filter(i => !i.writable && typeof i.value === "number");
+  if (!hist.key || !numeric.some(i => i.key === hist.key)) hist.key = (numeric.find(i => /pv_power|battery$|soc|state_of_charge|load_power/.test(i.key)) || numeric[0] || {}).key;
+  const item = numeric.find(i => i.key === hist.key);
+  const opts = [...groups(numeric)].map(([g, rows]) => `<optgroup label="${esc(grp(g))}">${rows.map(r => `<option value="${esc(r.key)}" ${r.key === hist.key ? "selected" : ""}>${esc(r.name)}${r.unit ? ` (${esc(r.unit)})` : ""}</option>`).join("")}</optgroup>`).join("");
+  tab.innerHTML = `<div class="card"><div class="row">
+      <label class="small muted">${t("metric")} <select id="hk">${opts}</select></label>
+      <label class="small muted">${t("range")} <select id="hh">${[[1, "h1"], [6, "h6"], [24, "h24"], [168, "d7"]].map(([h, k]) => `<option value="${h}" ${h == hist.hours ? "selected" : ""}>${t(k)}</option>`).join("")}</select></label>
+      <button class="btn secondary" id="hv">${hist.view === "chart" ? t("table") : t("chart")}</button>
+      <span class="spacer"></span><a class="btn secondary" style="text-decoration:none" href="/api/export.csv?device=${encodeURIComponent(d.name)}&hours=${hist.hours}">${t("exportCsv")}</a>
+    </div><div id="chart" style="margin-top:14px"></div></div>`;
+  document.getElementById("hk").onchange = e => { hist.key = e.target.value; tab.dataset.fresh = "1"; renderHistory(tab, d); };
+  document.getElementById("hh").onchange = e => { hist.hours = +e.target.value; tab.dataset.fresh = "1"; renderHistory(tab, d); };
+  document.getElementById("hv").onclick = () => { hist.view = hist.view === "chart" ? "table" : "chart"; tab.dataset.fresh = "1"; renderHistory(tab, d); };
+  tab.dataset.drawn = `${hist.key}|${hist.hours}|${hist.view}|${theme}`; tab.dataset.at = Date.now();
+  if (!item) return;
+  const pts = await api(`/api/history?device=${encodeURIComponent(d.name)}&key=${encodeURIComponent(hist.key)}&hours=${hist.hours}`);
+  const box = document.getElementById("chart");
+  if (!pts.length) { box.innerHTML = `<div class="empty muted">${t("noData")}</div>`; return; }
+  if (hist.view === "table") {
+    box.innerHTML = `<table><tr><th>${t("time")}</th><th>${esc(item.name)} (${esc(item.unit)})</th></tr>${pts.slice().reverse().map(([ts, v]) =>
+      `<tr><td class="ltr">${new Date(ts * 1000).toLocaleString("en-GB")}</td><td class="num ltr">${fmt(v)}</td></tr>`).join("")}</table>`;
+    return;
+  }
+  lineChart(box, pts, item.unit, hist.hours);
+}
+function niceTicks(lo, hi, n = 5) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, out = [];
+  for (let v = a; v <= b + step / 2; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function lineChart(box, pts, unit, hours) {
+  const W = box.clientWidth || 900, H = 330, L = 56, R = 16, Tp = 26, B = 30;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1);
+  const ticks = niceTicks(Math.min(0, ...ys), Math.max(...ys));
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => Tp + (1 - (y - y0) / (y1 - y0)) * (H - Tp - B);
+  const timeFmt = ts => { const dt = new Date(ts * 1000); return hours > 24 ? `${dt.getDate()}/${dt.getMonth() + 1} ${String(dt.getHours()).padStart(2, "0")}h` : `${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`; };
+  let d = "", gap = Math.max(300, (x1 - x0) / Math.max(pts.length, 1) * 5);
+  pts.forEach((p, i) => { d += (i === 0 || p[0] - pts[i - 1][0] > gap ? "M" : "L") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); });
+  const xt = []; for (let i = 0; i <= 5; i++) xt.push(x0 + (x1 - x0) * i / 5);
+  box.innerHTML = `<div class="chart-wrap ltr"><svg width="${W}" height="${H}" role="img" aria-label="${esc(unit)}">
+    ${ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join("")}
+    ${xt.map(v => `<text x="${X(v)}" y="${H - 8}" text-anchor="middle">${timeFmt(v)}</text>`).join("")}
+    <text x="${L - 8}" y="11" text-anchor="end">${esc(unit)}</text>
+    <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <line id="cx" y1="${Tp}" y2="${H - B}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+    <circle id="cd" r="4.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>
+    <rect x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}" fill="transparent" id="hit"/>
+  </svg><div class="chart-tip" id="tip" style="display:none"></div></div>`;
+  const hit = box.querySelector("#hit"), cx = box.querySelector("#cx"), cd = box.querySelector("#cd"), tip = box.querySelector("#tip");
+  hit.addEventListener("mousemove", e => {
+    const r = hit.getBoundingClientRect(), mx = e.clientX - r.left + L;
+    const ts = x0 + (mx - L) / (W - L - R) * (x1 - x0);
+    let best = 0; for (let i = 1; i < pts.length; i++) if (Math.abs(pts[i][0] - ts) < Math.abs(pts[best][0] - ts)) best = i;
+    const [bx, by] = pts[best];
+    cx.setAttribute("x1", X(bx)); cx.setAttribute("x2", X(bx)); cx.setAttribute("visibility", "visible");
+    cd.setAttribute("cx", X(bx)); cd.setAttribute("cy", Y(by)); cd.setAttribute("visibility", "visible");
+    tip.style.display = "block"; tip.innerHTML = `${new Date(bx * 1000).toLocaleString("en-GB")}<br><b>${fmt(by)} ${esc(unit)}</b>`;
+    const left = Math.min(X(bx) + 10, W - tip.offsetWidth - 4); tip.style.left = left + "px"; tip.style.top = Math.max(0, Y(by) - 40) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { cx.setAttribute("visibility", "hidden"); cd.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+}
+
+// ------------------------------------------------------------------ change log
+async function renderChanges(el, device) {
+  const rows = await api("/api/changes" + (device ? `?device=${encodeURIComponent(device)}` : ""));
+  const html = rows.length ? `<table><tr><th>${t("time")}</th>${device ? "" : `<th>${t("device")}</th>`}<th>${t("setting")}</th><th>${t("old")}</th><th>${t("new")}</th><th>${t("result")}</th></tr>
+    ${rows.map(r => `<tr><td class="ltr small">${esc(r.time)}</td>${device ? "" : `<td>${esc(r.device)}</td>`}<td>${esc(r.name)}</td><td class="ltr">${esc(fmt(r.old))}</td><td class="ltr">${esc(fmt(r.new))}</td>
+      <td><span class="status ${r.ok ? "ok" : "bad"}">${esc(r.ok ? t("writeOk") : r.message)}</span></td></tr>`).join("")}</table>` : `<div class="empty muted">${t("noChanges")}</div>`;
+  el.innerHTML = `<div class="card">${html}</div>`;
+}
+
+// ------------------------------------------------------------------ setup
+let draft = null;
+async function renderSetup() {
+  const main = document.getElementById("main");
+  if (!draft) draft = await api("/api/config");
+  const mOpts = sel => ["Deye", "Felicity"].map(mf => `<optgroup label="${mf}">${models.filter(m => m.manufacturer === mf).map(m =>
+    `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.title)} — ${esc((m.models || []).slice(0, 3).join(", "))}</option>`).join("")}</optgroup>`).join("");
+  main.innerHTML = `<div class="row" style="margin-bottom:12px"><h2 style="margin:0">${t("setup")}</h2><span class="small muted">${t("maxNote")}</span><span class="spacer"></span>
+      <button class="btn secondary" id="add" ${draft.length >= 8 ? "disabled" : ""}>+ ${t("addDevice")}</button><button class="btn" id="saveAll">${t("save")}</button></div>
+    ${draft.map((c, i) => {
+      const m = models.find(x => x.id === c.model) || {};
+      const conn = c.connection || {};
+      return `<div class="card" data-i="${i}" style="margin-bottom:12px"><div class="form-grid">
+        <label>${t("name")}<input data-f="name" value="${esc(c.name)}"></label>
+        <label style="grid-column: span 2">${t("model")}<select data-f="model">${mOpts(c.model)}</select></label>
+        <label>${t("connType")}<select data-f="type">${["rtu_tcp", "modbus_tcp", "solarman"].map(x => `<option value="${x}" ${conn.type === x ? "selected" : ""}>${t(x)}</option>`).join("")}</select></label>
+        <label>${t("host")}<input data-f="host" class="ltr" value="${esc(conn.host || "")}" placeholder="192.168.1.200"></label>
+        <label>${t("port")}<input data-f="port" type="number" value="${esc(conn.port || (conn.type === "solarman" ? 8899 : 502))}"></label>
+        ${conn.type === "solarman" ? `<label>${t("logger")}<input data-f="logger_serial" type="number" value="${esc(conn.logger_serial || "")}"></label>` : ""}
+        <label>${t("slave")}<input data-f="slave" type="number" min="1" max="247" value="${c.slave ?? 1}"></label>
+        ${m.variants && m.variants.length ? `<label>${t("variant")}<select data-f="mod">${m.variants.map((v, k) => `<option value="${k}" ${k == c.mod ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+          <label>${t("packs")}<input data-f="pack" type="number" min="0" max="20" value="${c.pack ?? 0}"></label>` : ""}
+        <label>${t("interval")}<input data-f="interval" type="number" min="2" max="600" value="${c.interval ?? 5}"></label>
+        <label class="check"><input data-f="read_only" type="checkbox" ${c.read_only ? "checked" : ""}> ${t("readonly")}</label>
+        <label class="check"><input data-f="enabled" type="checkbox" ${c.enabled !== false ? "checked" : ""}> ${t("enabled")}</label>
+      </div>
+      <div class="hint"><b>${t("conn")}:</b> <span class="ltr">${esc(m.connection || "")}</span></div>
+      <div class="row" style="margin-top:10px"><button class="btn secondary" data-test>${t("test")}</button><span data-res class="small"></span><span class="spacer"></span><button class="btn secondary" data-rm>${t("remove")}</button></div>
+      </div>`;
+    }).join("")}
+    ${draft.length ? "" : `<div class="card empty muted">${t("noDevices")}</div>`}`;
+  const read = () => main.querySelectorAll("[data-i]").forEach(cardEl => {
+    const c = draft[+cardEl.dataset.i]; c.connection = c.connection || {};
+    cardEl.querySelectorAll("[data-f]").forEach(el => {
+      const f = el.dataset.f, v = el.type === "checkbox" ? el.checked : el.value;
+      if (["type", "host", "port", "logger_serial"].includes(f)) c.connection[f] = ["port", "logger_serial"].includes(f) ? (v === "" ? undefined : +v) : v;
+      else c[f] = ["slave", "mod", "pack", "interval"].includes(f) ? +v : v;
+    });
+  });
+  main.querySelectorAll("[data-f=model],[data-f=type]").forEach(el => el.onchange = () => { read(); renderSetup(); });
+  document.getElementById("add").onclick = () => { read(); draft.push({ name: `${lang === "ar" ? "جهاز" : "Device"} ${draft.length + 1}`, model: "deye_hybrid", connection: { type: "rtu_tcp", host: "", port: 502 }, slave: 1, interval: 5, enabled: true }); renderSetup(); };
+  main.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { read(); draft.splice(+b.closest("[data-i]").dataset.i, 1); renderSetup(); });
+  main.querySelectorAll("[data-test]").forEach(b => b.onclick = async () => {
+    read(); const i = +b.closest("[data-i]").dataset.i, out = b.parentElement.querySelector("[data-res]");
+    out.textContent = t("testing"); b.disabled = true;
+    try {
+      const r = await api("/api/test", draft[i]);
+      out.innerHTML = r.ok ? `<span class="status ok">${t("testOk")}</span> ${r.count} ${t("valuesN")}` : `<span class="status bad">${t("testFail")}</span> <span class="ltr">${esc(r.error)}</span>`;
+    } catch (e) { out.innerHTML = `<span class="status bad">${esc(e.message)}</span>`; }
+    b.disabled = false;
+  });
+  document.getElementById("saveAll").onclick = async () => {
+    read();
+    try { await api("/api/config", { devices: draft }); toast(t("saved"), true); draft = null; go({ page: "overview" }); }
+    catch (e) { toast(e.message, false); }
+  };
+}
+
+// ------------------------------------------------------------------ router
+async function render() {
+  applyChrome();
+  const main = document.getElementById("main");
+  if (route.page !== "device") { delete main.dataset.dev; }
+  if (route.page !== "setup") draft = null;
+  try {
+    if (route.page === "overview") { await renderOverview(); schedule(renderOverview, 2000); }
+    else if (route.page === "device") { await renderDevice(); schedule(renderDevice, 2000); }
+    else if (route.page === "setup") { clearInterval(timer); await renderSetup(); }
+    else if (route.page === "changes") { clearInterval(timer); main.innerHTML = `<h2>${t("changes")}</h2><div id="ch"></div>`; await renderChanges(document.getElementById("ch")); }
+  } catch (e) { main.innerHTML = `<div class="card bad">${esc(e.message)}</div>`; }
+}
+(async () => { models = await api("/api/models"); render(); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Build Windows exe
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt pyinstaller
+      - name: Test
+        run: python -m pytest -q tests
+      - name: Build
+        run: >
+          pyinstaller --noconfirm --onefile --name SolarLink
+          --add-data "solarlink/web;solarlink/web"
+          --add-data "solarlink/definitions;solarlink/definitions"
+          launcher.py
+      - name: Smoke test the exe
+        shell: pwsh
+        run: |
+          $env:SOLARLINK_NO_BROWSER = "1"
+          $env:SOLARLINK_DATA = "$env:RUNNER_TEMP\sl"
+          $p = Start-Process dist\SolarLink.exe -PassThru
+          Start-Sleep 8
+          $r = Invoke-RestMethod http://127.0.0.1:8765/api/models
+          Stop-Process $p.Id
+          if ($r.Count -lt 10) { throw "exe did not serve the model list" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolarLink-windows
+          path: dist/SolarLink.exe
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SolarLink.exe

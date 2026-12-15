@@ -1,0 +1,1545 @@
+# Felicity | T-REX 5K/6K single phase
+# Generated from ha_felicity (trex_five._REGISTERS_TREX_FIVE); do not edit by hand.
+
+info:
+  manufacturer: Felicity
+  model: T-REX 5K/6K single phase
+  models:
+  - T-REX-5K-P1G01
+  - T-REX-6KLP1G01
+  - IVGM5048
+  - IVGM6048
+  connection: RS485 Modbus RTU, 2400 8N1, address 1 (poll every 10 s or slower)
+  source: ha_felicity by partach (MIT), converted by tools/convert_felicity.py
+default:
+  update_interval: 10
+parameters:
+- group: Info
+  items:
+  - name: Setting Data Sn
+    key: setting_data_sn
+    rule: 1
+    registers:
+    - 4352
+  - name: P Bus Voltage Master
+    key: p_bus_voltage_master
+    rule: 1
+    registers:
+    - 4420
+    scale: 0.1
+    uom: V
+  - name: N Bus Voltage Master
+    key: n_bus_voltage_master
+    rule: 1
+    registers:
+    - 4421
+    scale: 0.1
+    uom: V
+  - name: P Dc Converter Voltage
+    key: p_dc_converter_voltage
+    rule: 1
+    registers:
+    - 4422
+    scale: 0.1
+    uom: V
+  - name: N Dc Converter Voltage
+    key: n_dc_converter_voltage
+    rule: 1
+    registers:
+    - 4423
+    scale: 0.1
+    uom: V
+  - name: P Dc/Dc Current
+    key: p_dc_dc_current
+    rule: 2
+    registers:
+    - 4424
+    scale: 0.1
+    uom: A
+  - name: N Dc/Dc Current
+    key: n_dc_dc_current
+    rule: 2
+    registers:
+    - 4425
+    scale: 0.1
+    uom: A
+  - name: Time Minute-Second
+    key: time_minute_second
+    rule: 1
+    registers:
+    - 4436
+  - name: Time Week
+    key: time_week
+    rule: 1
+    registers:
+    - 4437
+  - name: P Bus Voltage_Slv
+    key: p_bus_voltage_slv
+    rule: 1
+    registers:
+    - 4499
+    scale: 0.1
+    uom: V
+  - name: N Bus Voltage_Slv
+    key: n_bus_voltage_slv
+    rule: 1
+    registers:
+    - 4500
+    scale: 0.1
+    uom: V
+  - name: Linepowerconversion
+    key: line_power_conversion
+    rule: 1
+    registers:
+    - 4502
+    - 4501
+    scale: 0.1
+    uom: W
+  - name: Powerflowmsg
+    key: power_flow_msg
+    rule: 1
+    registers:
+    - 4507
+  - name: G_Uwexistnum_Parallel
+    key: g_uw_exist_num_parallel
+    rule: 1
+    registers:
+    - 4511
+  - name: Log Type
+    key: log_type
+    rule: 1
+    registers:
+    - 4516
+  - name: Log Index
+    key: log_index
+    rule: 1
+    registers:
+    - 4517
+  - name: Log Id
+    key: log_id
+    rule: 1
+    registers:
+    - 4519
+  - name: P Bus Voltage
+    key: p_bus_voltage
+    rule: 1
+    registers:
+    - 4554
+    scale: 0.1
+    uom: V
+  - name: N Bus Voltage
+    key: n_bus_voltage
+    rule: 1
+    registers:
+    - 4555
+    scale: 0.1
+    uom: V
+  - name: Chargevoltagelimit
+    key: charge_voltage_limit
+    rule: 1
+    registers:
+    - 4608
+    scale: 0.1
+    uom: V
+  - name: Dischargevoltagelimit
+    key: discharge_voltage_limit
+    rule: 1
+    registers:
+    - 4609
+    scale: 0.1
+    uom: V
+  - name: Chargecurrentlimit
+    key: charge_current_limit
+    rule: 1
+    registers:
+    - 4610
+    scale: 0.1
+    uom: A
+  - name: Dischargecurrentlimit
+    key: discharge_current_limit
+    rule: 1
+    registers:
+    - 4611
+    scale: 0.1
+    uom: A
+  - name: Noticeflaglow
+    key: notice_flag_low
+    rule: 1
+    registers:
+    - 4618
+  - name: Noticeflaghigh
+    key: notice_flag_high
+    rule: 1
+    registers:
+    - 4619
+  - name: Parallelnumber
+    key: parallel_number
+    rule: 1
+    registers:
+    - 4628
+  - name: Time Setting Minute-Second
+    key: time_set_minute_second
+    rule: 1
+    registers:
+    - 8562
+  - name: Time Setting Week
+    key: time_set_week
+    rule: 1
+    registers:
+    - 8563
+  - name: Display board software version
+    key: display_software_version
+    rule: 1
+    registers:
+    - 63548
+    scale: 0.01
+  - name: MCU1 software version
+    key: mcu1_software_version
+    rule: 1
+    registers:
+    - 63549
+    scale: 0.01
+  - name: MCU2 software version
+    key: mcu2_software_version
+    rule: 1
+    registers:
+    - 63550
+    scale: 0.01
+  - name: Display board hardware version
+    key: display_hardware_version
+    rule: 1
+    registers:
+    - 63551
+    scale: 0.01
+  - name: Control panel hardware version
+    key: control_hardware_version
+    rule: 1
+    registers:
+    - 63552
+    scale: 0.01
+  - name: Power board hardware version
+    key: power_hardware_version
+    rule: 1
+    registers:
+    - 63553
+    scale: 0.01
+- group: Status
+  items:
+  - name: Working Mode
+    key: working_mode
+    rule: 1
+    registers:
+    - 4353
+    lookup:
+    - key: 0
+      value: Power On
+    - key: 1
+      value: Standby
+    - key: 2
+      value: Bypass
+    - key: 3
+      value: Off-grid
+    - key: 4
+      value: Fault
+    - key: 5
+      value: Line
+    - key: 6
+      value: PV Charge
+  - name: Warning State 1
+    key: warning_state_1
+    rule: 1
+    registers:
+    - 4355
+    - 4354
+  - name: Warning State 2
+    key: warning_state_2
+    rule: 1
+    registers:
+    - 4357
+    - 4356
+  - name: Warning State 3
+    key: warning_state_3
+    rule: 1
+    registers:
+    - 4359
+    - 4358
+  - name: Fault Code
+    key: fault_code
+    rule: 1
+    registers:
+    - 4360
+  - name: Status Bit
+    key: status_bit
+    rule: 1
+    registers:
+    - 4498
+  - name: Parallel system state
+    key: parallel_system_state
+    rule: 1
+    registers:
+    - 4508
+  - name: Log Status
+    key: log_status
+    rule: 1
+    registers:
+    - 4518
+  - name: Bmsstatuslo
+    key: bms_status_lo
+    rule: 1
+    registers:
+    - 4612
+  - name: Bmsstatushi
+    key: bms_status_hi
+    rule: 1
+    registers:
+    - 4613
+  - name: Faultflaglo
+    key: fault_flag_lo
+    rule: 1
+    registers:
+    - 4614
+  - name: Faultflaghi
+    key: fault_flag_hi
+    rule: 1
+    registers:
+    - 4615
+  - name: Alarmflaglo
+    key: alarm_flag_lo
+    rule: 1
+    registers:
+    - 4616
+  - name: Alarmflaghi
+    key: alarm_flag_hi
+    rule: 1
+    registers:
+    - 4617
+  - name: Parallelstatus
+    key: parallel_status
+    rule: 1
+    registers:
+    - 4629
+- group: Grid
+  items:
+  - name: Ac Input Voltage
+    key: ac_input_voltage
+    rule: 1
+    registers:
+    - 4361
+    scale: 0.1
+    uom: V
+  - name: Ac Input Current
+    key: ac_input_current
+    rule: 1
+    registers:
+    - 4362
+    scale: 0.1
+    uom: A
+  - name: Ac Input Frequency
+    key: ac_input_frequency
+    rule: 1
+    registers:
+    - 4363
+    scale: 0.01
+    uom: Hz
+  - name: Ac Input Power
+    key: ac_input_power
+    rule: 2
+    registers:
+    - 4364
+    uom: W
+  - name: Total Ac Input Power
+    key: total_ac_input_power
+    rule: 2
+    registers:
+    - 4393
+    - 4392
+    uom: W
+  - name: Ac Input Mid Voltage
+    key: ac_input_mid_voltage
+    rule: 1
+    registers:
+    - 4417
+    scale: 0.1
+    uom: V
+  - name: Ac Input Energy Inquiry Total
+    key: ac_input_energy_total
+    rule: 1
+    registers:
+    - 4461
+    - 4460
+    - 4459
+    - 4458
+    uom: Wh
+  - name: Ac Input Energy Inquiry Year
+    key: ac_input_energy_year
+    rule: 1
+    registers:
+    - 4463
+    - 4462
+    uom: Wh
+  - name: Ac Input Energy Inquiry Month
+    key: ac_input_energy_month
+    rule: 1
+    registers:
+    - 4465
+    - 4464
+    uom: Wh
+  - name: Ac Input Energy Inquiry Day
+    key: ac_input_energy_day
+    rule: 1
+    registers:
+    - 4467
+    - 4466
+    uom: Wh
+- group: Battery
+  items:
+  - name: Battery Voltage
+    key: battery_voltage
+    rule: 1
+    registers:
+    - 4365
+    scale: 0.1
+    uom: V
+  - name: Battery Current
+    key: battery_current
+    rule: 2
+    registers:
+    - 4366
+    scale: 0.1
+    uom: A
+  - name: Battery Power
+    key: battery_power
+    rule: 2
+    registers:
+    - 4367
+    uom: W
+  - name: Battery Capacity
+    key: battery_capacity
+    rule: 1
+    registers:
+    - 4368
+    scale: 0.1
+    uom: '%'
+  - name: Battery Charged Energy Inquiry Total
+    key: battery_charged_energy_total
+    rule: 1
+    registers:
+    - 4481
+    - 4480
+    - 4479
+    - 4478
+    uom: Wh
+  - name: Battery Charged Energy Inquiry Year
+    key: battery_charged_energy_year
+    rule: 1
+    registers:
+    - 4483
+    - 4482
+    uom: Wh
+  - name: Battery Charged Energy Inquiry Month
+    key: battery_charged_energy_month
+    rule: 1
+    registers:
+    - 4485
+    - 4484
+    uom: Wh
+  - name: Battery Charged Energy Inquiry Day
+    key: battery_charged_energy_day
+    rule: 1
+    registers:
+    - 4487
+    - 4486
+    uom: Wh
+  - name: Battery Discharged Energy Inquiry Total
+    key: battery_discharged_energy_total
+    rule: 1
+    registers:
+    - 4491
+    - 4490
+    - 4489
+    - 4488
+    uom: Wh
+  - name: Battery Discharged Energy Inquiry Year
+    key: battery_discharged_energy_year
+    rule: 1
+    registers:
+    - 4493
+    - 4492
+    uom: Wh
+  - name: Battery Discharged Energy Inquiry Month
+    key: battery_discharged_energy_month
+    rule: 1
+    registers:
+    - 4495
+    - 4494
+    uom: Wh
+  - name: Battery Discharged Energy Inquiry Day
+    key: battery_discharged_energy_day
+    rule: 1
+    registers:
+    - 4497
+    - 4496
+    uom: Wh
+  - name: Batpowerconversion
+    key: bat_power_conversion
+    rule: 1
+    registers:
+    - 4505
+    scale: 0.1
+    uom: W
+  - name: Current BMS Address
+    key: CurrBMSAddr
+    rule: 1
+    registers:
+    - 4606
+  - name: BMS Flag
+    key: BMS_Flg
+    rule: 1
+    registers:
+    - 4607
+  - name: Totalsoc
+    key: total_soc
+    rule: 1
+    registers:
+    - 4624
+    scale: 0.1
+    uom: '%'
+  - name: Battery Pack Number in Series
+    key: battery_pack_series_count
+    rule: 1
+    registers:
+    - 8484
+- group: Load / Output
+  items:
+  - name: Ac Output Voltage
+    key: ac_output_voltage
+    rule: 1
+    registers:
+    - 4369
+    scale: 0.1
+    uom: V
+  - name: Ac Output Current
+    key: ac_output_current
+    rule: 1
+    registers:
+    - 4370
+    scale: 0.1
+    uom: A
+  - name: Ac Output Frequency
+    key: ac_output_frequency
+    rule: 1
+    registers:
+    - 4371
+    scale: 0.01
+    uom: Hz
+  - name: Ac Output Active Power
+    key: ac_output_active_power
+    rule: 1
+    registers:
+    - 4372
+    uom: W
+  - name: Ac Output Apparent Power
+    key: ac_output_apparent_power
+    rule: 1
+    registers:
+    - 4373
+    uom: VA
+  - name: Load Percentage
+    key: load_percentage
+    rule: 1
+    registers:
+    - 4374
+    uom: '%'
+  - name: Total Ac Output Active Power
+    key: total_ac_output_active_power
+    rule: 1
+    registers:
+    - 4405
+    - 4404
+    uom: W
+  - name: Total Ac Output Apparent Power
+    key: total_ac_output_apparent_power
+    rule: 1
+    registers:
+    - 4407
+    - 4406
+    uom: VA
+  - name: Invert Voltage
+    key: invert_voltage
+    rule: 1
+    registers:
+    - 4408
+    scale: 0.1
+    uom: V
+  - name: Invert Current
+    key: invert_current
+    rule: 2
+    registers:
+    - 4409
+    scale: 0.1
+    uom: A
+  - name: Invert Active Power
+    key: invert_active_power
+    rule: 2
+    registers:
+    - 4410
+    uom: W
+  - name: Load Consumption Energy Inquiry Total
+    key: load_consumption_energy_total
+    rule: 1
+    registers:
+    - 4451
+    - 4450
+    - 4449
+    - 4448
+    uom: Wh
+  - name: Load Consumption Energy Inquiry Year
+    key: load_consumption_energy_year
+    rule: 1
+    registers:
+    - 4453
+    - 4452
+    uom: Wh
+  - name: Load Consumption Energy Inquiry Month
+    key: load_consumption_energy_month
+    rule: 1
+    registers:
+    - 4455
+    - 4454
+    uom: Wh
+  - name: Load Consumption Energy Inquiry Day
+    key: load_consumption_energy_day
+    rule: 1
+    registers:
+    - 4457
+    - 4456
+    uom: Wh
+  - name: Loadpowerconversion
+    key: load_power_conversion
+    rule: 1
+    registers:
+    - 4504
+    - 4503
+    scale: 0.1
+    uom: W
+  - name: Loadpower_Lineside
+    key: load_power_line_side
+    rule: 1
+    registers:
+    - 4510
+    - 4509
+    uom: W
+  - name: Lineload Consumption Energy Inquiry Total
+    key: line_load_consumption_energy_total
+    rule: 1
+    registers:
+    - 4648
+    - 4647
+    - 4646
+    - 4645
+    uom: Wh
+  - name: Lineload Consumption Energy Inquiry Year
+    key: line_load_consumption_energy_year
+    rule: 1
+    registers:
+    - 4650
+    - 4649
+    uom: Wh
+  - name: Lineload Consumption Energy Inquiry Month
+    key: line_load_consumption_energy_month
+    rule: 1
+    registers:
+    - 4652
+    - 4651
+    uom: Wh
+  - name: Lineload Consumption Energy Inquiry Day
+    key: line_load_consumption_energy_day
+    rule: 1
+    registers:
+    - 4654
+    - 4653
+    uom: Wh
+  - name: Totalload Consumption Energy Inquiry Total
+    key: total_load_consumption_energy_total
+    rule: 1
+    registers:
+    - 4658
+    - 4657
+    - 4656
+    - 4655
+    uom: Wh
+  - name: Totalload Consumption Energy Inquiry Year
+    key: total_load_consumption_energy_year
+    rule: 1
+    registers:
+    - 4660
+    - 4659
+    uom: Wh
+  - name: Totalload Consumption Energy Inquiry Month
+    key: total_load_consumption_energy_month
+    rule: 1
+    registers:
+    - 4662
+    - 4661
+    uom: Wh
+  - name: Totalload Consumption Energy Inquiry Day
+    key: total_load_consumption_energy_day
+    rule: 1
+    registers:
+    - 4664
+    - 4663
+    uom: Wh
+- group: PV
+  items:
+  - name: Pv Input Voltage
+    key: pv_input_voltage
+    rule: 1
+    registers:
+    - 4375
+    scale: 0.1
+    uom: V
+  - name: Pv Input Current
+    key: pv_input_current
+    rule: 1
+    registers:
+    - 4376
+    scale: 0.1
+    uom: A
+  - name: Pv Input Power
+    key: pv_input_power
+    rule: 1
+    registers:
+    - 4377
+    uom: W
+  - name: Pv2 Input Voltage
+    key: pv2_input_voltage
+    rule: 1
+    registers:
+    - 4378
+    scale: 0.1
+    uom: V
+  - name: Pv2 Input Current
+    key: pv2_input_current
+    rule: 1
+    registers:
+    - 4379
+    scale: 0.1
+    uom: A
+  - name: Pv2 Input Power
+    key: pv2_input_power
+    rule: 1
+    registers:
+    - 4380
+    uom: W
+  - name: Pv Generated Energy Inquiry Total
+    key: pv_generated_energy_total
+    rule: 1
+    registers:
+    - 4441
+    - 4440
+    - 4439
+    - 4438
+    uom: Wh
+  - name: Pv Generated Energy Inquiry Year
+    key: pv_generated_energy_year
+    rule: 1
+    registers:
+    - 4443
+    - 4442
+    uom: Wh
+  - name: Pv Generated Energy Inquiry Month
+    key: pv_generated_energy_month
+    rule: 1
+    registers:
+    - 4445
+    - 4444
+    uom: Wh
+  - name: Pv Generated Energy Inquiry Day
+    key: pv_generated_energy_day
+    rule: 1
+    registers:
+    - 4447
+    - 4446
+    uom: Wh
+  - name: Pvpowerconversion
+    key: pv_power_conversion
+    rule: 1
+    registers:
+    - 4506
+    uom: W
+- group: Temperature
+  items:
+  - name: Inner Temperature 1
+    key: inner_temperature_1
+    rule: 2
+    registers:
+    - 4426
+    scale: 0.1
+    uom: °C
+  - name: Inner Temperature 2
+    key: inner_temperature_2
+    rule: 2
+    registers:
+    - 4427
+    scale: 0.1
+    uom: °C
+  - name: Heatsink Temperature 1
+    key: heatsink_temperature_1
+    rule: 2
+    registers:
+    - 4428
+    scale: 0.1
+    uom: °C
+  - name: Heatsink Temperature 2
+    key: heatsink_temperature_2
+    rule: 2
+    registers:
+    - 4429
+    scale: 0.1
+    uom: °C
+  - name: Heatsink Temperature 3
+    key: heatsink_temperature_3
+    rule: 2
+    registers:
+    - 4430
+    scale: 0.1
+    uom: °C
+  - name: Heatsink Temperature 4
+    key: heatsink_temperature_4
+    rule: 2
+    registers:
+    - 4431
+    scale: 0.1
+    uom: °C
+  - name: Heatsink Temperature 5
+    key: heatsink_temperature_5
+    rule: 2
+    registers:
+    - 4432
+    scale: 0.1
+    uom: °C
+  - name: Heatsink Temperature 6
+    key: heatsink_temperature_6
+    rule: 2
+    registers:
+    - 4433
+    scale: 0.1
+    uom: °C
+  - name: Max. Inner Temperature
+    key: max_inner_temperature
+    rule: 2
+    registers:
+    - 4558
+    scale: 0.1
+    uom: °C
+  - name: Max. Heat-Sink Temperature
+    key: max_heat_sink_temperature
+    rule: 2
+    registers:
+    - 4559
+    scale: 0.1
+    uom: °C
+- group: Energy
+  items:
+  - name: Time Year-Month
+    key: time_year_month
+    rule: 1
+    registers:
+    - 4434
+  - name: Time Day-Hour
+    key: time_day_hour
+    rule: 1
+    registers:
+    - 4435
+  - name: Log Time Year-Month
+    key: log_time_year_month
+    rule: 1
+    registers:
+    - 4520
+  - name: Log Time Day-Hour
+    key: log_time_day_hour
+    rule: 1
+    registers:
+    - 4521
+  - name: Totalcurrent
+    key: total_current
+    rule: 1
+    registers:
+    - 4620
+    scale: 0.1
+    uom: A
+  - name: Totalvoltage
+    key: total_voltage
+    rule: 1
+    registers:
+    - 4621
+    scale: 0.01
+    uom: V
+  - name: Totalsoh
+    key: total_soh
+    rule: 1
+    registers:
+    - 4625
+    scale: 0.1
+    uom: '%'
+  - name: Totalcapacityhigh
+    key: total_capacity_high
+    rule: 1
+    registers:
+    - 4626
+    uom: mAH
+  - name: Totalcapacitylow
+    key: total_capacity_low
+    rule: 1
+    registers:
+    - 4627
+    uom: mAH
+  - name: Time Setting Year-Month
+    key: time_set_year_month
+    rule: 1
+    registers:
+    - 8560
+  - name: Time Setting Day-Hour
+    key: time_set_day_hour
+    rule: 1
+    registers:
+    - 8561
+- group: Generator
+  items:
+  - name: Ac Generated Energy Inquiry Total
+    key: ac_generated_energy_total
+    rule: 1
+    registers:
+    - 4471
+    - 4470
+    - 4469
+    - 4468
+    uom: Wh
+  - name: Ac Generated Energy Inquiry Year
+    key: ac_generated_energy_year
+    rule: 1
+    registers:
+    - 4473
+    - 4472
+    uom: Wh
+  - name: Ac Generated Energy Inquiry Month
+    key: ac_generated_energy_month
+    rule: 1
+    registers:
+    - 4475
+    - 4474
+    uom: Wh
+  - name: Ac Generated Energy Inquiry Day
+    key: ac_generated_energy_day
+    rule: 1
+    registers:
+    - 4477
+    - 4476
+    uom: Wh
+- group: Settings
+  items:
+  - name: Operating Mode
+    key: operating_mode
+    rule: 1
+    registers:
+    - 8451
+    lookup:
+    - key: 0
+      value: General mode (self-use, load priority)
+    - key: 1
+      value: Backup mode (grid-tied, no battery discharge)
+    - key: 2
+      value: Economic mode (scheduled charge-discharge)
+    - key: 3
+      value: Oil engine mode (generator; 5048 firmware 2203+, 10048 firmware 207+)
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Battery type
+    key: battery_type
+    rule: 1
+    registers:
+    - 8483
+    lookup:
+    - key: 0
+      value: User defined
+    - key: 1
+      value: Lithium battery (default)
+    - key: 2
+      value: FelicitySolar(LPBF series)
+    - key: 3
+      value: FelicitySolar(LPBA series)
+    - key: 4
+      value: No battery
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Battery Charged Voltage
+    key: battery_charged_voltage
+    rule: 1
+    registers:
+    - 8485
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Floating Charged Voltage
+    key: battery_floating_charged_voltage
+    rule: 1
+    registers:
+    - 8486
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Cut-off Voltage (On-grid, no BMS)
+    key: battery_cutoff_voltage_ongrid_no_bms
+    rule: 1
+    registers:
+    - 8487
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Cut-off Voltage (Off-grid, no BMS)
+    key: battery_cutoff_voltage_offgrid_no_bms
+    rule: 1
+    registers:
+    - 8488
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Restart Voltage (Off-grid, no BMS)
+    key: battery_restart_voltage_offgrid_no_bms
+    rule: 1
+    registers:
+    - 8489
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 40
+      max: 60
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Discharge Depth (On-grid, BMS)
+    key: battery_discharge_depth_ongrid_bms
+    rule: 1
+    registers:
+    - 8490
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Discharge Depth (Off-grid, BMS)
+    key: battery_discharge_depth_offgrid_bms
+    rule: 1
+    registers:
+    - 8491
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Restart Depth (Off-grid, BMS)
+    key: battery_restart_depth_offgrid_bms
+    rule: 1
+    registers:
+    - 8492
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Max Charged Current
+    key: battery_max_charge_current
+    rule: 1
+    registers:
+    - 8493
+    scale: 0.1
+    uom: A
+    platform: number
+    configurable:
+      min: 1
+      max: 200
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Battery Max Discharged Current
+    key: battery_max_discharge_current
+    rule: 1
+    registers:
+    - 8494
+    scale: 0.1
+    uom: A
+    platform: number
+    configurable:
+      min: 1
+      max: 200
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Economic Mode Rule 1 Enable
+    key: econ_rule_1_enable
+    rule: 1
+    registers:
+    - 8568
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Charge
+    - key: 2
+      value: Discharge
+    - key: 3
+      value: ECO mode
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Rule 1 Start Time
+    key: econ_rule_1_start_time
+    rule: 9
+    registers:
+    - 8569
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 1 Stop Time
+    key: econ_rule_1_stop_time
+    rule: 9
+    registers:
+    - 8570
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 1 Start Date
+    key: econ_rule_1_start_day
+    rule: 1
+    registers:
+    - 8571
+  - name: Rule 1 Stop Date
+    key: econ_rule_1_stop_day
+    rule: 1
+    registers:
+    - 8572
+  - name: Rule 1 Effective Week
+    key: econ_rule_1_effective_week
+    rule: 1
+    registers:
+    - 8573
+    platform: number
+    configurable:
+      min: 0
+      max: 127
+      step: 1
+    description: 'Weekday bits: 1=Sun 2=Mon 4=Tue 8=Wed 16=Thu 32=Fri 64=Sat'
+    code:
+      read: 3
+      write: 6
+  - name: Rule 1 Voltage
+    key: econ_rule_1_voltage
+    rule: 1
+    registers:
+    - 8574
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 50.0
+      max: 60.0
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 1 SOC
+    key: econ_rule_1_soc
+    rule: 1
+    registers:
+    - 8575
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 1 Power
+    key: econ_rule_1_power
+    rule: 1
+    registers:
+    - 8576
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 10000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: Economic Mode Rule 2 Enable
+    key: econ_rule_2_enable
+    rule: 1
+    registers:
+    - 8577
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Charge
+    - key: 2
+      value: Discharge
+    - key: 3
+      value: ECO mode
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Rule 2 Start Time
+    key: econ_rule_2_start_time
+    rule: 9
+    registers:
+    - 8578
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 2 Stop Time
+    key: econ_rule_2_stop_time
+    rule: 9
+    registers:
+    - 8579
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 2 Start Day
+    key: econ_rule_2_start_day
+    rule: 1
+    registers:
+    - 8580
+  - name: Rule 2 Stop Day
+    key: econ_rule_2_stop_day
+    rule: 1
+    registers:
+    - 8581
+  - name: Rule 2 Effective Week
+    key: econ_rule_2_effective_week
+    rule: 1
+    registers:
+    - 8582
+    platform: number
+    configurable:
+      min: 0
+      max: 127
+      step: 1
+    description: 'Weekday bits: 1=Sun 2=Mon 4=Tue 8=Wed 16=Thu 32=Fri 64=Sat'
+    code:
+      read: 3
+      write: 6
+  - name: Rule 2 Voltage
+    key: econ_rule_2_voltage
+    rule: 1
+    registers:
+    - 8583
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 50.0
+      max: 60.0
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 2 SOC
+    key: econ_rule_2_soc
+    rule: 1
+    registers:
+    - 8584
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 2 Power
+    key: econ_rule_2_power
+    rule: 1
+    registers:
+    - 8585
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 10000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: Economic Mode Rule 3 Enable
+    key: econ_rule_3_enable
+    rule: 1
+    registers:
+    - 8586
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Charge
+    - key: 2
+      value: Discharge
+    - key: 3
+      value: ECO mode
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Rule 3 Start Time
+    key: econ_rule_3_start_time
+    rule: 9
+    registers:
+    - 8587
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 3 Stop Time
+    key: econ_rule_3_stop_time
+    rule: 9
+    registers:
+    - 8588
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 3 Start Day
+    key: econ_rule_3_start_day
+    rule: 1
+    registers:
+    - 8589
+  - name: Rule 3 Stop Day
+    key: econ_rule_3_stop_day
+    rule: 1
+    registers:
+    - 8590
+  - name: Rule 3 Effective Week
+    key: econ_rule_3_effective_week
+    rule: 1
+    registers:
+    - 8591
+    platform: number
+    configurable:
+      min: 0
+      max: 127
+      step: 1
+    description: 'Weekday bits: 1=Sun 2=Mon 4=Tue 8=Wed 16=Thu 32=Fri 64=Sat'
+    code:
+      read: 3
+      write: 6
+  - name: Rule 3 Voltage
+    key: econ_rule_3_voltage
+    rule: 1
+    registers:
+    - 8592
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 50.0
+      max: 60.0
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 3 SOC
+    key: econ_rule_3_soc
+    rule: 1
+    registers:
+    - 8593
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 3 Power
+    key: econ_rule_3_power
+    rule: 1
+    registers:
+    - 8594
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 10000
+      step: 100
+    code:
+      read: 3
+      write: 6
+  - name: Economic Mode Rule 4 Enable
+    key: econ_rule_4_enable
+    rule: 1
+    registers:
+    - 8595
+    lookup:
+    - key: 0
+      value: Disabled
+    - key: 1
+      value: Charge
+    - key: 2
+      value: Discharge
+    - key: 3
+      value: ECO mode
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Rule 4 Start Time
+    key: econ_rule_4_start_time
+    rule: 9
+    registers:
+    - 8596
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 4 Stop Time
+    key: econ_rule_4_stop_time
+    rule: 9
+    registers:
+    - 8597
+    dec: 256
+    platform: time
+    code:
+      read: 3
+      write: 6
+  - name: Rule 4 Start Day
+    key: econ_rule_4_start_day
+    rule: 1
+    registers:
+    - 8598
+  - name: Rule 4 Stop Day
+    key: econ_rule_4_stop_day
+    rule: 1
+    registers:
+    - 8599
+  - name: Rule 4 Effective Week
+    key: econ_rule_4_effective_week
+    rule: 1
+    registers:
+    - 8600
+    platform: number
+    configurable:
+      min: 0
+      max: 127
+      step: 1
+    description: 'Weekday bits: 1=Sun 2=Mon 4=Tue 8=Wed 16=Thu 32=Fri 64=Sat'
+    code:
+      read: 3
+      write: 6
+  - name: Rule 4 Voltage
+    key: econ_rule_4_voltage
+    rule: 1
+    registers:
+    - 8601
+    scale: 0.1
+    uom: V
+    platform: number
+    configurable:
+      min: 50.0
+      max: 60.0
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 4 SOC
+    key: econ_rule_4_soc
+    rule: 1
+    registers:
+    - 8602
+    uom: '%'
+    platform: number
+    configurable:
+      min: 0
+      max: 100
+      step: 1
+    code:
+      read: 3
+      write: 6
+  - name: Rule 4 Power
+    key: econ_rule_4_power
+    rule: 1
+    registers:
+    - 8603
+    uom: W
+    platform: number
+    configurable:
+      min: 0
+      max: 10000
+      step: 100
+    code:
+      read: 3
+      write: 6
