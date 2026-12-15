@@ -1,0 +1,284 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), sma/sma_sunny_island_v1.registry_map.csv
+#
+info:
+  manufacturer: SMA
+  model: Sunny Island
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: Battery charge voltage
+    rule: 1
+    registers:
+    - 849
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: DC charge current limitation
+    rule: 2
+    registers:
+    - 849
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: DC discharge current limitation
+    rule: 2
+    registers:
+    - 849
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Battery discharge voltage
+    rule: 1
+    registers:
+    - 849
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: State of Charge
+    rule: 1
+    registers:
+    - 853
+    uom: '%'
+    code: 4
+  - name: State of Health
+    rule: 1
+    registers:
+    - 853
+    mask: 256
+    shift: 8
+    uom: '%'
+    code: 4
+  - name: High Res State of Charge
+    rule: 1
+    registers:
+    - 853
+    mask: 256
+    shift: 8
+    scale: 0.01
+    uom: '%'
+    code: 4
+  - name: Battery Voltage
+    rule: 2
+    registers:
+    - 854
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Battery Current
+    rule: 2
+    registers:
+    - 854
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Battery Temperature
+    rule: 2
+    registers:
+    - 854
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: External Alarm 1
+    rule: 1
+    registers:
+    - 858
+    mask: 255
+    flags:
+      0: General arrive
+      1: General leave
+      2: Battery High Voltage arrive
+      3: Battery High Voltage leave
+      4: Battery Low Voltage arrive
+      5: Battery Low Voltage leave
+      6: Battery High Temp arrive
+      7: Battery High Temp leave
+    code: 4
+  - name: External Alarm 2
+    rule: 1
+    registers:
+    - 858
+    mask: 255
+    flags:
+      0: Battery High Current Charge arrive
+      1: Battery High Current Charge leave
+      2: Contactor arrive
+      3: 'Contactor leave '
+      4: Short circuit arrive
+      5: Short circuit leave
+      6: BMS internal arrive
+      7: BMS internal leave
+    code: 4
+  - name: External Alarm 3
+    rule: 1
+    registers:
+    - 858
+    mask: 65280
+    shift: 8
+    flags:
+      0: Cell Imbalance arrive
+      1: Cell Imbalance leave
+      2: Arrives Reserved
+      3: Leaves Reserved
+      4: Arrives Reserved
+      5: Leaves Reserved
+      6: Arrives Reserved
+      7: Leaves Reserved
+    code: 4
+  - name: External Warning 1
+    rule: 1
+    registers:
+    - 858
+    mask: 255
+    flags:
+      0: General arrive
+      1: General leave
+      2: Battery High Voltage arrive
+      3: Battery High Voltage leave
+      4: Battery Low Voltage arrive
+      5: Battery Low Voltage leave
+      6: Battery High Temp arrive
+      7: Battery High Temp leave
+    code: 4
+  - name: External Warning 2
+    rule: 1
+    registers:
+    - 858
+    mask: 65280
+    shift: 8
+    flags:
+      0: Battery Low Temp arrive
+      1: Battery Low Temp leaves
+      2: Battery High Temp Charge arrive
+      3: Battery High Temp Charge leave
+      4: Battery Low Temp Charge arrive
+      5: Battery Low Temp Charge leave
+      6: Battery High Current arrive
+      7: Battery High Current leaves
+    code: 4
+  - name: External Warning 3
+    rule: 1
+    registers:
+    - 858
+    mask: 255
+    flags:
+      0: Battery High Current Charge arrive
+      1: Battery High Current Charge leave
+      2: Contactor arrive
+      3: Contactor leave
+      4: Short circuit arrive
+      5: Short circuit leaves
+      6: BMS internal arrive
+      7: BMS internal leave
+    code: 4
+  - name: External Warning 4
+    rule: 1
+    registers:
+    - 858
+    mask: 65280
+    shift: 8
+    flags:
+      0: Cell Imbalance arrive
+      1: Cell Imbalance leave
+      2: Reserved arrive
+      3: Reserved leave
+      4: Reserved arrive
+      5: Reserved leave
+      6: Reserved arrive
+      7: Reserved leave
+    code: 4
+  - name: Battery Voltage Inverter
+    rule: 1
+    registers:
+    - 773
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Battery Current Inverter
+    rule: 2
+    registers:
+    - 773
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Battery Temperature Inverter
+    rule: 2
+    registers:
+    - 773
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: SOC Battery
+    rule: 2
+    registers:
+    - 773
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: SOH Battery
+    rule: 1
+    registers:
+    - 774
+    uom: '%'
+    code: 4
+  - name: Charging procedure
+    rule: 1
+    registers:
+    - 774
+    mask: 65280
+    shift: 8
+    code: 4
+  - name: Operating state
+    rule: 1
+    registers:
+    - 774
+    mask: 255
+    lookup:
+    - key: 0
+      value: ''
+    - key: 1
+      value: Operating
+    - key: 3
+      value: Warning
+    - key: 4
+      value: Failure
+    code: 4
+  - name: Error Messages
+    rule: 1
+    registers:
+    - 774
+    mask: 256
+    shift: 8
+    code: 4
+  - name: Battery charging voltage
+    rule: 1
+    registers:
+    - 774
+    mask: 256
+    shift: 8
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Relay state
+    rule: 1
+    registers:
+    - 775
+    code: 4

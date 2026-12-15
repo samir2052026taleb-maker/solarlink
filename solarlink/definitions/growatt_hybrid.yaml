@@ -1,0 +1,7478 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), growatt/growatt_2020_v1.24.input_registry_map.csv, growatt/growatt_2020_v1.24.holding_registry_map.csv
+#
+info:
+  manufacturer: Growatt
+  model: SPH / SPA / MOD / MIN / MID (protocol v1.24)
+  max_request: 100
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: Inverter Status
+    rule: 1
+    registers:
+    - 0
+    code: 4
+  - name: PV Watts
+    rule: 3
+    registers:
+    - 2
+    - 1
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV1 Voltage
+    rule: 1
+    registers:
+    - 3
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV1 Current
+    rule: 1
+    registers:
+    - 4
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV1 Watts
+    rule: 3
+    registers:
+    - 6
+    - 5
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV2 Voltage
+    rule: 1
+    registers:
+    - 7
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV2 Current
+    rule: 1
+    registers:
+    - 8
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV2 Watts
+    rule: 3
+    registers:
+    - 10
+    - 9
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV3 Voltage
+    rule: 1
+    registers:
+    - 11
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV3 Current
+    rule: 1
+    registers:
+    - 12
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV3 Watts
+    rule: 3
+    registers:
+    - 14
+    - 13
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV4 Voltage
+    rule: 1
+    registers:
+    - 15
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV4 Current
+    rule: 1
+    registers:
+    - 16
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV4 Watts
+    rule: 3
+    registers:
+    - 18
+    - 17
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV5 Voltage
+    rule: 1
+    registers:
+    - 19
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV5 Current
+    rule: 1
+    registers:
+    - 20
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV5 Watts
+    rule: 1
+    registers:
+    - 21
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Ppv5 L
+    rule: 1
+    registers:
+    - 22
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV6 Voltage
+    rule: 1
+    registers:
+    - 23
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV6 Current
+    rule: 1
+    registers:
+    - 24
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV6 Watts
+    rule: 3
+    registers:
+    - 26
+    - 25
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV7 Voltage
+    rule: 1
+    registers:
+    - 27
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV7 Current
+    rule: 1
+    registers:
+    - 28
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV7 Watts
+    rule: 3
+    registers:
+    - 30
+    - 29
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV8 Voltage
+    rule: 1
+    registers:
+    - 31
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV8 Current
+    rule: 1
+    registers:
+    - 32
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV8 Watts
+    rule: 3
+    registers:
+    - 34
+    - 33
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Output Watts
+    rule: 3
+    registers:
+    - 36
+    - 35
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Grid Hz
+    rule: 1
+    registers:
+    - 37
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Grid Voltage Phase 1
+    rule: 1
+    registers:
+    - 38
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 1
+    rule: 1
+    registers:
+    - 39
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 1
+    rule: 3
+    registers:
+    - 41
+    - 40
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Grid Voltage Phase 2
+    rule: 1
+    registers:
+    - 42
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 2
+    rule: 1
+    registers:
+    - 43
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 2
+    rule: 3
+    registers:
+    - 45
+    - 44
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Grid Voltage Phase 3
+    rule: 1
+    registers:
+    - 46
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 3
+    rule: 1
+    registers:
+    - 47
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 3
+    rule: 3
+    registers:
+    - 49
+    - 48
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Vac RS
+    rule: 1
+    registers:
+    - 50
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Vac ST
+    rule: 1
+    registers:
+    - 51
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Vac TR
+    rule: 1
+    registers:
+    - 52
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Eac today
+    rule: 3
+    registers:
+    - 54
+    - 53
+    scale: 0.1
+    uom: kWH
+    code: 4
+  - name: Eac total
+    rule: 3
+    registers:
+    - 56
+    - 55
+    scale: 0.1
+    uom: kWH
+    code: 4
+  - name: Time total
+    rule: 3
+    registers:
+    - 58
+    - 57
+    scale: 0.5
+    uom: s
+    code: 4
+  - name: PV1 KWH Today
+    rule: 3
+    registers:
+    - 60
+    - 59
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV1 KWH Total
+    rule: 3
+    registers:
+    - 62
+    - 61
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV2 KWH Today
+    rule: 3
+    registers:
+    - 64
+    - 63
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV2 KWH Total
+    rule: 3
+    registers:
+    - 66
+    - 65
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV3 KWH Today
+    rule: 3
+    registers:
+    - 68
+    - 67
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV3 KWH Total
+    rule: 3
+    registers:
+    - 70
+    - 69
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV4 KWH Today
+    rule: 3
+    registers:
+    - 72
+    - 71
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV4 KWH Total
+    rule: 3
+    registers:
+    - 74
+    - 73
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV5 KWH Today
+    rule: 3
+    registers:
+    - 76
+    - 75
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV5 KWH Total
+    rule: 3
+    registers:
+    - 78
+    - 77
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV6 KWH Today
+    rule: 3
+    registers:
+    - 80
+    - 79
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV6 KWH Total
+    rule: 3
+    registers:
+    - 82
+    - 81
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV7 KWH Today
+    rule: 3
+    registers:
+    - 84
+    - 83
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV7 KWH Total
+    rule: 3
+    registers:
+    - 86
+    - 85
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV8 KWH Today
+    rule: 3
+    registers:
+    - 88
+    - 87
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV8 KWH Total
+    rule: 3
+    registers:
+    - 90
+    - 89
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV KWH Total
+    rule: 3
+    registers:
+    - 92
+    - 91
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Temp1
+    rule: 1
+    registers:
+    - 93
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Temp2
+    rule: 1
+    registers:
+    - 94
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Temp3
+    rule: 1
+    registers:
+    - 95
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Temp4
+    rule: 1
+    registers:
+    - 96
+    code: 4
+  - name: UwBatVolt DSP
+    rule: 1
+    registers:
+    - 97
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: P Bus Voltage
+    rule: 1
+    registers:
+    - 98
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: N Bus Voltage
+    rule: 1
+    registers:
+    - 99
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Inverter Power Factor
+    rule: 1
+    registers:
+    - 100
+    code: 4
+  - name: RealOPPercent
+    rule: 1
+    registers:
+    - 101
+    uom: '%'
+    code: 4
+  - name: OPFullwatt
+    rule: 3
+    registers:
+    - 103
+    - 102
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: DeratingMode
+    rule: 1
+    registers:
+    - 104
+    code: 4
+  - name: Fault Maincode
+    rule: 1
+    registers:
+    - 105
+    code: 4
+  - name: Fault Bitcode
+    rule: 3
+    registers:
+    - 107
+    - 106
+    uom: Inverter fault subcode
+    code: 4
+  - name: RemoteCtrlEn
+    rule: 1
+    registers:
+    - 108
+    uom: /
+    code: 4
+  - name: RemoteCtrlPower
+    rule: 1
+    registers:
+    - 109
+    uom: /
+    code: 4
+  - name: Warning bit
+    rule: 1
+    registers:
+    - 110
+    code: 4
+  - name: Warn Subcode
+    rule: 1
+    registers:
+    - 111
+    uom: Inverter warn subcode
+    code: 4
+  - name: Warn Maincode
+    rule: 1
+    registers:
+    - 112
+    code: 4
+  - name: Real Power Percent
+    rule: 1
+    registers:
+    - 113
+    uom: '%'
+    code: 4
+  - name: Inv start delay time
+    rule: 1
+    registers:
+    - 114
+    code: 4
+  - name: BINVAllFaultCode
+    rule: 1
+    registers:
+    - 115
+    code: 4
+  - name: AC charge Power
+    rule: 3
+    registers:
+    - 117
+    - 116
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Priority
+    rule: 1
+    registers:
+    - 118
+    code: 4
+  - name: Battery Type
+    rule: 1
+    registers:
+    - 119
+    code: 4
+  - name: AutoProofreadCMD
+    rule: 1
+    registers:
+    - 120
+    code: 4
+  - name: PID PV1Plus Voltage
+    rule: 1
+    registers:
+    - 125
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV1Plus Current
+    rule: 1
+    registers:
+    - 126
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV2Plus Voltage
+    rule: 1
+    registers:
+    - 127
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV2Plus Current
+    rule: 1
+    registers:
+    - 128
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV3Plus Voltage
+    rule: 1
+    registers:
+    - 129
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV3Plus Current
+    rule: 1
+    registers:
+    - 130
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV4Plus Voltage
+    rule: 1
+    registers:
+    - 131
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV4Plus Current
+    rule: 1
+    registers:
+    - 132
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV5Plus Voltage
+    rule: 1
+    registers:
+    - 133
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV5Plus Current
+    rule: 1
+    registers:
+    - 134
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV6Plus Voltage
+    rule: 1
+    registers:
+    - 135
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV6Plus Current
+    rule: 1
+    registers:
+    - 136
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV7Plus Voltage
+    rule: 1
+    registers:
+    - 137
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV7Plus Current
+    rule: 1
+    registers:
+    - 138
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV8Plus Voltage
+    rule: 1
+    registers:
+    - 139
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV8Plus Current
+    rule: 1
+    registers:
+    - 140
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID Status
+    rule: 1
+    registers:
+    - 141
+    code: 4
+  - name: PV String1
+    rule: 1
+    registers:
+    - 142
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String1
+    rule: 1
+    registers:
+    - 143
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String2
+    rule: 1
+    registers:
+    - 144
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String2
+    rule: 1
+    registers:
+    - 145
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String3
+    rule: 1
+    registers:
+    - 146
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String3
+    rule: 1
+    registers:
+    - 147
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String4
+    rule: 1
+    registers:
+    - 148
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String4
+    rule: 1
+    registers:
+    - 149
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String5
+    rule: 1
+    registers:
+    - 150
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String5
+    rule: 1
+    registers:
+    - 151
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String6
+    rule: 1
+    registers:
+    - 152
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String6
+    rule: 1
+    registers:
+    - 153
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String7
+    rule: 1
+    registers:
+    - 154
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String7
+    rule: 1
+    registers:
+    - 155
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String8
+    rule: 1
+    registers:
+    - 156
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String8
+    rule: 1
+    registers:
+    - 157
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String9
+    rule: 1
+    registers:
+    - 158
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String9
+    rule: 1
+    registers:
+    - 159
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String10
+    rule: 1
+    registers:
+    - 160
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String10
+    rule: 1
+    registers:
+    - 161
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String11
+    rule: 1
+    registers:
+    - 162
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String11
+    rule: 1
+    registers:
+    - 163
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String12
+    rule: 1
+    registers:
+    - 164
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String12
+    rule: 1
+    registers:
+    - 165
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String13
+    rule: 1
+    registers:
+    - 166
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String13
+    rule: 1
+    registers:
+    - 167
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String14
+    rule: 1
+    registers:
+    - 168
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String14
+    rule: 1
+    registers:
+    - 169
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String15
+    rule: 1
+    registers:
+    - 170
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String15
+    rule: 1
+    registers:
+    - 171
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String16
+    rule: 1
+    registers:
+    - 172
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String16
+    rule: 1
+    registers:
+    - 173
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: StrUnmatch
+    rule: 1
+    registers:
+    - 174
+    code: 4
+  - name: StrCurrentUnblance
+    rule: 1
+    registers:
+    - 175
+    code: 4
+  - name: StrDisconnect
+    rule: 1
+    registers:
+    - 176
+    code: 4
+  - name: PIDFaultCode
+    rule: 1
+    registers:
+    - 177
+    code: 4
+  - name: String Prompt
+    rule: 1
+    registers:
+    - 178
+    code: 4
+  - name: PV Warning Value
+    rule: 1
+    registers:
+    - 179
+    code: 4
+  - name: DSP075 Warning Value
+    rule: 1
+    registers:
+    - 180
+    code: 4
+  - name: DSP075 Fault Value
+    rule: 1
+    registers:
+    - 181
+    code: 4
+  - name: DSP067 Debug Data1
+    rule: 1
+    registers:
+    - 182
+    code: 4
+  - name: DSP067 Debug Data2
+    rule: 1
+    registers:
+    - 183
+    code: 4
+  - name: DSP067 Debug Data3
+    rule: 1
+    registers:
+    - 184
+    code: 4
+  - name: DSP067 Debug Data4
+    rule: 1
+    registers:
+    - 185
+    code: 4
+  - name: DSP067 Debug Data5
+    rule: 1
+    registers:
+    - 186
+    code: 4
+  - name: DSP067 Debug Data6
+    rule: 1
+    registers:
+    - 187
+    code: 4
+  - name: DSP067 Debug Data7
+    rule: 1
+    registers:
+    - 188
+    code: 4
+  - name: DSP067 Debug Data8
+    rule: 1
+    registers:
+    - 189
+    code: 4
+  - name: DSP075 Debug Data1
+    rule: 1
+    registers:
+    - 190
+    code: 4
+  - name: DSP075 Debug Data2
+    rule: 1
+    registers:
+    - 191
+    code: 4
+  - name: DSP075 Debug Data3
+    rule: 1
+    registers:
+    - 192
+    code: 4
+  - name: DSP075 Debug Data4
+    rule: 1
+    registers:
+    - 193
+    code: 4
+  - name: DSP075 Debug Data55
+    rule: 1
+    registers:
+    - 194
+    code: 4
+  - name: DSP075 Debug Data6
+    rule: 1
+    registers:
+    - 195
+    code: 4
+  - name: DSP075 Debug Data7
+    rule: 1
+    registers:
+    - 196
+    code: 4
+  - name: DSP075 Debug Data8
+    rule: 1
+    registers:
+    - 197
+    code: 4
+  - name: BUSBAgingTestOk Flag
+    rule: 1
+    registers:
+    - 198
+    code: 4
+  - name: BFlashEraseAging OkFlag
+    rule: 1
+    registers:
+    - 199
+    code: 4
+  - name: PVISO
+    rule: 1
+    registers:
+    - 200
+    uom: K?
+    code: 4
+  - name: R DCI
+    rule: 1
+    registers:
+    - 201
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: S DCI
+    rule: 1
+    registers:
+    - 202
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: T DCI
+    rule: 1
+    registers:
+    - 203
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID Bus
+    rule: 1
+    registers:
+    - 204
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: GFCI
+    rule: 1
+    registers:
+    - 205
+    scale: 0.001
+    uom: A
+    code: 4
+  - name: SVG APF StatusPlusSVGAPFEqualRatio
+    rule: 1
+    registers:
+    - 206
+    code: 4
+  - name: CT I R
+    rule: 1
+    registers:
+    - 207
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: CT I S
+    rule: 1
+    registers:
+    - 208
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: CT I T
+    rule: 1
+    registers:
+    - 209
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: CT Q R
+    rule: 3
+    registers:
+    - 211
+    - 210
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: CT Q S
+    rule: 3
+    registers:
+    - 213
+    - 212
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: CT Q T
+    rule: 3
+    registers:
+    - 215
+    - 214
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: CT HAR I R
+    rule: 1
+    registers:
+    - 216
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: CT HAR I S
+    rule: 1
+    registers:
+    - 217
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: CT HAR I T
+    rule: 1
+    registers:
+    - 218
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: COMP Q R
+    rule: 3
+    registers:
+    - 220
+    - 219
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: COMP Q S
+    rule: 3
+    registers:
+    - 222
+    - 221
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: COMP Q T
+    rule: 3
+    registers:
+    - 224
+    - 223
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: COMP HAR I R
+    rule: 1
+    registers:
+    - 225
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: COMP HAR I S
+    rule: 1
+    registers:
+    - 226
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: COMP HAR I T
+    rule: 1
+    registers:
+    - 227
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: BRS232AgingTest OkFlag
+    rule: 1
+    registers:
+    - 228
+    code: 4
+  - name: BFanFaultBit
+    rule: 1
+    registers:
+    - 229
+    code: 4
+  - name: Sac
+    rule: 3
+    registers:
+    - 231
+    - 230
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: ReActPowerH
+    rule: 1
+    registers:
+    - 232
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: ReActPowerL
+    rule: 1
+    registers:
+    - 233
+    code: 4
+  - name: ReActPowerMaxH
+    rule: 1
+    registers:
+    - 234
+    scale: 0.1
+    uom: var
+    code: 4
+  - name: ReActPowerMaxL
+    rule: 1
+    registers:
+    - 235
+    code: 4
+  - name: ReActPower Total
+    rule: 3
+    registers:
+    - 237
+    - 236
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: BAfciStatus
+    rule: 1
+    registers:
+    - 238
+    code: 4
+  - name: UwPresentFFTValue CHANNEL A
+    rule: 1
+    registers:
+    - 239
+    code: 4
+  - name: UwPresentFFTValue CHANNEL B
+    rule: 1
+    registers:
+    - 240
+    code: 4
+  - name: DSP067 Debug Data1
+    rule: 1
+    registers:
+    - 241
+    code: 4
+  - name: DSP067 Debug Data2
+    rule: 1
+    registers:
+    - 242
+    code: 4
+  - name: DSP067 Debug
+    rule: 1
+    registers:
+    - 243
+    code: 4
+  - name: DSP067 Debug Data4
+    rule: 1
+    registers:
+    - 244
+    code: 4
+  - name: DSP067 Debug Data5
+    rule: 1
+    registers:
+    - 245
+    code: 4
+  - name: DSP067 Debug Data6
+    rule: 1
+    registers:
+    - 246
+    code: 4
+  - name: DSP067 Debug Data7
+    rule: 1
+    registers:
+    - 247
+    code: 4
+  - name: DSP067 Debug Data8
+    rule: 1
+    registers:
+    - 248
+    code: 4
+  - name: PV9 Voltage
+    rule: 1
+    registers:
+    - 875
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV9 Current
+    rule: 1
+    registers:
+    - 876
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV9 Watts
+    rule: 3
+    registers:
+    - 878
+    - 877
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV10 Voltage
+    rule: 1
+    registers:
+    - 879
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV10 Current
+    rule: 1
+    registers:
+    - 880
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV10 Watts
+    rule: 3
+    registers:
+    - 882
+    - 881
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV11 Voltage
+    rule: 1
+    registers:
+    - 883
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV11 Current
+    rule: 1
+    registers:
+    - 884
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV11 Watts
+    rule: 3
+    registers:
+    - 886
+    - 885
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV12 Voltage
+    rule: 1
+    registers:
+    - 887
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV12 Current
+    rule: 1
+    registers:
+    - 888
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV12 Watts
+    rule: 3
+    registers:
+    - 890
+    - 889
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV13 Voltage
+    rule: 1
+    registers:
+    - 891
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV13 Current
+    rule: 1
+    registers:
+    - 892
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV13 Watts
+    rule: 1
+    registers:
+    - 893
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Ppv13 L
+    rule: 1
+    registers:
+    - 894
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV14 Voltage
+    rule: 1
+    registers:
+    - 895
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV14 Current
+    rule: 1
+    registers:
+    - 896
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV14 Watts
+    rule: 3
+    registers:
+    - 898
+    - 897
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV15 Voltage
+    rule: 1
+    registers:
+    - 899
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV15 Current
+    rule: 1
+    registers:
+    - 900
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV15 Watts
+    rule: 3
+    registers:
+    - 902
+    - 901
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV16 Voltage
+    rule: 1
+    registers:
+    - 903
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV16 Current
+    rule: 1
+    registers:
+    - 904
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV16 Watts
+    rule: 3
+    registers:
+    - 906
+    - 905
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV9 KWH Today
+    rule: 3
+    registers:
+    - 908
+    - 907
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV9 KWH Total
+    rule: 3
+    registers:
+    - 910
+    - 909
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV10 KWH Today
+    rule: 3
+    registers:
+    - 912
+    - 911
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV10 KWH Total
+    rule: 3
+    registers:
+    - 914
+    - 913
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV11 KWH Today
+    rule: 3
+    registers:
+    - 916
+    - 915
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV11 KWH Total
+    rule: 3
+    registers:
+    - 918
+    - 917
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV12 KWH Today
+    rule: 3
+    registers:
+    - 920
+    - 919
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV12 KWH Total
+    rule: 3
+    registers:
+    - 922
+    - 921
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV13 KWH Today
+    rule: 3
+    registers:
+    - 924
+    - 923
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV13 KWH Total
+    rule: 3
+    registers:
+    - 926
+    - 925
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV14 KWH Today
+    rule: 3
+    registers:
+    - 928
+    - 927
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV14 KWH Total
+    rule: 3
+    registers:
+    - 930
+    - 929
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV15 KWH Today
+    rule: 3
+    registers:
+    - 932
+    - 931
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV15 KWH Total
+    rule: 3
+    registers:
+    - 934
+    - 933
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV16 KWH Today
+    rule: 3
+    registers:
+    - 936
+    - 935
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV16 KWH Total
+    rule: 3
+    registers:
+    - 938
+    - 937
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PID PV9Plus Voltage
+    rule: 1
+    registers:
+    - 939
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV9Plus Current
+    rule: 1
+    registers:
+    - 940
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV10Plus Voltage
+    rule: 1
+    registers:
+    - 941
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV10Plus Current
+    rule: 1
+    registers:
+    - 942
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV11Plus Voltage
+    rule: 1
+    registers:
+    - 943
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV11Plus Current
+    rule: 1
+    registers:
+    - 944
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV12Plus Voltage
+    rule: 1
+    registers:
+    - 945
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV12Plus Current
+    rule: 1
+    registers:
+    - 946
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV13Plus Voltage
+    rule: 1
+    registers:
+    - 947
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV13Plus Current
+    rule: 1
+    registers:
+    - 948
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV14Plus Voltage
+    rule: 1
+    registers:
+    - 949
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV14Plus Current
+    rule: 1
+    registers:
+    - 950
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV15Plus Voltage
+    rule: 1
+    registers:
+    - 951
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV15Plus Current
+    rule: 1
+    registers:
+    - 952
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PID PV16Plus Voltage
+    rule: 1
+    registers:
+    - 953
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PID PV16Plus Current
+    rule: 1
+    registers:
+    - 954
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: PV String17
+    rule: 1
+    registers:
+    - 955
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String17
+    rule: 1
+    registers:
+    - 956
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String18
+    rule: 1
+    registers:
+    - 957
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String18
+    rule: 1
+    registers:
+    - 958
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String19
+    rule: 1
+    registers:
+    - 959
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String19
+    rule: 1
+    registers:
+    - 960
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String20
+    rule: 1
+    registers:
+    - 961
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String20
+    rule: 1
+    registers:
+    - 962
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String21
+    rule: 1
+    registers:
+    - 963
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String21
+    rule: 1
+    registers:
+    - 964
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String22
+    rule: 1
+    registers:
+    - 965
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String22
+    rule: 1
+    registers:
+    - 966
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String23
+    rule: 1
+    registers:
+    - 967
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String23
+    rule: 1
+    registers:
+    - 968
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String24
+    rule: 1
+    registers:
+    - 969
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String24
+    rule: 1
+    registers:
+    - 970
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String25
+    rule: 1
+    registers:
+    - 971
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String25
+    rule: 1
+    registers:
+    - 972
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String26
+    rule: 1
+    registers:
+    - 973
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String26
+    rule: 1
+    registers:
+    - 974
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String27
+    rule: 1
+    registers:
+    - 975
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String27
+    rule: 1
+    registers:
+    - 976
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String28
+    rule: 1
+    registers:
+    - 977
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String28
+    rule: 1
+    registers:
+    - 978
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String29
+    rule: 1
+    registers:
+    - 979
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String29
+    rule: 1
+    registers:
+    - 980
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String30
+    rule: 1
+    registers:
+    - 981
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String30
+    rule: 1
+    registers:
+    - 982
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String31
+    rule: 1
+    registers:
+    - 983
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String31
+    rule: 1
+    registers:
+    - 984
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV String32
+    rule: 1
+    registers:
+    - 985
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV Curr String32
+    rule: 1
+    registers:
+    - 986
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: StrUnmatch2
+    rule: 1
+    registers:
+    - 987
+    code: 4
+  - name: StrCurrentUnblance2
+    rule: 1
+    registers:
+    - 988
+    code: 4
+  - name: StrDisconnect2
+    rule: 1
+    registers:
+    - 989
+    code: 4
+  - name: PV Warning Value
+    rule: 1
+    registers:
+    - 990
+    code: 4
+  - name: StrWaringvalue1
+    rule: 1
+    registers:
+    - 991
+    code: 4
+  - name: StrWaringvalue2
+    rule: 1
+    registers:
+    - 992
+    code: 4
+  - name: SystemCmd
+    rule: 1
+    registers:
+    - 999
+    code: 4
+  - name: UwSysWorkMode
+    rule: 1
+    registers:
+    - 1000
+    code: 4
+  - name: Systemfault word0
+    rule: 1
+    registers:
+    - 1001
+    code: 4
+  - name: Systemfault word1
+    rule: 1
+    registers:
+    - 1002
+    code: 4
+  - name: Systemfault word2
+    rule: 1
+    registers:
+    - 1003
+    code: 4
+  - name: Systemfault word3
+    rule: 1
+    registers:
+    - 1004
+    code: 4
+  - name: Systemfault word4
+    rule: 1
+    registers:
+    - 1005
+    code: 4
+  - name: Systemfault word5
+    rule: 1
+    registers:
+    - 1006
+    code: 4
+  - name: Systemfault word6
+    rule: 1
+    registers:
+    - 1007
+    code: 4
+  - name: Systemfault word7
+    rule: 1
+    registers:
+    - 1008
+    code: 4
+  - name: Pdischarge1
+    rule: 3
+    registers:
+    - 1010
+    - 1009
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pcharge1
+    rule: 3
+    registers:
+    - 1012
+    - 1011
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Vbat
+    rule: 1
+    registers:
+    - 1013
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: SOC
+    rule: 1
+    registers:
+    - 1014
+    uom: '%'
+    code: 4
+  - name: Pactouser R
+    rule: 3
+    registers:
+    - 1016
+    - 1015
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pactouser S
+    rule: 3
+    registers:
+    - 1018
+    - 1017
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pactouser T
+    rule: 3
+    registers:
+    - 1020
+    - 1019
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PactouserTotal
+    rule: 3
+    registers:
+    - 1022
+    - 1021
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pac to grid R
+    rule: 3
+    registers:
+    - 1024
+    - 1023
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pactogrid S
+    rule: 3
+    registers:
+    - 1026
+    - 1025
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pactogrid T
+    rule: 3
+    registers:
+    - 1028
+    - 1027
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pactogrid total
+    rule: 3
+    registers:
+    - 1030
+    - 1029
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PLocalLoad R
+    rule: 3
+    registers:
+    - 1032
+    - 1031
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PLocalLoad S
+    rule: 3
+    registers:
+    - 1034
+    - 1033
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PLocalLoadT
+    rule: 3
+    registers:
+    - 1036
+    - 1035
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PLocalLoad total
+    rule: 3
+    registers:
+    - 1038
+    - 1037
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: IPM Temperature
+    rule: 1
+    registers:
+    - 1039
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: Battery Temperature
+    rule: 1
+    registers:
+    - 1040
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: SP DSP Status
+    rule: 1
+    registers:
+    - 1041
+    code: 4
+  - name: SP Bus Volt
+    rule: 1
+    registers:
+    - 1042
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Etouser today
+    rule: 3
+    registers:
+    - 1045
+    - 1044
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etouser total
+    rule: 3
+    registers:
+    - 1047
+    - 1046
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid today
+    rule: 3
+    registers:
+    - 1049
+    - 1048
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid total
+    rule: 1
+    registers:
+    - 1050
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid total L
+    rule: 1
+    registers:
+    - 1051
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischarge1 today
+    rule: 3
+    registers:
+    - 1053
+    - 1052
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischarge1 total
+    rule: 3
+    registers:
+    - 1055
+    - 1054
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echarge1 today
+    rule: 3
+    registers:
+    - 1057
+    - 1056
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echarge1 total
+    rule: 3
+    registers:
+    - 1059
+    - 1058
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: ElocalLoad Today
+    rule: 3
+    registers:
+    - 1061
+    - 1060
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: ElocalLoad Total
+    rule: 3
+    registers:
+    - 1063
+    - 1062
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: DwExportLimitApparentPower
+    rule: 1
+    registers:
+    - 1064
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: DwExportLimitApparentPower
+    rule: 1
+    registers:
+    - 1065
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EPS Fac
+    rule: 1
+    registers:
+    - 1067
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: EPS Vac1
+    rule: 1
+    registers:
+    - 1068
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPS Iac1
+    rule: 1
+    registers:
+    - 1069
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: EPS Pac1
+    rule: 3
+    registers:
+    - 1071
+    - 1070
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: EPS Vac2
+    rule: 1
+    registers:
+    - 1072
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPS Iac2
+    rule: 1
+    registers:
+    - 1073
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: EPS Pac2
+    rule: 3
+    registers:
+    - 1075
+    - 1074
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: EPS Vac3
+    rule: 1
+    registers:
+    - 1076
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPS Iac3
+    rule: 1
+    registers:
+    - 1077
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: EPS Pac3
+    rule: 3
+    registers:
+    - 1079
+    - 1078
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Loadpercent
+    rule: 1
+    registers:
+    - 1080
+    uom: '%'
+    code: 4
+  - name: PF
+    rule: 1
+    registers:
+    - 1081
+    scale: 0.1
+    code: 4
+  - name: BMS StatusOld
+    rule: 1
+    registers:
+    - 1082
+    code: 4
+  - name: BMS Status
+    rule: 1
+    registers:
+    - 1083
+    code: 4
+  - name: BMS ErrorOld
+    rule: 1
+    registers:
+    - 1084
+    code: 4
+  - name: BMS Error
+    rule: 1
+    registers:
+    - 1085
+    code: 4
+  - name: BMS SOC
+    rule: 1
+    registers:
+    - 1086
+    code: 4
+  - name: BMS BatteryVolt
+    rule: 1
+    registers:
+    - 1087
+    code: 4
+  - name: BMS BatteryCurr
+    rule: 1
+    registers:
+    - 1088
+    code: 4
+  - name: BMS BatteryTemp
+    rule: 1
+    registers:
+    - 1089
+    code: 4
+  - name: BMS MaxCurr
+    rule: 1
+    registers:
+    - 1090
+    code: 4
+  - name: BMS GaugeRM
+    rule: 1
+    registers:
+    - 1091
+    code: 4
+  - name: BMS GaugeFCC
+    rule: 1
+    registers:
+    - 1092
+    code: 4
+  - name: BMS FW
+    rule: 1
+    registers:
+    - 1093
+    code: 4
+  - name: BMS DeltaVolt
+    rule: 1
+    registers:
+    - 1094
+    code: 4
+  - name: BMS CycleCnt
+    rule: 1
+    registers:
+    - 1095
+    code: 4
+  - name: BMS SOH
+    rule: 1
+    registers:
+    - 1096
+    code: 4
+  - name: BMS ConstantVolt
+    rule: 1
+    registers:
+    - 1097
+    code: 4
+  - name: BMS WarnInfoOld
+    rule: 1
+    registers:
+    - 1098
+    code: 4
+  - name: BMS WarnInfo
+    rule: 1
+    registers:
+    - 1099
+    code: 4
+  - name: BMS GaugeICCurr
+    rule: 1
+    registers:
+    - 1100
+    code: 4
+  - name: BMS MCUVersion
+    rule: 1
+    registers:
+    - 1101
+    code: 4
+  - name: BMS GaugeVersion
+    rule: 1
+    registers:
+    - 1102
+    code: 4
+  - name: BMS wGaugeFR Version L
+    rule: 1
+    registers:
+    - 1103
+    code: 4
+  - name: BMS wGaugeFR Version
+    rule: 1
+    registers:
+    - 1104
+    code: 4
+  - name: BMS BMSInfo
+    rule: 1
+    registers:
+    - 1105
+    code: 4
+  - name: BMS PackInfo
+    rule: 1
+    registers:
+    - 1106
+    code: 4
+  - name: BMS UsingCap
+    rule: 1
+    registers:
+    - 1107
+    code: 4
+  - name: UwMaxCellVolt
+    rule: 1
+    registers:
+    - 1108
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: UwMinCellVolt
+    rule: 1
+    registers:
+    - 1109
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: BModuleNum
+    rule: 1
+    registers:
+    - 1110
+    code: 4
+  - name: UwMaxVoltCellNo
+    rule: 1
+    registers:
+    - 1112
+    code: 4
+  - name: UwMinVoltCellNo
+    rule: 1
+    registers:
+    - 1113
+    code: 4
+  - name: UwMaxTemprCell 10T
+    rule: 1
+    registers:
+    - 1114
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: UwMinTemprCell 10T
+    rule: 1
+    registers:
+    - 1115
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: UwMaxTemprCellNo
+    rule: 1
+    registers:
+    - 1116
+    code: 4
+  - name: UwMinTemprCelllNo
+    rule: 1
+    registers:
+    - 1117
+    code: 4
+  - name: Protect pack ID
+    rule: 1
+    registers:
+    - 1118
+    code: 4
+  - name: MaxSOC
+    rule: 1
+    registers:
+    - 1119
+    uom: '%'
+    code: 4
+  - name: MinSOC
+    rule: 1
+    registers:
+    - 1120
+    uom: '%'
+    code: 4
+  - name: BMS Error2
+    rule: 1
+    registers:
+    - 1121
+    code: 4
+  - name: BMS Error3
+    rule: 1
+    registers:
+    - 1122
+    code: 4
+  - name: BMS WarnInfo2
+    rule: 1
+    registers:
+    - 1123
+    code: 4
+  - name: AC Charge Energy Today
+    rule: 1
+    registers:
+    - 1124
+    code: 4
+  - name: ACCharge Energy Today L
+    rule: 1
+    registers:
+    - 1125
+    code: 4
+  - name: AC Charge Energy Total
+    rule: 1
+    registers:
+    - 1126
+    code: 4
+  - name: ACCharge Energy Total L
+    rule: 1
+    registers:
+    - 1127
+    code: 4
+  - name: AC Charge Power
+    rule: 3
+    registers:
+    - 1129
+    - 1128
+    code: 4
+  - name: 70Percent INV Power adjust
+    rule: 1
+    registers:
+    - 1130
+    code: 4
+  - name: Extra AC Power to grid
+    rule: 3
+    registers:
+    - 1132
+    - 1131
+    code: 4
+  - name: Eextra today
+    rule: 3
+    registers:
+    - 1134
+    - 1133
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eextra total
+    rule: 3
+    registers:
+    - 1136
+    - 1135
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Esystem today
+    rule: 3
+    registers:
+    - 1138
+    - 1137
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Esystem total
+    rule: 3
+    registers:
+    - 1140
+    - 1139
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eself today
+    rule: 3
+    registers:
+    - 1142
+    - 1141
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eself total
+    rule: 3
+    registers:
+    - 1144
+    - 1143
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PSystem
+    rule: 3
+    registers:
+    - 1146
+    - 1145
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PSelf
+    rule: 3
+    registers:
+    - 1148
+    - 1147
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: EPVAll Today
+    rule: 3
+    registers:
+    - 1150
+    - 1149
+    code: 4
+  - name: AcDischarge PackSn
+    rule: 1
+    registers:
+    - 1151
+    code: 4
+  - name: Accdischarge power
+    rule: 3
+    registers:
+    - 1153
+    - 1152
+    scale: 0.1
+    uom: kWH
+    code: 4
+  - name: AccCharge PackSn
+    rule: 1
+    registers:
+    - 1154
+    code: 4
+  - name: AccCharge power
+    rule: 3
+    registers:
+    - 1156
+    - 1155
+    scale: 0.1
+    uom: kWH
+    code: 4
+  - name: FirstBattFaultSn
+    rule: 1
+    registers:
+    - 1157
+    code: 4
+  - name: Second BattFaultSn
+    rule: 1
+    registers:
+    - 1158
+    code: 4
+  - name: Third BattFaultSn
+    rule: 1
+    registers:
+    - 1159
+    code: 4
+  - name: Fourth BattFaultSn
+    rule: 1
+    registers:
+    - 1160
+    code: 4
+  - name: Battery history fault code 1
+    rule: 1
+    registers:
+    - 1161
+    code: 4
+  - name: Battery history fault code 2
+    rule: 1
+    registers:
+    - 1162
+    code: 4
+  - name: Battery history fault code 3
+    rule: 1
+    registers:
+    - 1163
+    code: 4
+  - name: Battery history fault code 4
+    rule: 1
+    registers:
+    - 1164
+    code: 4
+  - name: Battery history fault code 5
+    rule: 1
+    registers:
+    - 1165
+    code: 4
+  - name: Battery history fault code 6
+    rule: 1
+    registers:
+    - 1166
+    code: 4
+  - name: Battery history fault code 7
+    rule: 1
+    registers:
+    - 1167
+    code: 4
+  - name: Battery history fault code 8
+    rule: 1
+    registers:
+    - 1168
+    code: 4
+  - name: Number of battery codes
+    rule: 1
+    registers:
+    - 1169
+    code: 4
+  - name: NewEPowerCalc Flag
+    rule: 1
+    registers:
+    - 1199
+    code: 4
+  - name: MaxCellVolt
+    rule: 1
+    registers:
+    - 1200
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: MinCellVolt
+    rule: 1
+    registers:
+    - 1201
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: ModuleNum
+    rule: 1
+    registers:
+    - 1202
+    uom: /
+    code: 4
+  - name: TotalCellNum
+    rule: 1
+    registers:
+    - 1203
+    uom: /
+    code: 4
+  - name: MaxVoltCellNo
+    rule: 1
+    registers:
+    - 1204
+    uom: /
+    code: 4
+  - name: MinVoltCellNo
+    rule: 1
+    registers:
+    - 1205
+    uom: /
+    code: 4
+  - name: MaxTemprCell 10T
+    rule: 1
+    registers:
+    - 1206
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: MinTemprCell 10T
+    rule: 1
+    registers:
+    - 1207
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: MaxTemprCellNo
+    rule: 1
+    registers:
+    - 1208
+    uom: /
+    code: 4
+  - name: MinTemprCellNo
+    rule: 1
+    registers:
+    - 1209
+    uom: /
+    code: 4
+  - name: ProtectPackID
+    rule: 1
+    registers:
+    - 1210
+    uom: /
+    code: 4
+  - name: MaxSOC
+    rule: 1
+    registers:
+    - 1211
+    uom: '%'
+    code: 4
+  - name: MinSOC
+    rule: 1
+    registers:
+    - 1212
+    uom: '%'
+    code: 4
+  - name: BatProtect1Add
+    rule: 1
+    registers:
+    - 1213
+    uom: /
+    code: 4
+  - name: BatProtect2Add
+    rule: 1
+    registers:
+    - 1214
+    uom: /
+    code: 4
+  - name: BatWarn1Add
+    rule: 1
+    registers:
+    - 1215
+    uom: /
+    code: 4
+  - name: BMS HighestSoftVersion
+    rule: 1
+    registers:
+    - 1216
+    uom: /
+    code: 4
+  - name: BMS HardwareVersion
+    rule: 1
+    registers:
+    - 1217
+    uom: /
+    code: 4
+  - name: BMS RequestType
+    rule: 1
+    registers:
+    - 1218
+    uom: /
+    code: 4
+  - name: BKeyAgingTestOkFlag
+    rule: 1
+    registers:
+    - 1248
+    code: 4
+  - name: Inverter Status
+    rule: 1
+    registers:
+    - 2000
+    code: 4
+  - name: Output Watts
+    rule: 3
+    registers:
+    - 2036
+    - 2035
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Grid Hz
+    rule: 1
+    registers:
+    - 2037
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Grid Voltage Phase 1
+    rule: 1
+    registers:
+    - 2038
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 1
+    rule: 1
+    registers:
+    - 2039
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 1
+    rule: 3
+    registers:
+    - 2041
+    - 2040
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Eac today
+    rule: 3
+    registers:
+    - 2054
+    - 2053
+    scale: 0.1
+    uom: kWH
+    code: 4
+  - name: Eac total
+    rule: 3
+    registers:
+    - 2056
+    - 2055
+    scale: 0.1
+    uom: kWH
+    code: 4
+  - name: Time total
+    rule: 3
+    registers:
+    - 2058
+    - 2057
+    scale: 0.5
+    uom: s
+    code: 4
+  - name: Temp1
+    rule: 1
+    registers:
+    - 2093
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Temp2
+    rule: 1
+    registers:
+    - 2094
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Temp3
+    rule: 1
+    registers:
+    - 2095
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Temp4
+    rule: 1
+    registers:
+    - 2096
+    code: 4
+  - name: UwBatVolt DSP
+    rule: 1
+    registers:
+    - 2097
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: P Bus Voltage
+    rule: 1
+    registers:
+    - 2098
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: N Bus Voltage
+    rule: 1
+    registers:
+    - 2099
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: RemoteCtrlEn
+    rule: 1
+    registers:
+    - 2100
+    uom: /
+    code: 4
+  - name: RemoteCtrlPower
+    rule: 1
+    registers:
+    - 2101
+    uom: /
+    code: 4
+  - name: Extra AC Power to grid
+    rule: 3
+    registers:
+    - 2103
+    - 2102
+    code: 4
+  - name: Eextra today
+    rule: 3
+    registers:
+    - 2105
+    - 2104
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eextra total
+    rule: 3
+    registers:
+    - 2107
+    - 2106
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Esystem today
+    rule: 3
+    registers:
+    - 2109
+    - 2108
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Esystem total
+    rule: 3
+    registers:
+    - 2111
+    - 2110
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EACharge Today
+    rule: 3
+    registers:
+    - 2113
+    - 2112
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: EACharge Total
+    rule: 3
+    registers:
+    - 2115
+    - 2114
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: AC charge Power
+    rule: 3
+    registers:
+    - 2117
+    - 2116
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Priority
+    rule: 1
+    registers:
+    - 2118
+    code: 4
+  - name: Battery Type
+    rule: 1
+    registers:
+    - 2119
+    code: 4
+  - name: AutoProofreadCMD
+    rule: 1
+    registers:
+    - 2120
+    code: 4
+  - name: Inverter Status
+    rule: 1
+    registers:
+    - 3000
+    code: 4
+  - name: PV Watts
+    rule: 3
+    registers:
+    - 3002
+    - 3001
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV1 Voltage
+    rule: 1
+    registers:
+    - 3003
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Ipv1
+    rule: 1
+    registers:
+    - 3004
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV1 Watts
+    rule: 3
+    registers:
+    - 3006
+    - 3005
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV2 Voltage
+    rule: 1
+    registers:
+    - 3007
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Ipv2
+    rule: 1
+    registers:
+    - 3008
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV2 Watts
+    rule: 3
+    registers:
+    - 3010
+    - 3009
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV3 Voltage
+    rule: 1
+    registers:
+    - 3011
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Ipv3
+    rule: 1
+    registers:
+    - 3012
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: PV3 Watts
+    rule: 3
+    registers:
+    - 3014
+    - 3013
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV4 Voltage
+    rule: 1
+    registers:
+    - 3015
+    code: 4
+  - name: Ipv4
+    rule: 1
+    registers:
+    - 3016
+    code: 4
+  - name: PV4 Watts
+    rule: 3
+    registers:
+    - 3018
+    - 3017
+    code: 4
+  - name: Psys
+    rule: 3
+    registers:
+    - 3020
+    - 3019
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Qac
+    rule: 3
+    registers:
+    - 3022
+    - 3021
+    scale: 0.1
+    uom: Var
+    code: 4
+  - name: Output Watts
+    rule: 3
+    registers:
+    - 3024
+    - 3023
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Grid Hz
+    rule: 1
+    registers:
+    - 3025
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Grid Voltage Phase 1
+    rule: 1
+    registers:
+    - 3026
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 1
+    rule: 1
+    registers:
+    - 3027
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 1
+    rule: 3
+    registers:
+    - 3029
+    - 3028
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Grid Voltage Phase 2
+    rule: 1
+    registers:
+    - 3030
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 2
+    rule: 1
+    registers:
+    - 3031
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 2
+    rule: 3
+    registers:
+    - 3033
+    - 3032
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Grid Voltage Phase 3
+    rule: 1
+    registers:
+    - 3034
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Current Phase 3
+    rule: 1
+    registers:
+    - 3035
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Grid VA Phase 3
+    rule: 3
+    registers:
+    - 3037
+    - 3036
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Vac RS
+    rule: 1
+    registers:
+    - 3038
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Vac ST
+    rule: 1
+    registers:
+    - 3039
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Vac TR
+    rule: 1
+    registers:
+    - 3040
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Ptouser total
+    rule: 3
+    registers:
+    - 3042
+    - 3041
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Ptogrid total
+    rule: 3
+    registers:
+    - 3044
+    - 3043
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Ptoload total
+    rule: 3
+    registers:
+    - 3046
+    - 3045
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Time total
+    rule: 3
+    registers:
+    - 3048
+    - 3047
+    scale: 0.5
+    uom: s
+    code: 4
+  - name: Eac today
+    rule: 3
+    registers:
+    - 3050
+    - 3049
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eac total
+    rule: 3
+    registers:
+    - 3052
+    - 3051
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV KWH Total
+    rule: 3
+    registers:
+    - 3054
+    - 3053
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV1 KWH Today
+    rule: 3
+    registers:
+    - 3056
+    - 3055
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV1 KWH Total
+    rule: 3
+    registers:
+    - 3058
+    - 3057
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV2 KWH Today
+    rule: 3
+    registers:
+    - 3060
+    - 3059
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV2 KWH Total
+    rule: 3
+    registers:
+    - 3062
+    - 3061
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV3 KWH Today
+    rule: 3
+    registers:
+    - 3064
+    - 3063
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV3 KWH Total
+    rule: 3
+    registers:
+    - 3066
+    - 3065
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etouser today
+    rule: 3
+    registers:
+    - 3068
+    - 3067
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etouser total
+    rule: 3
+    registers:
+    - 3070
+    - 3069
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid today
+    rule: 3
+    registers:
+    - 3072
+    - 3071
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Etogrid total
+    rule: 3
+    registers:
+    - 3074
+    - 3073
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eload today
+    rule: 3
+    registers:
+    - 3076
+    - 3075
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eload total
+    rule: 3
+    registers:
+    - 3078
+    - 3077
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV4 KWH Today
+    rule: 3
+    registers:
+    - 3080
+    - 3079
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: PV4 KWH Total
+    rule: 3
+    registers:
+    - 3082
+    - 3081
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Epv today
+    rule: 3
+    registers:
+    - 3084
+    - 3083
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: DeratingMode
+    rule: 1
+    registers:
+    - 3086
+    code: 4
+  - name: ISO
+    rule: 1
+    registers:
+    - 3087
+    uom: K?
+    code: 4
+  - name: DCI R
+    rule: 1
+    registers:
+    - 3088
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: DCI S
+    rule: 1
+    registers:
+    - 3089
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: DCI T
+    rule: 1
+    registers:
+    - 3090
+    scale: 0.0001
+    uom: A
+    code: 4
+  - name: GFCI
+    rule: 1
+    registers:
+    - 3091
+    scale: 0.001
+    uom: A
+    code: 4
+  - name: Bus Voltage
+    rule: 1
+    registers:
+    - 3092
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Temp1
+    rule: 1
+    registers:
+    - 3093
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: Temp2
+    rule: 1
+    registers:
+    - 3094
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: Temp3
+    rule: 1
+    registers:
+    - 3095
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: Temp4
+    rule: 1
+    registers:
+    - 3096
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: Temp5
+    rule: 1
+    registers:
+    - 3097
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: P Bus Voltage
+    rule: 1
+    registers:
+    - 3098
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: N Bus Voltage
+    rule: 1
+    registers:
+    - 3099
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Inverter Power Factor
+    rule: 1
+    registers:
+    - 3100
+    code: 4
+  - name: RealOPPercent
+    rule: 1
+    registers:
+    - 3101
+    uom: '%'
+    code: 4
+  - name: OPFullwatt
+    rule: 3
+    registers:
+    - 3103
+    - 3102
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: StandbyFlag
+    rule: 1
+    registers:
+    - 3104
+    uom: bitfield
+    code: 4
+  - name: Fault Maincode
+    rule: 1
+    registers:
+    - 3105
+    code: 4
+  - name: Warn Maincode
+    rule: 1
+    registers:
+    - 3106
+    code: 4
+  - name: Fault Subcode
+    rule: 1
+    registers:
+    - 3107
+    uom: bitfield
+    code: 4
+  - name: Warn Subcode
+    rule: 1
+    registers:
+    - 3108
+    uom: bitfield
+    code: 4
+  - name: UwPresentFFTValue CHANNEL A
+    rule: 1
+    registers:
+    - 3111
+    uom: bitfield
+    code: 4
+  - name: BAfciStatus
+    rule: 1
+    registers:
+    - 3112
+    code: 4
+  - name: UwStrength CHANNEL A
+    rule: 1
+    registers:
+    - 3113
+    code: 4
+  - name: UwSelfCheckValue CHANNEL A
+    rule: 1
+    registers:
+    - 3114
+    code: 4
+  - name: Inv start delay time
+    rule: 1
+    registers:
+    - 3115
+    uom: s
+    code: 4
+  - name: BDC OnOffState
+    rule: 1
+    registers:
+    - 3118
+    code: 4
+  - name: DryContactState
+    rule: 1
+    registers:
+    - 3119
+    code: 4
+  - name: Pself
+    rule: 3
+    registers:
+    - 3122
+    - 3121
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Esys today
+    rule: 3
+    registers:
+    - 3124
+    - 3123
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischr today
+    rule: 3
+    registers:
+    - 3126
+    - 3125
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Edischr total
+    rule: 3
+    registers:
+    - 3128
+    - 3127
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echr today
+    rule: 3
+    registers:
+    - 3130
+    - 3129
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Echr total
+    rule: 3
+    registers:
+    - 3132
+    - 3131
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eacchr today
+    rule: 3
+    registers:
+    - 3134
+    - 3133
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eacchr total
+    rule: 3
+    registers:
+    - 3136
+    - 3135
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Esys total
+    rule: 3
+    registers:
+    - 3138
+    - 3137
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eself today
+    rule: 3
+    registers:
+    - 3140
+    - 3139
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eself total
+    rule: 3
+    registers:
+    - 3142
+    - 3141
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Priority
+    rule: 1
+    registers:
+    - 3144
+    code: 4
+  - name: EPS Fac
+    rule: 1
+    registers:
+    - 3145
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: EPS Vac1
+    rule: 1
+    registers:
+    - 3146
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPS Iac1
+    rule: 1
+    registers:
+    - 3147
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: EPS Pac1
+    rule: 3
+    registers:
+    - 3149
+    - 3148
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: EPS Vac2
+    rule: 1
+    registers:
+    - 3150
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPS Iac2
+    rule: 1
+    registers:
+    - 3151
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: EPS Pac2
+    rule: 3
+    registers:
+    - 3153
+    - 3152
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: EPS Vac3
+    rule: 1
+    registers:
+    - 3154
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: EPS Iac3
+    rule: 1
+    registers:
+    - 3155
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: EPS Pac3
+    rule: 3
+    registers:
+    - 3157
+    - 3156
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: EPS Pac
+    rule: 3
+    registers:
+    - 3159
+    - 3158
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Loadpercent
+    rule: 1
+    registers:
+    - 3160
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: PF
+    rule: 1
+    registers:
+    - 3161
+    scale: 0.1
+    code: 4
+  - name: DCV
+    rule: 1
+    registers:
+    - 3162
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: NewBdcFlag
+    rule: 1
+    registers:
+    - 3164
+    code: 4
+  - name: BDCDeratingMode
+    rule: 1
+    registers:
+    - 3165
+    code: 4
+  - name: SysState Mode
+    rule: 1
+    registers:
+    - 3166
+    code: 4
+  - name: FaultCode
+    rule: 1
+    registers:
+    - 3167
+    code: 4
+  - name: WarnCode
+    rule: 1
+    registers:
+    - 3168
+    code: 4
+  - name: Vbat
+    rule: 1
+    registers:
+    - 3169
+    code: 4
+  - name: Ibat
+    rule: 1
+    registers:
+    - 3170
+    code: 4
+  - name: SOC
+    rule: 1
+    registers:
+    - 3171
+    code: 4
+  - name: Vbus1
+    rule: 1
+    registers:
+    - 3172
+    code: 4
+  - name: Vbus2
+    rule: 1
+    registers:
+    - 3173
+    code: 4
+  - name: Ibb
+    rule: 1
+    registers:
+    - 3174
+    code: 4
+  - name: Illc
+    rule: 1
+    registers:
+    - 3175
+    code: 4
+  - name: TempA
+    rule: 1
+    registers:
+    - 3176
+    code: 4
+  - name: TempB
+    rule: 1
+    registers:
+    - 3177
+    code: 4
+  - name: Pdischr
+    rule: 3
+    registers:
+    - 3179
+    - 3178
+    code: 4
+  - name: Pchr
+    rule: 3
+    registers:
+    - 3181
+    - 3180
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Edischr total
+    rule: 3
+    registers:
+    - 3183
+    - 3182
+    code: 4
+  - name: Echr total
+    rule: 3
+    registers:
+    - 3185
+    - 3184
+    code: 4
+  - name: BDC1 Flag
+    rule: 1
+    registers:
+    - 3187
+    code: 4
+  - name: Vbus2
+    rule: 1
+    registers:
+    - 3188
+    code: 4
+  - name: BmsMaxVoltCellNo
+    rule: 1
+    registers:
+    - 3189
+    code: 4
+  - name: BmsMinVoltCellNo
+    rule: 1
+    registers:
+    - 3190
+    code: 4
+  - name: BmsBatteryAvgTemp
+    rule: 1
+    registers:
+    - 3191
+    code: 4
+  - name: BmsMaxCellTemp
+    rule: 1
+    registers:
+    - 3192
+    scale: 0.1
+    uom: ?C
+    code: 4
+  - name: BmsBatteryAvgTemp
+    rule: 1
+    registers:
+    - 3193
+    scale: 0.1
+    uom: ?C
+    code: 4
+  - name: BmsMaxCellTemp
+    rule: 1
+    registers:
+    - 3194
+    code: 4
+  - name: BmsBatteryAvgTemp
+    rule: 1
+    registers:
+    - 3195
+    code: 4
+  - name: BmsMaxSOC
+    rule: 1
+    registers:
+    - 3196
+    uom: '%'
+    code: 4
+  - name: BmsMinSOC
+    rule: 1
+    registers:
+    - 3197
+    uom: '%'
+    code: 4
+  - name: ParallelBatteryNum
+    rule: 1
+    registers:
+    - 3198
+    code: 4
+  - name: BmsDerateReason
+    rule: 1
+    registers:
+    - 3199
+    code: 4
+  - name: BmsGaugeFCC Ah
+    rule: 1
+    registers:
+    - 3200
+    code: 4
+  - name: BmsGaugeRM Ah
+    rule: 1
+    registers:
+    - 3201
+    code: 4
+  - name: BmsError
+    rule: 1
+    registers:
+    - 3202
+    code: 4
+  - name: BmsWarn
+    rule: 1
+    registers:
+    - 3203
+    code: 4
+  - name: BmsFault
+    rule: 1
+    registers:
+    - 3204
+    code: 4
+  - name: BmsFault2
+    rule: 1
+    registers:
+    - 3205
+    code: 4
+  - name: BatIsoStatus
+    rule: 1
+    registers:
+    - 3210
+    code: 4
+  - name: BattNeedCharge RequestFlag
+    rule: 1
+    registers:
+    - 3211
+    code: 4
+  - name: BMS Status
+    rule: 1
+    registers:
+    - 3212
+    code: 4
+  - name: BmsError2
+    rule: 1
+    registers:
+    - 3213
+    code: 4
+  - name: BmsWarn2
+    rule: 1
+    registers:
+    - 3214
+    code: 4
+  - name: BMS SOC
+    rule: 1
+    registers:
+    - 3215
+    uom: '%'
+    code: 4
+  - name: BMS BatteryVolt
+    rule: 1
+    registers:
+    - 3216
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: BMS BatteryCurr
+    rule: 1
+    registers:
+    - 3217
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: BMS BatteryTemp
+    rule: 1
+    registers:
+    - 3218
+    scale: 0.1
+    uom: '?'
+    code: 4
+  - name: BMS MaxCurr
+    rule: 1
+    registers:
+    - 3219
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: BMS MaxDischrCurr
+    rule: 1
+    registers:
+    - 3220
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: BMS CycleCnt
+    rule: 1
+    registers:
+    - 3221
+    code: 4
+  - name: BMS SOH
+    rule: 1
+    registers:
+    - 3222
+    code: 4
+  - name: BMS ChargeVoltLimit
+    rule: 1
+    registers:
+    - 3223
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: BMS DischargeVoltLimit
+    rule: 1
+    registers:
+    - 3224
+    code: 4
+  - name: Bms Warn3
+    rule: 1
+    registers:
+    - 3225
+    code: 4
+  - name: Bms Error3
+    rule: 1
+    registers:
+    - 3226
+    code: 4
+  - name: BMSSingleVoltMax
+    rule: 1
+    registers:
+    - 3230
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: BMSSingleVoltMin
+    rule: 1
+    registers:
+    - 3231
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: BatLoadVolt
+    rule: 1
+    registers:
+    - 3232
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Debug data1
+    rule: 1
+    registers:
+    - 3234
+    code: 4
+  - name: Debug data2
+    rule: 1
+    registers:
+    - 3235
+    code: 4
+  - name: Debug data3
+    rule: 1
+    registers:
+    - 3236
+    code: 4
+  - name: Debug data4
+    rule: 1
+    registers:
+    - 3237
+    code: 4
+  - name: Debug data5
+    rule: 1
+    registers:
+    - 3238
+    code: 4
+  - name: Debug data6
+    rule: 1
+    registers:
+    - 3239
+    code: 4
+  - name: Debug data7
+    rule: 1
+    registers:
+    - 3240
+    code: 4
+  - name: Debug data8
+    rule: 1
+    registers:
+    - 3241
+    code: 4
+  - name: Debug data9
+    rule: 1
+    registers:
+    - 3242
+    code: 4
+  - name: Debug data10
+    rule: 1
+    registers:
+    - 3243
+    code: 4
+  - name: Debug data10
+    rule: 1
+    registers:
+    - 3244
+    code: 4
+  - name: Debug data12
+    rule: 1
+    registers:
+    - 3245
+    code: 4
+  - name: Debug data13
+    rule: 1
+    registers:
+    - 3246
+    code: 4
+  - name: Debug data14
+    rule: 1
+    registers:
+    - 3247
+    code: 4
+  - name: Debug data15
+    rule: 1
+    registers:
+    - 3248
+    code: 4
+  - name: Debug data16
+    rule: 1
+    registers:
+    - 3249
+    code: 4
+  - name: Pex1H
+    rule: 1
+    registers:
+    - 3250
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pex1L
+    rule: 1
+    registers:
+    - 3251
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pex2H
+    rule: 1
+    registers:
+    - 3252
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Pex2L
+    rule: 1
+    registers:
+    - 3253
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Eex1TodayH
+    rule: 1
+    registers:
+    - 3254
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex1TodayL
+    rule: 1
+    registers:
+    - 3255
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex2TodayH
+    rule: 1
+    registers:
+    - 3256
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex2TodayL
+    rule: 1
+    registers:
+    - 3257
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex1TotalH
+    rule: 1
+    registers:
+    - 3258
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex1TotalL
+    rule: 1
+    registers:
+    - 3259
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex2TotalH
+    rule: 1
+    registers:
+    - 3260
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: Eex2TotalL
+    rule: 1
+    registers:
+    - 3261
+    scale: 0.1
+    uom: kWh
+    code: 4
+  - name: UwBatNo
+    rule: 1
+    registers:
+    - 3262
+    code: 4
+  - name: BatSerialNum1
+    rule: 1
+    registers:
+    - 3263
+    code: 4
+  - name: BatSerialNum2
+    rule: 1
+    registers:
+    - 3264
+    code: 4
+  - name: BatSerialNum3
+    rule: 1
+    registers:
+    - 3265
+    code: 4
+  - name: BatSerialNum4
+    rule: 1
+    registers:
+    - 3266
+    code: 4
+  - name: BatSerialNum5
+    rule: 1
+    registers:
+    - 3267
+    code: 4
+  - name: BatSerialNum6
+    rule: 1
+    registers:
+    - 3268
+    code: 4
+  - name: BatSerialNum7
+    rule: 1
+    registers:
+    - 3269
+    code: 4
+  - name: BatSerialNum8
+    rule: 1
+    registers:
+    - 3270
+    code: 4
+  - name: BClrTodayDataFlag
+    rule: 1
+    registers:
+    - 3280
+    code: 4
+  - name: OnOff
+    rule: 1
+    registers:
+    - 0
+  - name: SaftyFuncEn
+    rule: 1
+    registers:
+    - 1
+  - name: PF CMDmemoryState
+    rule: 1
+    registers:
+    - 2
+  - name: Active P Rate
+    rule: 1
+    registers:
+    - 3
+    uom: '%'
+  - name: Reactive P Rate
+    rule: 1
+    registers:
+    - 4
+    uom: '%'
+  - name: Pmax
+    rule: 3
+    registers:
+    - 7
+    - 6
+    scale: 0.1
+    uom: VA
+  - name: Vnormal
+    rule: 1
+    registers:
+    - 8
+    scale: 0.1
+    uom: V
+  - name: Fw version
+    rule: 1
+    registers:
+    - 9
+  - name: Fw version M
+    rule: 1
+    registers:
+    - 10
+  - name: Fw version L
+    rule: 1
+    registers:
+    - 11
+  - name: Fw version2
+    rule: 1
+    registers:
+    - 12
+  - name: Fw version2 M
+    rule: 1
+    registers:
+    - 13
+  - name: Fw version2 L
+    rule: 1
+    registers:
+    - 14
+  - name: CountrySele cted
+    rule: 1
+    registers:
+    - 16
+  - name: Vpv start
+    rule: 1
+    registers:
+    - 17
+    scale: 0.1
+    uom: V
+  - name: Time start
+    rule: 1
+    registers:
+    - 18
+    uom: s
+  - name: RestartDelay Time
+    rule: 1
+    registers:
+    - 19
+    uom: s
+  - name: WPowerStart Slope
+    rule: 1
+    registers:
+    - 20
+    scale: 0.1
+    uom: '%'
+  - name: WPowerRest artSlopeEE
+    rule: 1
+    registers:
+    - 21
+    scale: 0.1
+    uom: '%'
+  - name: Serial NO 1
+    rule: 1
+    registers:
+    - 23
+  - name: Serial NO 2
+    rule: 1
+    registers:
+    - 24
+  - name: Serial NO 3
+    rule: 1
+    registers:
+    - 25
+  - name: Serial NO 4
+    rule: 1
+    registers:
+    - 26
+  - name: Serial NO 5
+    rule: 1
+    registers:
+    - 27
+  - name: Module
+    rule: 3
+    registers:
+    - 29
+    - 28
+  - name: Com Address
+    rule: 1
+    registers:
+    - 30
+  - name: FlashStart
+    rule: 1
+    registers:
+    - 31
+  - name: Reset User Info
+    rule: 1
+    registers:
+    - 32
+  - name: Reset to factory
+    rule: 1
+    registers:
+    - 33
+  - name: Manufacturer Info 8
+    rule: 1
+    registers:
+    - 34
+  - name: Manufacturer Info 7
+    rule: 1
+    registers:
+    - 35
+  - name: Manufacturer Info 6
+    rule: 1
+    registers:
+    - 36
+  - name: Manufacturer Info 5
+    rule: 1
+    registers:
+    - 37
+  - name: Manufacturer Info 4
+    rule: 1
+    registers:
+    - 38
+  - name: Manufacturer Info3
+    rule: 1
+    registers:
+    - 39
+  - name: Manufacturer Info 2
+    rule: 1
+    registers:
+    - 40
+  - name: Manufacturer Info 1
+    rule: 1
+    registers:
+    - 41
+  - name: BfailsafeEn
+    rule: 1
+    registers:
+    - 42
+  - name: DTC
+    rule: 1
+    registers:
+    - 43
+  - name: TP
+    rule: 1
+    registers:
+    - 44
+  - name: Sys Year
+    rule: 1
+    registers:
+    - 45
+  - name: Sys Month
+    rule: 1
+    registers:
+    - 46
+  - name: Sys Day
+    rule: 1
+    registers:
+    - 47
+  - name: Sys Hour
+    rule: 1
+    registers:
+    - 48
+  - name: Sys Min
+    rule: 1
+    registers:
+    - 49
+  - name: Sys Sec
+    rule: 1
+    registers:
+    - 50
+  - name: Vac low
+    rule: 1
+    registers:
+    - 52
+    scale: 0.1
+    uom: V
+  - name: Vac high
+    rule: 1
+    registers:
+    - 53
+    scale: 0.1
+    uom: V
+  - name: Fac low
+    rule: 1
+    registers:
+    - 54
+    scale: 0.01
+    uom: Hz
+  - name: Fac high
+    rule: 1
+    registers:
+    - 55
+    scale: 0.01
+    uom: Hz
+  - name: Vac low 2
+    rule: 1
+    registers:
+    - 56
+    scale: 0.1
+    uom: V
+  - name: Vac high 2
+    rule: 1
+    registers:
+    - 57
+    scale: 0.1
+    uom: V
+  - name: Fac low 2
+    rule: 1
+    registers:
+    - 58
+    scale: 0.01
+    uom: Hz
+  - name: Fac high 2
+    rule: 1
+    registers:
+    - 59
+    scale: 0.01
+    uom: Hz
+  - name: Vac low 3
+    rule: 1
+    registers:
+    - 60
+    scale: 0.1
+    uom: V
+  - name: Vac high 3
+    rule: 1
+    registers:
+    - 61
+    scale: 0.1
+    uom: V
+  - name: Fac low 3
+    rule: 1
+    registers:
+    - 62
+    scale: 0.01
+    uom: Hz
+  - name: Fac high 3
+    rule: 1
+    registers:
+    - 63
+    scale: 0.01
+    uom: Hz
+  - name: Vac low C
+    rule: 1
+    registers:
+    - 64
+    scale: 0.1
+    uom: V
+  - name: Vac high C
+    rule: 1
+    registers:
+    - 65
+    scale: 0.1
+    uom: V
+  - name: Fac low C
+    rule: 1
+    registers:
+    - 66
+    scale: 0.01
+    uom: Hz
+  - name: Fac high C
+    rule: 1
+    registers:
+    - 67
+    scale: 0.01
+    uom: Hz
+  - name: Vac low1 time
+    rule: 1
+    registers:
+    - 68
+    uom: Cycle
+  - name: Vac high1 time
+    rule: 1
+    registers:
+    - 69
+    uom: Cycle
+  - name: Vac low2 time
+    rule: 1
+    registers:
+    - 70
+    uom: Cycle
+  - name: Vac high2 time
+    rule: 1
+    registers:
+    - 71
+    uom: Cycle
+  - name: Fac low1 time
+    rule: 1
+    registers:
+    - 72
+    uom: Cycle
+  - name: Fac high1 time
+    rule: 1
+    registers:
+    - 73
+    uom: Cycle
+  - name: Fac low2 time
+    rule: 1
+    registers:
+    - 74
+    uom: Cycle
+  - name: Fac high2 time
+    rule: 1
+    registers:
+    - 75
+    uom: Cycle
+  - name: Vac low3 time
+    rule: 1
+    registers:
+    - 76
+    uom: Cycle
+  - name: Vac high3 time
+    rule: 1
+    registers:
+    - 77
+    uom: Cycle
+  - name: Fac low3 time
+    rule: 1
+    registers:
+    - 78
+    uom: Cycle
+  - name: Fac high3 time
+    rule: 1
+    registers:
+    - 79
+    uom: Cycle
+  - name: U10min
+    rule: 1
+    registers:
+    - 80
+    scale: 0.1
+    uom: V
+  - name: PV Voltage High Fault
+    rule: 1
+    registers:
+    - 81
+    scale: 0.1
+    uom: V
+  - name: FW Build No 5
+    rule: 1
+    registers:
+    - 82
+  - name: FW Build No 4
+    rule: 1
+    registers:
+    - 83
+  - name: FW Build No 3
+    rule: 1
+    registers:
+    - 84
+  - name: FW Build No 2
+    rule: 1
+    registers:
+    - 85
+  - name: FW Build No 1
+    rule: 1
+    registers:
+    - 86
+  - name: FW Build No 0
+    rule: 1
+    registers:
+    - 87
+  - name: ModbusVers ion
+    rule: 1
+    registers:
+    - 88
+    uom: Int(16 bits)
+  - name: PFModel
+    rule: 1
+    registers:
+    - 89
+  - name: GPRS IP Flag
+    rule: 1
+    registers:
+    - 90
+  - name: FreqDerateS tart
+    rule: 1
+    registers:
+    - 91
+    scale: 0.01
+    uom: H Z
+  - name: V1S
+    rule: 1
+    registers:
+    - 93
+    scale: 0.1
+    uom: V
+  - name: V2S
+    rule: 1
+    registers:
+    - 94
+    scale: 0.1
+    uom: V
+  - name: V1L
+    rule: 1
+    registers:
+    - 95
+    scale: 0.1
+    uom: V
+  - name: V2L
+    rule: 1
+    registers:
+    - 96
+    scale: 0.1
+    uom: V
+  - name: LIGridV
+    rule: 1
+    registers:
+    - 99
+    scale: 0.1
+    uom: V
+  - name: LOGridV
+    rule: 1
+    registers:
+    - 100
+    scale: 0.1
+    uom: V
+  - name: PFAdj1
+    rule: 1
+    registers:
+    - 101
+  - name: PFAdj2
+    rule: 1
+    registers:
+    - 102
+  - name: PFAdj3
+    rule: 1
+    registers:
+    - 103
+  - name: PFAdj4
+    rule: 1
+    registers:
+    - 104
+  - name: PFAdj5
+    rule: 1
+    registers:
+    - 105
+  - name: PFAdj6
+    rule: 1
+    registers:
+    - 106
+  - name: Module 4
+    rule: 1
+    registers:
+    - 118
+  - name: Module 3
+    rule: 1
+    registers:
+    - 119
+  - name: Module 2
+    rule: 1
+    registers:
+    - 120
+  - name: Module 1
+    rule: 1
+    registers:
+    - 121
+  - name: ExportLimit En dis
+    rule: 1
+    registers:
+    - 122
+  - name: ExportLimitP owerRate
+    rule: 1
+    registers:
+    - 123
+    scale: 0.1
+    uom: '%'
+  - name: TrakerModel
+    rule: 1
+    registers:
+    - 124
+  - name: INV Type 1
+    rule: 1
+    registers:
+    - 125
+  - name: INV Type 2
+    rule: 1
+    registers:
+    - 126
+  - name: INV Type 3
+    rule: 1
+    registers:
+    - 127
+  - name: INV Type 4
+    rule: 1
+    registers:
+    - 128
+  - name: INV Type 5
+    rule: 1
+    registers:
+    - 129
+  - name: INV Type 6
+    rule: 1
+    registers:
+    - 130
+  - name: INV Type 7
+    rule: 1
+    registers:
+    - 131
+  - name: INV Type 8
+    rule: 1
+    registers:
+    - 132
+  - name: BLVersion1
+    rule: 1
+    registers:
+    - 133
+  - name: BLVersion2
+    rule: 1
+    registers:
+    - 134
+  - name: BLVersion3
+    rule: 1
+    registers:
+    - 135
+  - name: BLVersion4
+    rule: 1
+    registers:
+    - 136
+  - name: Reactive P ValueH
+    rule: 1
+    registers:
+    - 137
+    scale: 0.1
+    uom: var
+  - name: Reactive P ValueL
+    rule: 1
+    registers:
+    - 138
+    scale: 0.1
+    uom: var
+  - name: ReactiveOut putPriorityE nable
+    rule: 1
+    registers:
+    - 139
+    uom: /1
+  - name: Reactive P Value Ratio
+    rule: 1
+    registers:
+    - 140
+    scale: 0.1
+  - name: SvgFunction Enable
+    rule: 1
+    registers:
+    - 141
+    uom: /1
+  - name: UwUnderFU ploadPoint
+    rule: 1
+    registers:
+    - 142
+    scale: 0.01
+    uom: H Z
+  - name: UwOFDerate RecoverPoin t
+    rule: 1
+    registers:
+    - 143
+    scale: 0.01
+    uom: H Z
+  - name: UwZeroCurre ntStaticlowV olt
+    rule: 1
+    registers:
+    - 146
+    scale: 0.1
+    uom: V
+  - name: UwZeroCurre ntStaticHigh Volt
+    rule: 1
+    registers:
+    - 147
+    scale: 0.1
+    uom: V
+  - name: UwHVoltDerateHighPoint
+    rule: 1
+    registers:
+    - 148
+    scale: 0.1
+    uom: V
+  - name: UwHVoltDer ateLowPoint
+    rule: 1
+    registers:
+    - 149
+    scale: 0.1
+    uom: V
+  - name: UwQVPower StableTime
+    rule: 1
+    registers:
+    - 150
+    scale: 0.1
+    uom: s
+  - name: UwUnderFU ploadStopPo int
+    rule: 1
+    registers:
+    - 151
+    scale: 0.01
+    uom: H Z
+  - name: FUnderFreqP oint
+    rule: 1
+    registers:
+    - 152
+    scale: 0.01
+    uom: Hz
+  - name: FUnderFreqE ndPoint
+    rule: 1
+    registers:
+    - 153
+    scale: 0.01
+    uom: Hz
+  - name: FOverFreqPo int
+    rule: 1
+    registers:
+    - 154
+    scale: 0.01
+    uom: Hz
+  - name: FOverFreqEn dPoint
+    rule: 1
+    registers:
+    - 155
+    scale: 0.01
+    uom: Hz
+  - name: UwLFRTEE
+    rule: 1
+    registers:
+    - 163
+    scale: 0.01
+    uom: Hz
+  - name: UwLFRTTime EE
+    rule: 1
+    registers:
+    - 164
+    scale: 20.0
+    uom: ms
+  - name: UwLFRT2EE
+    rule: 1
+    registers:
+    - 165
+    scale: 0.01
+    uom: Hz
+  - name: UwLFRTTime 2EE
+    rule: 1
+    registers:
+    - 166
+    scale: 20.0
+    uom: ms
+  - name: UwHFRTEE
+    rule: 1
+    registers:
+    - 167
+    scale: 0.01
+    uom: Hz
+  - name: UwHFRTTim eEE
+    rule: 1
+    registers:
+    - 168
+    scale: 20.0
+    uom: ms
+  - name: UwHFRT2EE
+    rule: 1
+    registers:
+    - 169
+    scale: 0.01
+    uom: Hz
+  - name: UwHFRTTim e2EE
+    rule: 1
+    registers:
+    - 170
+    scale: 20.0
+    uom: ms
+  - name: UwHVRTEE
+    rule: 1
+    registers:
+    - 171
+    scale: 0.001
+    uom: Un
+  - name: UwHVRTTim eEE
+    rule: 1
+    registers:
+    - 172
+    scale: 20.0
+    uom: ms
+  - name: UwHVRT2EE
+    rule: 1
+    registers:
+    - 173
+    scale: 0.001
+    uom: Un
+  - name: UwHVRTTim e2EE
+    rule: 1
+    registers:
+    - 174
+    scale: 0.001
+    uom: Un
+  - name: UwUnderFU ploadDelayTi me
+    rule: 1
+    registers:
+    - 175
+    scale: 50.0
+    uom: ms
+  - name: UwUnderFU ploadRateEE
+    rule: 1
+    registers:
+    - 176
+  - name: UwGridResta rt H Freq
+    rule: 1
+    registers:
+    - 177
+    scale: 0.01
+    uom: Hz
+  - name: OverFDeratR esponseTim e
+    rule: 1
+    registers:
+    - 178
+  - name: UnderFUplo adResponse Time
+    rule: 1
+    registers:
+    - 179
+  - name: MeterLink
+    rule: 1
+    registers:
+    - 180
+  - name: OPT ConfigOK Flag
+    rule: 1
+    registers:
+    - 182
+  - name: PvStrScan
+    rule: 1
+    registers:
+    - 183
+  - name: BDCLinkNum
+    rule: 1
+    registers:
+    - 184
+  - name: PackNum
+    rule: 1
+    registers:
+    - 185
+  - name: VPP function enable status
+    rule: 1
+    registers:
+    - 187
+  - name: DataLog Connect Server status
+    rule: 1
+    registers:
+    - 188
+  - name: PID Working Model
+    rule: 1
+    registers:
+    - 201
+  - name: PID On Off Ctrl
+    rule: 1
+    registers:
+    - 202
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 209
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 210
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 211
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 212
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 213
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 214
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 215
+  - name: New Serial
+    rule: 1
+    registers:
+    - 216
+  - name: New Serial
+    rule: 1
+    registers:
+    - 217
+  - name: New Serial
+    rule: 1
+    registers:
+    - 218
+  - name: New Serial
+    rule: 1
+    registers:
+    - 219
+  - name: New Serial
+    rule: 1
+    registers:
+    - 220
+  - name: New Serial
+    rule: 1
+    registers:
+    - 221
+  - name: New Serial
+    rule: 1
+    registers:
+    - 222
+  - name: New Serial
+    rule: 1
+    registers:
+    - 223
+  - name: EnergyAdjust
+    rule: 1
+    registers:
+    - 229
+    scale: 0.1
+    uom: '%'
+  - name: IslandDisable
+    rule: 1
+    registers:
+    - 230
+  - name: FanCheck
+    rule: 1
+    registers:
+    - 231
+  - name: EnableNLine
+    rule: 1
+    registers:
+    - 232
+  - name: WCheckHard ware
+    rule: 1
+    registers:
+    - 233
+  - name: WCheckHard ware2
+    rule: 1
+    registers:
+    - 234
+  - name: UbNToGNDD etect
+    rule: 1
+    registers:
+    - 235
+  - name: UwEnableSp ecSet
+    rule: 1
+    registers:
+    - 237
+    uom: Binary
+  - name: Fast MPPT enable
+    rule: 1
+    registers:
+    - 238
+  - name: Check Step
+    rule: 1
+    registers:
+    - 240
+  - name: INV Lng
+    rule: 1
+    registers:
+    - 241
+  - name: INV Lat
+    rule: 1
+    registers:
+    - 242
+  - name: UwAntiBackf lowFailureRe sponseTime
+    rule: 1
+    registers:
+    - 307
+    uom: s
+  - name: BSuperAntiB ackflowEnab le
+    rule: 1
+    registers:
+    - 314
+  - name: BVrefModel Enable
+    rule: 1
+    registers:
+    - 320
+  - name: UwUserQPM odeQ1Krate
+    rule: 1
+    registers:
+    - 325
+    scale: 0.1
+    uom: '%'
+  - name: UwUserQPM odeQ2Krate
+    rule: 1
+    registers:
+    - 326
+    scale: 0.1
+    uom: '%'
+  - name: UwUserQPM odeQ3Krate
+    rule: 1
+    registers:
+    - 327
+    scale: 0.1
+    uom: '%'
+  - name: BackflowSin gleCtrl
+    rule: 1
+    registers:
+    - 329
+  - name: UwUnderFU ploadZeroPo werPoint
+    rule: 1
+    registers:
+    - 331
+    scale: 0.01
+    uom: H Z
+  - name: FreqDerateZ eroPowerPoi nt
+    rule: 1
+    registers:
+    - 332
+    scale: 0.01
+    uom: H Z
+  - name: UwFreqIncre asingRecove rTime
+    rule: 1
+    registers:
+    - 335
+    scale: 50.0
+    uom: ms
+  - name: UwFreqIncre asingEndLow Point
+    rule: 1
+    registers:
+    - 336
+    scale: 0.01
+    uom: H Z
+  - name: WUserQpChr Q1Krate
+    rule: 1
+    registers:
+    - 341
+    scale: 0.1
+    uom: '%'
+  - name: WUserQpChr Q2Krate
+    rule: 1
+    registers:
+    - 342
+    scale: 0.1
+    uom: '%'
+  - name: WUserQpChr Q3Krate
+    rule: 1
+    registers:
+    - 343
+    scale: 0.1
+    uom: '%'
+  - name: UwFreqDerat ingRecoverL owPoint
+    rule: 1
+    registers:
+    - 344
+    scale: 0.01
+    uom: H Z
+  - name: UwFreqIncre asingRecove rHighPoint
+    rule: 1
+    registers:
+    - 345
+    scale: 0.01
+    uom: H Z
+  - name: UwFreqIncre asingEndLow Point
+    rule: 1
+    registers:
+    - 336
+    scale: 0.01
+    uom: H Z
+  - name: UwUserQpC HrP1Krate
+    rule: 1
+    registers:
+    - 338
+    uom: '-1000'
+  - name: UwUserQpC HrP2Krate
+    rule: 1
+    registers:
+    - 339
+    uom: '-1000'
+  - name: UwUserQpC HrP3Krate
+    rule: 1
+    registers:
+    - 340
+    uom: '-1000'
+  - name: WUserQpChr Q1Krate
+    rule: 1
+    registers:
+    - 341
+    scale: -1000.0
+    uom: -10 00
+  - name: WUserQpChr Q2Krate
+    rule: 1
+    registers:
+    - 342
+    scale: -1000.0
+    uom: -10 00
+  - name: WUserQpChr Q3Krate
+    rule: 1
+    registers:
+    - 343
+    scale: -1000.0
+    uom: -10 00
+  - name: UwFreqDerat ingRecoverL OwPoint
+    rule: 1
+    registers:
+    - 344
+    scale: 0.01
+    uom: Hz
+  - name: UwFreqIncre asingRecove rHighPoint
+    rule: 1
+    registers:
+    - 345
+    scale: 0.01
+    uom: Hz
+  - name: TurnOffUnlo adSpeed
+    rule: 1
+    registers:
+    - 532
+    scale: 0.1
+    uom: '%'
+  - name: LimitDevice
+    rule: 1
+    registers:
+    - 533
+  - name: PowerSetOn DCSourceMo de
+    rule: 1
+    registers:
+    - 534
+  - name: OUFreqGrad e1En
+    rule: 1
+    registers:
+    - 535
+    uom: '-1'
+  - name: Country Set
+    rule: 1
+    registers:
+    - 536
+  - name: InterlockEna ble
+    rule: 1
+    registers:
+    - 538
+  - name: OvTemperDe ratePoint
+    rule: 1
+    registers:
+    - 539
+  - name: SafetySetPas sword
+    rule: 1
+    registers:
+    - 540
+  - name: AFCI Onoff
+    rule: 1
+    registers:
+    - 541
+  - name: AfciSelfChec k
+    rule: 1
+    registers:
+    - 542
+  - name: AfciReset
+    rule: 1
+    registers:
+    - 543
+  - name: AFCIValue1
+    rule: 1
+    registers:
+    - 544
+  - name: AFCIValue2
+    rule: 1
+    registers:
+    - 545
+  - name: AFCIValue3
+    rule: 1
+    registers:
+    - 546
+  - name: OverThresho ldValueMaxC nt
+    rule: 1
+    registers:
+    - 547
+  - name: AFCIScanTyp eEnable
+    rule: 1
+    registers:
+    - 548
+  - name: PowerVoltSt opModeEn
+    rule: 1
+    registers:
+    - 549
+  - name: VoltWattRec overTime
+    rule: 1
+    registers:
+    - 550
+    scale: 20.0
+    uom: ms
+  - name: HvoltDerateStopPower
+    rule: 1
+    registers:
+    - 551
+  - name: QVTimeExpo nent
+    rule: 1
+    registers:
+    - 552
+  - name: Volt Watt Watt1
+    rule: 1
+    registers:
+    - 553
+  - name: Volt Watt Watt2
+    rule: 1
+    registers:
+    - 554
+  - name: Volt Var Var1
+    rule: 1
+    registers:
+    - 600
+  - name: Volt Var Var2
+    rule: 1
+    registers:
+    - 601
+  - name: Volt Var Var3
+    rule: 1
+    registers:
+    - 602
+  - name: Volt Var Var4
+    rule: 1
+    registers:
+    - 603
+  - name: OPModEner gize
+    rule: 1
+    registers:
+    - 605
+  - name: OneKeySetB DCMode
+    rule: 1
+    registers:
+    - 608
+  - name: PowerOutpu tEnable
+    rule: 1
+    registers:
+    - 609
+  - name: DealDebugP araFlag
+    rule: 1
+    registers:
+    - 610
+  - name: ReloadCmd
+    rule: 1
+    registers:
+    - 660
+  - name: Float charge current limit
+    rule: 1
+    registers:
+    - 1000
+    scale: 0.1
+    uom: A
+  - name: PF CMD memory state
+    rule: 1
+    registers:
+    - 1001
+  - name: VbatStartF orDischarg e
+    rule: 1
+    registers:
+    - 1002
+    scale: 0.1
+    uom: V
+  - name: VbatlowWa rnClr
+    rule: 1
+    registers:
+    - 1003
+    scale: 0.1
+    uom: V
+  - name: Vbatstopfo rdischarge
+    rule: 1
+    registers:
+    - 1004
+    scale: 0.01
+    uom: V
+  - name: Vbat stop for charge
+    rule: 1
+    registers:
+    - 1005
+    scale: 0.01
+    uom: V
+  - name: Vbat start for discharge
+    rule: 1
+    registers:
+    - 1006
+    scale: 0.01
+    uom: V
+  - name: Vbat constant charge
+    rule: 1
+    registers:
+    - 1007
+    scale: 0.01
+    uom: V
+  - name: EESysInfo S ysSetEn
+    rule: 1
+    registers:
+    - 1008
+  - name: Battemp lower limit d
+    rule: 1
+    registers:
+    - 1009
+    scale: 0.1
+    uom: '?'
+  - name: Bat temp lower limit c
+    rule: 1
+    registers:
+    - 1011
+    scale: 0.1
+    uom: '?'
+  - name: UwUnderFr eDischarge DelyTime
+    rule: 1
+    registers:
+    - 1013
+    scale: 50.0
+    uom: ms
+  - name: BatMdlSeri alNum
+    rule: 1
+    registers:
+    - 1014
+  - name: BatMdlPara llNum
+    rule: 1
+    registers:
+    - 1015
+  - name: DRMS EN
+    rule: 1
+    registers:
+    - 1016
+    uom: /
+  - name: Bat First Start Time 4
+    rule: 1
+    registers:
+    - 1017
+  - name: Bat First Stop Time 4
+    rule: 1
+    registers:
+    - 1018
+  - name: BatFirst on off Switch 4
+    rule: 1
+    registers:
+    - 1019
+  - name: Bat First Start Time 5
+    rule: 1
+    registers:
+    - 1020
+  - name: Bat First Stop Time 5
+    rule: 1
+    registers:
+    - 1021
+  - name: BatFirst on off Switch 5
+    rule: 1
+    registers:
+    - 1022
+  - name: Bat First Start Time 6
+    rule: 1
+    registers:
+    - 1023
+  - name: Bat First Stop Time 6
+    rule: 1
+    registers:
+    - 1024
+  - name: BatFirst on off Switch 6
+    rule: 1
+    registers:
+    - 1025
+  - name: Grid First Start Time 4
+    rule: 1
+    registers:
+    - 1026
+  - name: Grid First Stop Time 4
+    rule: 1
+    registers:
+    - 1027
+  - name: Grid First Stop Switch 4
+    rule: 1
+    registers:
+    - 1028
+  - name: Grid First Start Time 5
+    rule: 1
+    registers:
+    - 1029
+  - name: Grid First Stop Time 5
+    rule: 1
+    registers:
+    - 1030
+  - name: Grid First Stop Switch 5
+    rule: 1
+    registers:
+    - 1031
+  - name: Grid First Start Time 6
+    rule: 1
+    registers:
+    - 1032
+  - name: Grid First Stop Time 6
+    rule: 1
+    registers:
+    - 1033
+  - name: Grid First Stop Switch 6
+    rule: 1
+    registers:
+    - 1034
+  - name: Bat First Start Time 4
+    rule: 1
+    registers:
+    - 1035
+  - name: BCTMode
+    rule: 1
+    registers:
+    - 1037
+  - name: CTAdjust
+    rule: 1
+    registers:
+    - 1038
+  - name: Priority
+    rule: 1
+    registers:
+    - 1044
+  - name: AgingTestSt ep Cmd
+    rule: 1
+    registers:
+    - 1047
+  - name: BatteryTyp e
+    rule: 1
+    registers:
+    - 1048
+  - name: BuckUpsFunE n
+    rule: 1
+    registers:
+    - 1060
+  - name: BuckUPSVoltSet
+    rule: 1
+    registers:
+    - 1061
+  - name: UPSFreqSet
+    rule: 1
+    registers:
+    - 1062
+  - name: Grid First Start Time 1
+    rule: 1
+    registers:
+    - 1080
+  - name: Grid First Stop Time 1
+    rule: 1
+    registers:
+    - 1081
+  - name: Grid First Stop Switch 1
+    rule: 1
+    registers:
+    - 1082
+  - name: Grid First Start Time 2
+    rule: 1
+    registers:
+    - 1083
+  - name: Grid First Stop Time 2
+    rule: 1
+    registers:
+    - 1084
+  - name: Grid First Stop Switch 2
+    rule: 1
+    registers:
+    - 1085
+  - name: Grid First Start Time 3
+    rule: 1
+    registers:
+    - 1086
+  - name: Grid First Stop Time 3
+    rule: 1
+    registers:
+    - 1087
+  - name: Grid First Stop Switch 3
+    rule: 1
+    registers:
+    - 1088
+  - name: AC charge Switch
+    rule: 1
+    registers:
+    - 1092
+  - name: Bat First Start Time 1
+    rule: 1
+    registers:
+    - 1100
+  - name: Bat First Stop Time 1
+    rule: 1
+    registers:
+    - 1101
+  - name: BatFirst on off Switch 1
+    rule: 1
+    registers:
+    - 1102
+  - name: Bat First Start Time 2
+    rule: 1
+    registers:
+    - 1103
+  - name: Bat First Stop Time 2
+    rule: 1
+    registers:
+    - 1104
+  - name: BatFirston off Switch 2
+    rule: 1
+    registers:
+    - 1105
+  - name: Bat First Start Time 3
+    rule: 1
+    registers:
+    - 1106
+  - name: Bat First Stop Time 3
+    rule: 1
+    registers:
+    - 1107
+  - name: BatFirston off Switch 3
+    rule: 1
+    registers:
+    - 1108
+  - name: Load First Start Time 1
+    rule: 1
+    registers:
+    - 1110
+  - name: Load First Stop Time 1
+    rule: 1
+    registers:
+    - 1111
+  - name: Load First Switch 1
+    rule: 1
+    registers:
+    - 1112
+  - name: Load First Start Time2
+    rule: 1
+    registers:
+    - 1113
+  - name: Load First Stop Time 2
+    rule: 1
+    registers:
+    - 1114
+  - name: Load First Switch 2
+    rule: 1
+    registers:
+    - 1115
+  - name: Load First Start Time 3
+    rule: 1
+    registers:
+    - 1116
+  - name: Load First Stop Time 3
+    rule: 1
+    registers:
+    - 1117
+  - name: Load First Switch 3
+    rule: 1
+    registers:
+    - 1118
+  - name: NewEPowerC alcFlag
+    rule: 1
+    registers:
+    - 1119
+  - name: BackUpEn
+    rule: 1
+    registers:
+    - 1120
+  - name: SGIPEn
+    rule: 1
+    registers:
+    - 1121
+  - name: BatSerialNO 8 B1
+    rule: 1
+    registers:
+    - 1125
+  - name: BatSerialNO 7 B1
+    rule: 1
+    registers:
+    - 1126
+  - name: BatSerialNO 6 B1
+    rule: 1
+    registers:
+    - 1127
+  - name: BatSerialNO 5 B1
+    rule: 1
+    registers:
+    - 1128
+  - name: BatSerialNO 4 B1
+    rule: 1
+    registers:
+    - 1129
+  - name: BatSerialNO 3 B1
+    rule: 1
+    registers:
+    - 1130
+  - name: BatSerialNO 2 B1
+    rule: 1
+    registers:
+    - 1131
+  - name: BatSerialNO 1 B1
+    rule: 1
+    registers:
+    - 1132
+  - name: Com version NameH
+    rule: 1
+    registers:
+    - 1244
+  - name: Com version NameL
+    rule: 1
+    registers:
+    - 1245
+  - name: Com version No
+    rule: 1
+    registers:
+    - 1246
+    uom: digital
+  - name: Com version NameH
+    rule: 1
+    registers:
+    - 1247
+  - name: Com version NameL
+    rule: 1
+    registers:
+    - 1248
+  - name: Com version No
+    rule: 1
+    registers:
+    - 1249
+    uom: digital
+  - name: ExportLimitFa iledPowerRat e
+    rule: 1
+    registers:
+    - 3000
+    scale: 0.1
+    uom: '%'
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3001
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3002
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3003
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3004
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3005
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3006
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3007
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3008
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3009
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3010
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3011
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3012
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3013
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3014
+  - name: New Serial NO
+    rule: 1
+    registers:
+    - 3015
+  - name: DryContactFu ncEn
+    rule: 1
+    registers:
+    - 3016
+  - name: BWorkMode
+    rule: 1
+    registers:
+    - 3018
+    scale: 2.0
+  - name: DryContactOffRate
+    rule: 1
+    registers:
+    - 3019
+    scale: 0.1
+    uom: '%'
+  - name: BoxCtrlInvOrder
+    rule: 1
+    registers:
+    - 3020
+  - name: ExterCommOf fGridEn
+    rule: 1
+    registers:
+    - 3021
+  - name: UwBdcStopW orkOfBusVolt
+    rule: 1
+    registers:
+    - 3022
+  - name: BGridType
+    rule: 1
+    registers:
+    - 3023
+    scale: 2.0
+  - name: Float charge current limit
+    rule: 1
+    registers:
+    - 3024
+    scale: 0.1
+    uom: A
+  - name: VbatWarning
+    rule: 1
+    registers:
+    - 3025
+    scale: 0.1
+    uom: V
+  - name: VbatlowWarn Clr
+    rule: 1
+    registers:
+    - 3026
+    scale: 0.1
+    uom: V
+  - name: Vbatstopfordi scharge
+    rule: 1
+    registers:
+    - 3027
+    scale: 0.1
+    uom: V
+  - name: Vbat stop for charge
+    rule: 1
+    registers:
+    - 3028
+    scale: 0.01
+    uom: V
+  - name: Vbat start for discharge
+    rule: 1
+    registers:
+    - 3029
+    scale: 0.01
+    uom: V
+  - name: Vbat constant charge
+    rule: 1
+    registers:
+    - 3030
+    scale: 0.01
+    uom: V
+  - name: Battemp lower limit d
+    rule: 1
+    registers:
+    - 3031
+    scale: 0.1
+    uom: '?'
+  - name: Bat temp upper limit d
+    rule: 1
+    registers:
+    - 3032
+    scale: 0.1
+    uom: '?'
+  - name: Bat temp lower limit c
+    rule: 1
+    registers:
+    - 3033
+    scale: 0.1
+    uom: '?'
+  - name: Bat temp upper limit c
+    rule: 1
+    registers:
+    - 3034
+    scale: 0.1
+    uom: '?'
+  - name: UwUnderFreD ischargeDelyT ime
+    rule: 1
+    registers:
+    - 3035
+    scale: 50.0
+    uom: ms
+  - name: Time 1 xh Start
+    rule: 1
+    registers:
+    - 3038
+  - name: Time 1 xh End
+    rule: 1
+    registers:
+    - 3039
+  - name: Time 2 xh Start
+    rule: 1
+    registers:
+    - 3040
+  - name: Time 2 xh End
+    rule: 1
+    registers:
+    - 3041
+  - name: Time 3 xh Start
+    rule: 1
+    registers:
+    - 3042
+  - name: Time 3 xh End
+    rule: 1
+    registers:
+    - 3043
+  - name: Time 4 xh Start
+    rule: 1
+    registers:
+    - 3044
+  - name: Time 4 xh End
+    rule: 1
+    registers:
+    - 3045
+  - name: BatFirstPower Rate
+    rule: 1
+    registers:
+    - 3047
+  - name: WBatFirst stop SOC
+    rule: 1
+    registers:
+    - 3048
+  - name: AcChargeEna ble
+    rule: 1
+    registers:
+    - 3049
+  - name: Time 5 xh Start
+    rule: 1
+    registers:
+    - 3050
+  - name: Time 5 xh End
+    rule: 1
+    registers:
+    - 3051
+  - name: Time 6 xh Start
+    rule: 1
+    registers:
+    - 3052
+  - name: Time 6 xh End
+    rule: 1
+    registers:
+    - 3053
+  - name: Time 7 xh Start
+    rule: 1
+    registers:
+    - 3054
+  - name: Time 7 xh End
+    rule: 1
+    registers:
+    - 3055
+  - name: Time 8 xh Start
+    rule: 1
+    registers:
+    - 3056
+  - name: Time 8 xh End
+    rule: 1
+    registers:
+    - 3057
+  - name: Time 9 xh Start
+    rule: 1
+    registers:
+    - 3058
+  - name: Time 9 xh End
+    rule: 1
+    registers:
+    - 3059
+  - name: BatteryType
+    rule: 1
+    registers:
+    - 3070
+  - name: BatMdlSeria ParalNum
+    rule: 1
+    registers:
+    - 3071
+  - name: UpsFunEn
+    rule: 1
+    registers:
+    - 3079
+  - name: UPSVoltSet
+    rule: 1
+    registers:
+    - 3080
+  - name: UPSFreqSet
+    rule: 1
+    registers:
+    - 3081
+  - name: Com Address
+    rule: 1
+    registers:
+    - 3085
+  - name: BaudRate
+    rule: 1
+    registers:
+    - 3086
+  - name: Serial NO 1
+    rule: 1
+    registers:
+    - 3087
+  - name: Serial NO 2
+    rule: 1
+    registers:
+    - 3088
+  - name: Serial NO 3
+    rule: 1
+    registers:
+    - 3089
+  - name: Serial NO 4
+    rule: 1
+    registers:
+    - 3090
+  - name: Serial No 5
+    rule: 1
+    registers:
+    - 3091
+  - name: Serial No 6
+    rule: 1
+    registers:
+    - 3092
+  - name: Serial No 7
+    rule: 1
+    registers:
+    - 3093
+  - name: Serial No 8
+    rule: 1
+    registers:
+    - 3094
+  - name: BdcResetCmd
+    rule: 1
+    registers:
+    - 3095
+  - name: ARKM3 Code
+    rule: 1
+    registers:
+    - 3096
+  - name: DTC
+    rule: 1
+    registers:
+    - 3098
+  - name: FW Code
+    rule: 1
+    registers:
+    - 3099
+  - name: Processor1 FW Vision
+    rule: 1
+    registers:
+    - 3101
+  - name: BusVoltRef
+    rule: 1
+    registers:
+    - 3102
+  - name: ARKM3Ver
+    rule: 1
+    registers:
+    - 3103
+  - name: BMS MCUVer sion
+    rule: 1
+    registers:
+    - 3104
+  - name: BMS FW
+    rule: 1
+    registers:
+    - 3105
+  - name: BMS Info
+    rule: 1
+    registers:
+    - 3106
+  - name: BMSCommTy pe
+    rule: 1
+    registers:
+    - 3107
+  - name: Module 4
+    rule: 1
+    registers:
+    - 3108
+  - name: Module 3
+    rule: 1
+    registers:
+    - 3109
+  - name: Module 2
+    rule: 1
+    registers:
+    - 3110
+  - name: Module 1
+    rule: 1
+    registers:
+    - 3111
+  - name: UnProtocolVe r
+    rule: 1
+    registers:
+    - 3113
+  - name: UwCertificatio nVer
+    rule: 1
+    registers:
+    - 3114
+  - name: Time Month1
+    rule: 1
+    registers:
+    - 3125
+  - name: Time Month2
+    rule: 1
+    registers:
+    - 3126
+  - name: Time Month3
+    rule: 1
+    registers:
+    - 3127
+  - name: Time Month4
+    rule: 1
+    registers:
+    - 3128
+  - name: Time 1 us start
+    rule: 1
+    registers:
+    - 3129
+  - name: Time 1 us end
+    rule: 1
+    registers:
+    - 3130
+  - name: Time 2 us start
+    rule: 1
+    registers:
+    - 3131
+  - name: Time 2 us end
+    rule: 1
+    registers:
+    - 3132
+  - name: Time 3 us start
+    rule: 1
+    registers:
+    - 3133
+  - name: Time 3 us end
+    rule: 1
+    registers:
+    - 3134
+  - name: Time 4 us start
+    rule: 1
+    registers:
+    - 3135
+  - name: Time 4 us end
+    rule: 1
+    registers:
+    - 3135
+  - name: Time 5 us start
+    rule: 1
+    registers:
+    - 3137
+  - name: Time 5 us end
+    rule: 1
+    registers:
+    - 3138
+  - name: Time 6 us start
+    rule: 1
+    registers:
+    - 3139
+  - name: Time 6 us end
+    rule: 1
+    registers:
+    - 3140
+  - name: Time 7 us start
+    rule: 1
+    registers:
+    - 3141
+  - name: Time 7 us end
+    rule: 1
+    registers:
+    - 3142
+  - name: Time 8 us start
+    rule: 1
+    registers:
+    - 3143
+  - name: Time 8 us end
+    rule: 1
+    registers:
+    - 3144
+  - name: Time 9 us start
+    rule: 1
+    registers:
+    - 3145
+  - name: Time 9 us end
+    rule: 1
+    registers:
+    - 3146
+  - name: Time 10 us start
+    rule: 1
+    registers:
+    - 3147
+  - name: Time 10 us end
+    rule: 1
+    registers:
+    - 3148
+  - name: Time 11 us start
+    rule: 1
+    registers:
+    - 3149
+  - name: Time 11 us end
+    rule: 1
+    registers:
+    - 3150
+  - name: Time 12 us start
+    rule: 1
+    registers:
+    - 3151
+  - name: Time 12 us end
+    rule: 1
+    registers:
+    - 3152
+  - name: Time 13 us start
+    rule: 1
+    registers:
+    - 3153
+  - name: Time 13 us end
+    rule: 1
+    registers:
+    - 3154
+  - name: Time 14 us start
+    rule: 1
+    registers:
+    - 3155
+  - name: Time 14 us end
+    rule: 1
+    registers:
+    - 3156
+  - name: Time 15 us start
+    rule: 1
+    registers:
+    - 3157
+  - name: Time 15 us end
+    rule: 1
+    registers:
+    - 3158
+  - name: Time 16 us start
+    rule: 1
+    registers:
+    - 3159
+  - name: Time 16 us end
+    rule: 1
+    registers:
+    - 3160
+  - name: SpecialDay1
+    rule: 1
+    registers:
+    - 3201
+  - name: SpecialDay1 Time1 Start
+    rule: 1
+    registers:
+    - 3202
+  - name: SpecialDay1 Time1 End
+    rule: 1
+    registers:
+    - 3203
+  - name: SpecialDay1 Time2 Start
+    rule: 1
+    registers:
+    - 3204
+  - name: SpecialDay1 Time2 End
+    rule: 1
+    registers:
+    - 3205
+  - name: SpecialDay1 Time3 Start
+    rule: 1
+    registers:
+    - 3206
+  - name: SpecialDay1 Time3 End
+    rule: 1
+    registers:
+    - 3207
+  - name: SpecialDay1 Time4 Start
+    rule: 1
+    registers:
+    - 3208
+  - name: SpecialDay1 Time4 End
+    rule: 1
+    registers:
+    - 3209
+  - name: SpecialDay1 Time5 Start
+    rule: 1
+    registers:
+    - 3210
+  - name: SpecialDay1 Time5 End
+    rule: 1
+    registers:
+    - 3211
+  - name: SpecialDay1 Time6 Start
+    rule: 1
+    registers:
+    - 3212
+  - name: SpecialDay1 Time6 End
+    rule: 1
+    registers:
+    - 3213
+  - name: SpecialDay1 Time7 Start
+    rule: 1
+    registers:
+    - 3214
+  - name: SpecialDay1 Time7 End
+    rule: 1
+    registers:
+    - 3215
+  - name: SpecialDay1 Time8 Start
+    rule: 1
+    registers:
+    - 3216
+  - name: SpecialDay1 Time8 End
+    rule: 1
+    registers:
+    - 3217
+  - name: SpecialDay1 Time9 Start
+    rule: 1
+    registers:
+    - 3218
+  - name: SpecialDay1 Time9 End
+    rule: 1
+    registers:
+    - 3219
+  - name: SpecialDay2
+    rule: 1
+    registers:
+    - 3220
+  - name: SpecialDay2 Time1 Start
+    rule: 1
+    registers:
+    - 3221
+  - name: SpecialDay2 Time1 End
+    rule: 1
+    registers:
+    - 3222
+  - name: SpecialDay2 Time2 Start
+    rule: 1
+    registers:
+    - 3223
+  - name: SpecialDay2 Time2 End
+    rule: 1
+    registers:
+    - 3224
+  - name: SpecialDay2 Time3 Start
+    rule: 1
+    registers:
+    - 3225
+  - name: SpecialDay2 Time3 End
+    rule: 1
+    registers:
+    - 3226
+  - name: SpecialDay2 Time4 Start
+    rule: 1
+    registers:
+    - 3227
+  - name: SpecialDay2 Time4 End
+    rule: 1
+    registers:
+    - 3228
+  - name: SpecialDay2 Time5 Start
+    rule: 1
+    registers:
+    - 3229
+  - name: SpecialDay2 Time5 End
+    rule: 1
+    registers:
+    - 3230
+  - name: SpecialDay2 Time6 Start
+    rule: 1
+    registers:
+    - 3231
+  - name: SpecialDay2 Time6 End
+    rule: 1
+    registers:
+    - 3232
+  - name: SpecialDay2 Time7 Start
+    rule: 1
+    registers:
+    - 3233
+  - name: SpecialDay2 Time7 End
+    rule: 1
+    registers:
+    - 3234
+  - name: SpecialDay2 Time8 Start
+    rule: 1
+    registers:
+    - 3235
+  - name: SpecialDay2 Time8 End
+    rule: 1
+    registers:
+    - 3236
+  - name: SpecialDay2 Time9 Start
+    rule: 1
+    registers:
+    - 3237
+  - name: SpecialDay2 Time9 End
+    rule: 1
+    registers:
+    - 3238
+- group: Settings
+  items:
+  - name: Power factor
+    rule: 1
+    registers:
+    - 5
+    uom: -10000isunderexcited
+    platform: number
+    range:
+      min: 0
+      max: 20000
+    code:
+      read: 3
+      write: 6
+  - name: LCD language
+    rule: 1
+    registers:
+    - 15
+    platform: number
+    range:
+      min: 0
+      max: 5
+    code:
+      read: 3
+      write: 6
+  - name: WSelectBaud rate
+    rule: 1
+    registers:
+    - 22
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: Sys Weekly
+    rule: 1
+    registers:
+    - 51
+    platform: number
+    range:
+      min: 0
+      max: 6
+    code:
+      read: 3
+      write: 6
+  - name: FLrate
+    rule: 1
+    registers:
+    - 92
+    scale: 10.0
+    uom: tim es
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: Qlockinpow er
+    rule: 1
+    registers:
+    - 97
+    uom: Percen t
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: QlockOutpo wer
+    rule: 1
+    registers:
+    - 98
+    uom: Percen t
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: QVRPDelayTi meEE
+    rule: 1
+    registers:
+    - 107
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 30
+    code:
+      read: 3
+      write: 6
+  - name: OverFDeratD elayTimeEE
+    rule: 1
+    registers:
+    - 108
+    scale: 50.0
+    uom: ms
+    platform: number
+    range:
+      min: 0
+      max: 20
+    code:
+      read: 3
+      write: 6
+  - name: QpercentMa x
+    rule: 1
+    registers:
+    - 109
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP1 LP
+    rule: 1
+    registers:
+    - 110
+    uom: percen t
+    platform: number
+    range:
+      min: 0
+      max: 255
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP1 PF
+    rule: 1
+    registers:
+    - 111
+    platform: number
+    range:
+      min: 0
+      max: 20000
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP2 LP
+    rule: 1
+    registers:
+    - 112
+    uom: percen t
+    platform: number
+    range:
+      min: 0
+      max: 255
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP2 PF
+    rule: 1
+    registers:
+    - 113
+    platform: number
+    range:
+      min: 0
+      max: 20000
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP3 LP
+    rule: 1
+    registers:
+    - 114
+    uom: percen t
+    platform: number
+    range:
+      min: 0
+      max: 255
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP3 PF
+    rule: 1
+    registers:
+    - 115
+    platform: number
+    range:
+      min: 0
+      max: 20000
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP4 LP
+    rule: 1
+    registers:
+    - 116
+    uom: percen t
+    platform: number
+    range:
+      min: 0
+      max: 255
+    code:
+      read: 3
+      write: 6
+  - name: PFLineP4 PF
+    rule: 1
+    registers:
+    - 117
+    platform: number
+    range:
+      min: 0
+      max: 20000
+    code:
+      read: 3
+      write: 6
+  - name: UwOFDerate RecoverDela yTime
+    rule: 1
+    registers:
+    - 144
+    scale: 50.0
+    uom: ms
+    platform: number
+    range:
+      min: 0
+      max: 30000
+    code:
+      read: 3
+      write: 6
+  - name: ZeroCurrent Enable
+    rule: 1
+    registers:
+    - 145
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: FUnderVoltP oint
+    rule: 1
+    registers:
+    - 156
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 160
+      max: 300
+    code:
+      read: 3
+      write: 6
+  - name: FUnderVoltE ndPoint
+    rule: 1
+    registers:
+    - 157
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 160
+      max: 300
+    code:
+      read: 3
+      write: 6
+  - name: FOverVoltPoi nt
+    rule: 1
+    registers:
+    - 158
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 160
+      max: 300
+    code:
+      read: 3
+      write: 6
+  - name: FOverVoltEn dPoint
+    rule: 1
+    registers:
+    - 159
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 160
+      max: 300
+    code:
+      read: 3
+      write: 6
+  - name: UwNominal GridVolt
+    rule: 1
+    registers:
+    - 160
+    platform: number
+    range:
+      min: 0
+      max: 3
+    code:
+      read: 3
+      write: 6
+  - name: UwGridWatt Delay
+    rule: 1
+    registers:
+    - 161
+    scale: 20.0
+    uom: ms
+    platform: number
+    range:
+      min: 0
+      max: 3000
+    code:
+      read: 3
+      write: 6
+  - name: UwReconnec tStartSlope
+    rule: 1
+    registers:
+    - 162
+    scale: 0.1
+    platform: number
+    range:
+      min: 1
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: OPT Number
+    rule: 1
+    registers:
+    - 181
+    platform: number
+    range:
+      min: 0
+      max: 64
+    code:
+      read: 3
+      write: 6
+  - name: PID Volt Option
+    rule: 1
+    registers:
+    - 203
+    uom: V
+    platform: number
+    range:
+      min: 300
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: NonStdVacE nable
+    rule: 1
+    registers:
+    - 236
+    platform: number
+    range:
+      min: 0
+      max: 2
+    code:
+      read: 3
+      write: 6
+  - name: UwAntiBackf lowFailPowe rLimitEE
+    rule: 1
+    registers:
+    - 304
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: Qloadspeed
+    rule: 1
+    registers:
+    - 305
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: BParallelAnti BackflowEna ble
+    rule: 1
+    registers:
+    - 306
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: UwParallelAn tiBackflowPo werLimitEE
+    rule: 1
+    registers:
+    - 308
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: BISOCheckC md
+    rule: 1
+    registers:
+    - 309
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: BGPRSStatus
+    rule: 1
+    registers:
+    - 310
+    platform: number
+    range:
+      min: 0
+      max: 255
+    code:
+      read: 3
+      write: 6
+  - name: UwQmax In ductive
+    rule: 1
+    registers:
+    - 311
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwQmax Capactive
+    rule: 1
+    registers:
+    - 312
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwReactiveP owerAdjustF ailureRespon seTime
+    rule: 1
+    registers:
+    - 313
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 5000
+    code:
+      read: 3
+      write: 6
+  - name: UwReactiveP owerStableT ime
+    rule: 1
+    registers:
+    - 315
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 200
+    code:
+      read: 3
+      write: 6
+  - name: UwQpStable Time
+    rule: 1
+    registers:
+    - 316
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 200
+    code:
+      read: 3
+      write: 6
+  - name: UwPuDerate Time
+    rule: 1
+    registers:
+    - 317
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 200
+    code:
+      read: 3
+      write: 6
+  - name: UwQVModel Q2Point
+    rule: 1
+    registers:
+    - 318
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 2000
+    code:
+      read: 3
+      write: 6
+  - name: UwQVModel Q3Point
+    rule: 1
+    registers:
+    - 319
+    platform: number
+    range:
+      min: 0
+      max: 2000
+    code:
+      read: 3
+      write: 6
+  - name: UwVrefMod elFilterTime
+    rule: 1
+    registers:
+    - 321
+    uom: s
+    platform: number
+    range:
+      min: 0
+      max: 5000
+    code:
+      read: 3
+      write: 6
+  - name: UwUserQPM odeP1Krate
+    rule: 1
+    registers:
+    - 322
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwUserQPM odeP2Krate
+    rule: 1
+    registers:
+    - 323
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwUserQPM odeP3Krate
+    rule: 1
+    registers:
+    - 324
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwAcVoltHig hDeratPowe rLimit
+    rule: 1
+    registers:
+    - 328
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: BAntiBackflo wProtectMo de
+    rule: 1
+    registers:
+    - 330
+    platform: number
+    range:
+      min: 0
+      max: 3
+    code:
+      read: 3
+      write: 6
+  - name: BFreqDerati ngStopMode Enable
+    rule: 1
+    registers:
+    - 333
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: BFreqIncreas ingEnable
+    rule: 1
+    registers:
+    - 334
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: BFreqIncreas ingStopMod eEnable
+    rule: 1
+    registers:
+    - 337
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: UwUserQpC hrP1Krate
+    rule: 1
+    registers:
+    - 338
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwUserQpC hrP2Krate
+    rule: 1
+    registers:
+    - 339
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: UwUserQpC hrP3Krate
+    rule: 1
+    registers:
+    - 340
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: BFreqIncreas ingStopMod Eenable
+    rule: 1
+    registers:
+    - 337
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: BAcCoupleE n
+    rule: 1
+    registers:
+    - 612
+    platform: number
+    range:
+      min: 0
+      max: 1
+    code:
+      read: 3
+      write: 6
+  - name: Bat temp upper limit d
+    rule: 1
+    registers:
+    - 1010
+    scale: 0.1
+    uom: '?'
+    platform: number
+    range:
+      min: 200
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: Bat temp upper limit c
+    rule: 1
+    registers:
+    - 1012
+    scale: 0.1
+    uom: '?'
+    platform: number
+    range:
+      min: 200
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: GridFirstDisch argePowerRat e
+    rule: 1
+    registers:
+    - 1070
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: GridFirstStopS OC
+    rule: 1
+    registers:
+    - 1071
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: BatFirstPower Rate
+    rule: 1
+    registers:
+    - 1090
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: WBatFirst stop SOC
+    rule: 1
+    registers:
+    - 1091
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: DryContactOn Rate
+    rule: 1
+    registers:
+    - 3017
+    scale: 0.1
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 1000
+    code:
+      read: 3
+      write: 6
+  - name: GridFirstDisch argePowerRat e
+    rule: 1
+    registers:
+    - 3036
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: GridFirstStopS OC
+    rule: 1
+    registers:
+    - 3037
+    uom: '%'
+    platform: number
+    range:
+      min: 0
+      max: 100
+    code:
+      read: 3
+      write: 6
+  - name: BLoadFirstSto pSocSet
+    rule: 1
+    registers:
+    - 3082
+    platform: number
+    range:
+      min: 13
+      max: 100
+    code:
+      read: 3
+      write: 6

@@ -64,7 +64,10 @@ def test_felicity_battery_decoding_matches_worked_example():
 # ---------------------------------------------------------------- every model, every transport
 
 
-@pytest.mark.parametrize("model", D.list_definitions())
+MODBUS_MODELS = [n for n in D.list_definitions() if not D.load(n).info.get("protocol")]
+
+
+@pytest.mark.parametrize("model", MODBUS_MODELS)
 def test_every_model_reads_over_simulator(model):
     sim, srv, port = start(model)
     try:

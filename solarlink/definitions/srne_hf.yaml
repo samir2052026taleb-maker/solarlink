@@ -1,0 +1,535 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), srne/srne_2021_v1.96.holding_registry_map.csv
+#
+info:
+  manufacturer: SRNE
+  model: HF / HES / ML / ASP (protocol v1.96)
+  max_request: 30
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: Product type
+    rule: 1
+    registers:
+    - 11
+    mask: 255
+    lookup:
+    - key: 0
+      value: domestic controller
+    - key: 1
+      value: controller for street light
+    - key: 3
+      value: grid-connected inverter
+    - key: 4
+      value: all-in-one solar charger inverter
+    - key: 5
+      value: power frequency off-grid
+  - name: Software version
+    rule: 1
+    registers:
+    - 20
+    scale: 0.01
+  - name: Hardware version
+    rule: 1
+    registers:
+    - 22
+    scale: 0.01
+  - name: RS485 address
+    rule: 1
+    registers:
+    - 26
+    mask: 255
+  - name: RS485 version
+    rule: 1
+    registers:
+    - 28
+    scale: 0.01
+  - name: Product SN
+    rule: 5
+    registers:
+    - 53
+    - 54
+    - 55
+    - 56
+    - 57
+    - 58
+    - 59
+    - 60
+    - 61
+    - 62
+    - 63
+    - 64
+    - 65
+    - 66
+    - 67
+    - 68
+    - 69
+    - 70
+    - 71
+    - 72
+  - name: Battery capacity SOC
+    rule: 1
+    registers:
+    - 256
+    uom: '%'
+  - name: Battery voltage
+    rule: 1
+    registers:
+    - 257
+    scale: 0.1
+    uom: V
+  - name: Battery current
+    rule: 2
+    registers:
+    - 258
+    scale: 0.1
+    uom: A
+  - name: Battery temperature
+    rule: 2
+    registers:
+    - 259
+    scale: 0.1
+    uom: °C
+  - name: PV1 voltage
+    rule: 1
+    registers:
+    - 263
+    scale: 0.1
+    uom: V
+  - name: PV1 current
+    rule: 1
+    registers:
+    - 264
+    scale: 0.1
+    uom: A
+  - name: PV1 power
+    rule: 1
+    registers:
+    - 265
+    uom: W
+  - name: PV2 voltage
+    rule: 1
+    registers:
+    - 271
+    scale: 0.1
+    uom: V
+  - name: PV2 current
+    rule: 1
+    registers:
+    - 272
+    scale: 0.1
+    uom: A
+  - name: PV2 power
+    rule: 1
+    registers:
+    - 273
+    uom: W
+  - name: Device Charge state
+    rule: 1
+    registers:
+    - 267
+    mask: 255
+    lookup:
+    - key: 0
+      value: Charge off
+    - key: 1
+      value: Quick charge
+    - key: 2
+      value: Const voltage charge
+    - key: 4
+      value: Float charge
+    - key: 6
+      value: Li battery activate
+    - key: 8
+      value: Full
+  - name: Device Total charging power
+    rule: 1
+    registers:
+    - 270
+    uom: W
+  - name: Device state
+    rule: 1
+    registers:
+    - 528
+    mask: 255
+    lookup:
+    - key: 0
+      value: Initialization
+    - key: 1
+      value: Standby
+    - key: 2
+      value: AC power operation
+    - key: 3
+      value: Inverter operation
+  - name: Device Bus Voltage Sum
+    rule: 1
+    registers:
+    - 530
+    scale: 0.1
+    uom: V
+  - name: Grid phase A voltage
+    rule: 1
+    registers:
+    - 531
+    scale: 0.1
+    uom: V
+  - name: Grid phase A current
+    rule: 1
+    registers:
+    - 532
+    scale: 0.1
+    uom: A
+  - name: Grid phase B voltage
+    rule: 1
+    registers:
+    - 554
+    scale: 0.1
+    uom: V
+  - name: Grid phase B current
+    rule: 1
+    registers:
+    - 568
+    scale: 0.1
+    uom: A
+  - name: Grid phase C voltage
+    rule: 1
+    registers:
+    - 555
+    scale: 0.1
+    uom: V
+  - name: Grid phase C current
+    rule: 1
+    registers:
+    - 569
+    scale: 0.1
+    uom: A
+  - name: Grid frequency
+    rule: 1
+    registers:
+    - 533
+    scale: 0.01
+    uom: Hz
+  - name: Inverter phase A output voltage
+    rule: 1
+    registers:
+    - 534
+    scale: 0.1
+    uom: V
+  - name: Inverter phase A inductive current
+    rule: 1
+    registers:
+    - 535
+    scale: 0.1
+    uom: A
+  - name: Inverter phase B output voltage
+    rule: 1
+    registers:
+    - 556
+    scale: 0.1
+    uom: V
+  - name: Inverter phase B inductive current
+    rule: 1
+    registers:
+    - 558
+    scale: 0.1
+    uom: A
+  - name: Inverter phase C output voltage
+    rule: 1
+    registers:
+    - 557
+    scale: 0.1
+    uom: V
+  - name: Inverter phase C inductive current
+    rule: 1
+    registers:
+    - 559
+    scale: 0.1
+    uom: A
+  - name: Inverter frequency
+    rule: 1
+    registers:
+    - 536
+    scale: 0.01
+    uom: Hz
+  - name: Load Phase A current
+    rule: 1
+    registers:
+    - 537
+    scale: 0.1
+    uom: A
+  - name: Load Phase A active power
+    rule: 1
+    registers:
+    - 539
+    uom: W
+  - name: Load Phase A apparent power
+    rule: 1
+    registers:
+    - 540
+    uom: VA
+  - name: Load Phase A ratio
+    rule: 1
+    registers:
+    - 543
+    uom: '%'
+  - name: Load Phase B current
+    rule: 1
+    registers:
+    - 560
+    scale: 0.1
+    uom: A
+  - name: Load Phase B active power
+    rule: 1
+    registers:
+    - 562
+    uom: W
+  - name: Load Phase B apparent power
+    rule: 1
+    registers:
+    - 564
+    uom: VA
+  - name: Load Phase B ratio
+    rule: 1
+    registers:
+    - 566
+    uom: '%'
+  - name: Load Phase C current
+    rule: 1
+    registers:
+    - 561
+    scale: 0.1
+    uom: A
+  - name: Load Phase C active power
+    rule: 1
+    registers:
+    - 563
+    uom: W
+  - name: Load Phase C apparent power
+    rule: 1
+    registers:
+    - 565
+    uom: VA
+  - name: Load Phase C ratio
+    rule: 1
+    registers:
+    - 567
+    uom: '%'
+  - name: Stats PVEnergyYesterday
+    rule: 1
+    registers:
+    - 61440
+    scale: 0.1
+    uom: kWh
+  - name: Stats PVEnergy2Dayago
+    rule: 1
+    registers:
+    - 61441
+    scale: 0.1
+    uom: kWh
+  - name: Stats PVEnergy3Dayago
+    rule: 1
+    registers:
+    - 61442
+    scale: 0.1
+    uom: kWh
+  - name: Stats PVEnergy4Dayago
+    rule: 1
+    registers:
+    - 61443
+    scale: 0.1
+    uom: kWh
+  - name: Stats PVEnergy5Dayago
+    rule: 1
+    registers:
+    - 61444
+    scale: 0.1
+    uom: kWh
+  - name: Stats PVEnergy6Dayago
+    rule: 1
+    registers:
+    - 61445
+    scale: 0.1
+    uom: kWh
+  - name: Stats PVEnergy7Dayago
+    rule: 1
+    registers:
+    - 61446
+    scale: 0.1
+    uom: kWh
+  - name: Stats BatChgEnergyYesterday
+    rule: 1
+    registers:
+    - 61447
+    uom: Ah
+  - name: Stats BatChgEnergy2Dayago
+    rule: 1
+    registers:
+    - 61448
+    uom: Ah
+  - name: Stats BatChgEnergy3Dayago
+    rule: 1
+    registers:
+    - 61449
+    uom: Ah
+  - name: Stats BatChgEnergy4Dayago
+    rule: 1
+    registers:
+    - 61450
+    uom: Ah
+  - name: Stats BatChgEnergy5Dayago
+    rule: 1
+    registers:
+    - 61451
+    uom: Ah
+  - name: Stats BatChgEnergy6Dayago
+    rule: 1
+    registers:
+    - 61452
+    uom: Ah
+  - name: Stats BatChgEnergy7Dayago
+    rule: 1
+    registers:
+    - 61453
+    uom: Ah
+  - name: Stats BatDischgEnergyYesterday
+    rule: 1
+    registers:
+    - 61454
+    uom: Ah
+  - name: Stats BatDischgEnergy2Dayago
+    rule: 1
+    registers:
+    - 61455
+    uom: Ah
+  - name: Stats BatDischgEnergy3Dayago
+    rule: 1
+    registers:
+    - 61456
+    uom: Ah
+  - name: Stats BatDischgEnergy4Dayago
+    rule: 1
+    registers:
+    - 61457
+    uom: Ah
+  - name: Stats BatDischgEnergy5Dayago
+    rule: 1
+    registers:
+    - 61458
+    uom: Ah
+  - name: Stats BatDischgEnergy6Dayago
+    rule: 1
+    registers:
+    - 61459
+    uom: Ah
+  - name: Stats BatDischgEnergy7Dayago
+    rule: 1
+    registers:
+    - 61460
+    uom: Ah
+  - name: Stats GridChgEnergyYesterday
+    rule: 1
+    registers:
+    - 61461
+    uom: Ah
+  - name: Stats GridChgEnergy2Dayago
+    rule: 1
+    registers:
+    - 61462
+    uom: Ah
+  - name: Stats GridChgEnergy3Dayago
+    rule: 1
+    registers:
+    - 61463
+    uom: Ah
+  - name: Stats GridChgEnergy4Dayago
+    rule: 1
+    registers:
+    - 61464
+    uom: Ah
+  - name: Stats GridChgEnergy5Dayago
+    rule: 1
+    registers:
+    - 61465
+    uom: Ah
+  - name: Stats GridChgEnergy6Dayago
+    rule: 1
+    registers:
+    - 61466
+    uom: Ah
+  - name: Stats GridChgEnergy7Dayago
+    rule: 1
+    registers:
+    - 61467
+    uom: Ah
+  - name: Stats GenerateEnergyToGridTday
+    rule: 1
+    registers:
+    - 61484
+    scale: 0.1
+    uom: kWh
+  - name: Stats BatChgTday
+    rule: 1
+    registers:
+    - 61485
+    uom: Ah
+  - name: Stats BatDischgTday
+    rule: 1
+    registers:
+    - 61486
+    uom: Ah
+  - name: Stats GenerateEnergyTday
+    rule: 1
+    registers:
+    - 61487
+    scale: 0.1
+    uom: kWh
+  - name: Stats UsedEnergyTday
+    rule: 1
+    registers:
+    - 61488
+    scale: 0.1
+    uom: kWh
+  - name: Stats WorkDaysTotal
+    rule: 1
+    registers:
+    - 61489
+    uom: d
+  - name: Stats GeneratEnergyTotal
+    rule: 1
+    registers:
+    - 61496
+    scale: 0.1
+    uom: kWh
+  - name: Stats GridChgEnergyTday
+    rule: 1
+    registers:
+    - 61500
+    uom: Ah
+  - name: Stats GridLoadConsumTday
+    rule: 1
+    registers:
+    - 61501
+    scale: 0.1
+    uom: kWh
+  - name: Stats InvWorkTimeTday
+    rule: 1
+    registers:
+    - 61502
+    uom: min
+  - name: Stats GridWorkTimeTday
+    rule: 1
+    registers:
+    - 61503
+    uom: min
+  - name: Stats InvWorkTimeTotal
+    rule: 1
+    registers:
+    - 61514
+    uom: h
+  - name: Stats GridWorkTimeTotal
+    rule: 1
+    registers:
+    - 61515
+    uom: h

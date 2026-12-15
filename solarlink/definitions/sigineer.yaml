@@ -1,0 +1,1486 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), sigineer/sigineer_v0.11.input_registry_map.csv, sigineer/sigineer_v0.11.holding_registry_map.csv
+#
+info:
+  manufacturer: Sigineer
+  model: M-series off-grid (protocol v0.11)
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Values
+  items:
+  - name: System Status
+    rule: 1
+    registers:
+    - 0
+    lookup:
+    - key: 0
+      value: Standby
+    - key: 1
+      value: (No Use)
+    - key: 2
+      value: Discharge
+    - key: 3
+      value: Fault
+    - key: 4
+      value: Flash
+    - key: 5
+      value: PV charge
+    - key: 6
+      value: AC charge
+    - key: 7
+      value: Combine charge
+    - key: 8
+      value: Combine charge and Bypass
+    - key: 9
+      value: PV charge and Bypass
+    - key: 10
+      value: AC charge and Bypass
+    - key: 11
+      value: Bypass
+    - key: 12
+      value: PV charge and Discharge
+    code: 4
+  - name: PV1 Voltage
+    rule: 1
+    registers:
+    - 1
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV2 Voltage
+    rule: 1
+    registers:
+    - 2
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: PV1 Watts
+    rule: 3
+    registers:
+    - 4
+    - 3
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: PV2 Watts
+    rule: 3
+    registers:
+    - 6
+    - 5
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Buck1 Current
+    rule: 1
+    registers:
+    - 7
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Buck2 Current
+    rule: 1
+    registers:
+    - 8
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Output Wattage
+    rule: 3
+    registers:
+    - 10
+    - 9
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Output VA
+    rule: 3
+    registers:
+    - 12
+    - 11
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: AC Charge Watts
+    rule: 3
+    registers:
+    - 14
+    - 13
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: AC Charge VA
+    rule: 3
+    registers:
+    - 16
+    - 15
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Battery Voltage
+    rule: 1
+    registers:
+    - 17
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Battery SOC
+    rule: 1
+    registers:
+    - 18
+    uom: '%'
+    code: 4
+  - name: Bus Voltage
+    rule: 1
+    registers:
+    - 19
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Voltage
+    rule: 1
+    registers:
+    - 20
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Grid Hz
+    rule: 1
+    registers:
+    - 21
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Output Voltage
+    rule: 1
+    registers:
+    - 22
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Output Hz
+    rule: 1
+    registers:
+    - 23
+    scale: 0.01
+    uom: Hz
+    code: 4
+  - name: Output DCV
+    rule: 1
+    registers:
+    - 24
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: InvTemp
+    rule: 1
+    registers:
+    - 25
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: DcDc Temp
+    rule: 1
+    registers:
+    - 26
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Load Percentage
+    rule: 1
+    registers:
+    - 27
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: Bat s Volt
+    rule: 1
+    registers:
+    - 28
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Bat Volt DSP
+    rule: 1
+    registers:
+    - 29
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Time total
+    rule: 3
+    registers:
+    - 31
+    - 30
+    scale: 0.5
+    uom: s
+    code: 4
+  - name: Buck1 Temperature
+    rule: 1
+    registers:
+    - 32
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Buck2 Temperature
+    rule: 1
+    registers:
+    - 33
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Output Current
+    rule: 1
+    registers:
+    - 34
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Inverter Current
+    rule: 1
+    registers:
+    - 35
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: AC Input Watts
+    rule: 3
+    registers:
+    - 37
+    - 36
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: AC Input VA
+    rule: 3
+    registers:
+    - 39
+    - 38
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Fault bit
+    rule: 1
+    registers:
+    - 40
+    flags:
+      0: Unknown
+      1: CPU A to B Communication error
+      2: Battery sample inconsistent
+      3: BUCK over current
+      4: BMS communication fault
+      5: Battery abnormal
+      6: Unknown
+      7: Battery voltage high
+      8: Over temperature
+      9: Over load
+      10: Unknown
+      11: Unknown
+      12: Unknown
+      13: Unknown
+      14: Unknown
+      15: Unknown
+      16: Unknown
+    code: 4
+  - name: Warning bit
+    rule: 1
+    registers:
+    - 41
+    flags:
+      0: Battery voltage low warning
+      1: Over temperature warning
+      2: Over load warning
+      3: Fail to read EEPROM
+      4: Firmware version mismatch
+      5: Fail to write EEPROM.
+      6: BMS warning
+      7: Li-Battery over load warning
+      8: Li-Battery aging warning
+      9: Fan lock warning
+      10: Unknown
+      11: Unknown
+      12: Unknown
+      13: Unknown
+      14: Unknown
+      15: Unknown
+      16: Unknown
+    code: 4
+  - name: Fault value
+    rule: 1
+    registers:
+    - 42
+    lookup:
+    - key: 8
+      value: Bat Voltage High
+    - key: 9
+      value: Over Temperature
+    - key: 10
+      value: Over Load
+    - key: 25
+      value: MOV Break
+    - key: 26
+      value: Over Current
+    - key: 27
+      value: Li-Bat Over Load
+    code: 4
+  - name: Warning value
+    rule: 1
+    registers:
+    - 43
+    code: 4
+  - name: DTC
+    rule: 1
+    registers:
+    - 44
+    code: 4
+  - name: Check Step
+    rule: 1
+    registers:
+    - 45
+    lookup:
+    - key: 1
+      value: PV1 charge powercheck
+    - key: 2
+      value: PV2 charge powercheck
+    - key: 3
+      value: AC charge Powercheck
+    code: 4
+  - name: Production Line Mode
+    rule: 1
+    registers:
+    - 46
+    lookup:
+    - key: 0
+      value: Not at ProductionLine Mode
+    - key: 1
+      value: Production LineMode
+    - key: 2
+      value: Production Line Clear Fault Mode
+    code: 4
+  - name: ConstantPowerOKFlag
+    rule: 1
+    registers:
+    - 47
+    lookup:
+    - key: 0
+      value: Not OK
+    - key: 1
+      value: OK
+    code: 4
+  - name: PV1 KWH Today
+    rule: 3
+    registers:
+    - 49
+    - 48
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: PV1 KWH Total
+    rule: 3
+    registers:
+    - 51
+    - 50
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: PV2 KWH Today
+    rule: 3
+    registers:
+    - 53
+    - 52
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: PV2 KWH Total
+    rule: 3
+    registers:
+    - 55
+    - 54
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: AC Input KWH Today
+    rule: 3
+    registers:
+    - 57
+    - 56
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: AC Input KWH Total
+    rule: 3
+    registers:
+    - 59
+    - 58
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: Battery Discharge KWH Today
+    rule: 3
+    registers:
+    - 61
+    - 60
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: Battery Discharge KWH Total
+    rule: 3
+    registers:
+    - 63
+    - 62
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: AC Discharge KWH Today
+    rule: 3
+    registers:
+    - 65
+    - 64
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: AC Discharge KWH Total
+    rule: 3
+    registers:
+    - 67
+    - 66
+    scale: 0.1
+    uom: kW h
+    code: 4
+  - name: AC Charge Current
+    rule: 1
+    registers:
+    - 68
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: AC Discharge Watts
+    rule: 3
+    registers:
+    - 70
+    - 69
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: AC Discharge VA
+    rule: 3
+    registers:
+    - 72
+    - 71
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Battery Discharge Watts
+    rule: 3
+    registers:
+    - 74
+    - 73
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Battery Discharge VA
+    rule: 3
+    registers:
+    - 76
+    - 75
+    scale: 0.1
+    uom: VA
+    code: 4
+  - name: Battery Input Watts
+    rule: 4
+    registers:
+    - 78
+    - 77
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: BatOverCharge
+    rule: 1
+    registers:
+    - 80
+    lookup:
+    - key: 0
+      value: Battery not over charge
+    - key: 1
+      value: Battery over charge
+    code: 4
+  - name: MpptFanSpeed
+    rule: 1
+    registers:
+    - 81
+    uom: '%'
+    code: 4
+  - name: InvFanSpeed
+    rule: 1
+    registers:
+    - 82
+    uom: '%'
+    code: 4
+  - name: BMS Status
+    rule: 1
+    registers:
+    - 90
+    code: 4
+  - name: BMS Error
+    rule: 1
+    registers:
+    - 91
+    code: 4
+  - name: BMS WarnInfo
+    rule: 1
+    registers:
+    - 92
+    code: 4
+  - name: BMS SOC
+    rule: 1
+    registers:
+    - 93
+    code: 4
+  - name: BMS BatteryVolt
+    rule: 1
+    registers:
+    - 94
+    code: 4
+  - name: BMS BatteryCurr
+    rule: 1
+    registers:
+    - 95
+    code: 4
+  - name: BMS BatteryTemp
+    rule: 1
+    registers:
+    - 96
+    code: 4
+  - name: BMS MaxCurr
+    rule: 1
+    registers:
+    - 97
+    code: 4
+  - name: BMS ConstantVolt
+    rule: 1
+    registers:
+    - 98
+    code: 4
+  - name: BMS BMSInfo
+    rule: 1
+    registers:
+    - 99
+    code: 4
+  - name: BMS PackInfo
+    rule: 1
+    registers:
+    - 100
+    code: 4
+  - name: BMS UsingCap
+    rule: 1
+    registers:
+    - 101
+    code: 4
+  - name: BMS Cell1 Volt
+    rule: 1
+    registers:
+    - 102
+    code: 4
+  - name: BMS Cell16 Volt
+    rule: 1
+    registers:
+    - 117
+    code: 4
+  - name: BMS2 Status
+    rule: 1
+    registers:
+    - 118
+    code: 4
+  - name: BMS2 Error
+    rule: 1
+    registers:
+    - 119
+    code: 4
+  - name: BMS2 WarnInfo
+    rule: 1
+    registers:
+    - 120
+    code: 4
+  - name: BMS2 SOC
+    rule: 1
+    registers:
+    - 121
+    code: 4
+  - name: BMS2 BatteryVolt
+    rule: 1
+    registers:
+    - 122
+    code: 4
+  - name: BMS2 BatteryCurr
+    rule: 1
+    registers:
+    - 123
+    code: 4
+  - name: BMS2 BatteryTemp
+    rule: 1
+    registers:
+    - 124
+    code: 4
+  - name: BMS2 MaxCurr
+    rule: 1
+    registers:
+    - 125
+    code: 4
+  - name: BMS2 ConstantVolt
+    rule: 1
+    registers:
+    - 126
+    code: 4
+  - name: BMS2 BMSInfo
+    rule: 1
+    registers:
+    - 127
+    code: 4
+  - name: BMS2 PackInfo
+    rule: 1
+    registers:
+    - 128
+    code: 4
+  - name: BMS2 UsingCap
+    rule: 1
+    registers:
+    - 129
+    code: 4
+  - name: BMS2 Cell1 Volt
+    rule: 1
+    registers:
+    - 130
+    code: 4
+  - name: BMS2 Cell16 Volt
+    rule: 1
+    registers:
+    - 145
+    code: 4
+  - name: Solar1 Status
+    rule: 1
+    registers:
+    - 180
+    code: 4
+  - name: Solar1 FaultCode
+    rule: 1
+    registers:
+    - 181
+    code: 4
+  - name: Solar1 WarningCode
+    rule: 1
+    registers:
+    - 182
+    code: 4
+  - name: Solar1 BatVolt
+    rule: 1
+    registers:
+    - 183
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Solar1 PV1Volt
+    rule: 1
+    registers:
+    - 184
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Solar1 PV2Volt
+    rule: 1
+    registers:
+    - 185
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Solar1 Buck1Curr
+    rule: 1
+    registers:
+    - 186
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Solar1 Buck2Curr
+    rule: 1
+    registers:
+    - 187
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Solar1 PV1ChrPower
+    rule: 1
+    registers:
+    - 188
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar1 PV1ChrPower
+    rule: 1
+    registers:
+    - 189
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar1 PV2ChrPower
+    rule: 1
+    registers:
+    - 190
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar1 PV2ChrPower
+    rule: 1
+    registers:
+    - 191
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar1 HS1Temp
+    rule: 1
+    registers:
+    - 192
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Solar1 HS2Temp
+    rule: 1
+    registers:
+    - 193
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Solar1 Epv1 today
+    rule: 1
+    registers:
+    - 194
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar1 Epv2 today L
+    rule: 1
+    registers:
+    - 195
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar1 Epv1 total
+    rule: 3
+    registers:
+    - 197
+    - 196
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar1 Epv2 total
+    rule: 3
+    registers:
+    - 199
+    - 198
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar2 Status
+    rule: 1
+    registers:
+    - 200
+    code: 4
+  - name: Solar2 FaultCode
+    rule: 1
+    registers:
+    - 201
+    code: 4
+  - name: Solar2 WarningCode
+    rule: 1
+    registers:
+    - 202
+    code: 4
+  - name: Solar2 BatVolt
+    rule: 1
+    registers:
+    - 203
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Solar2 PV1Volt
+    rule: 1
+    registers:
+    - 204
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Solar2 PV2Volt
+    rule: 1
+    registers:
+    - 205
+    scale: 0.1
+    uom: V
+    code: 4
+  - name: Solar2 Buck1Curr
+    rule: 1
+    registers:
+    - 206
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Solar2 Buck2Curr
+    rule: 1
+    registers:
+    - 207
+    scale: 0.1
+    uom: A
+    code: 4
+  - name: Solar2 PV1ChrPower
+    rule: 1
+    registers:
+    - 208
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar2 PV1ChrPower
+    rule: 1
+    registers:
+    - 209
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar2 PV2ChrPower
+    rule: 1
+    registers:
+    - 210
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar2 PV2ChrPower
+    rule: 1
+    registers:
+    - 211
+    scale: 0.1
+    uom: W
+    code: 4
+  - name: Solar2 HS1Temp
+    rule: 1
+    registers:
+    - 212
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Solar2 HS2Temp
+    rule: 1
+    registers:
+    - 213
+    scale: 0.1
+    uom: °C
+    code: 4
+  - name: Solar2 Epv1 today
+    rule: 1
+    registers:
+    - 214
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar2 Epv2 today
+    rule: 1
+    registers:
+    - 215
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar2 Epv1 total
+    rule: 3
+    registers:
+    - 217
+    - 216
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar2 Epv2 total
+    rule: 3
+    registers:
+    - 219
+    - 218
+    scale: 0.1
+    uom: k Wh
+    code: 4
+  - name: Solar ConnectOKFlag
+    rule: 1
+    registers:
+    - 220
+    lookup:
+    - key: 1
+      value: Solar Charger1
+    - key: 2
+      value: Solar Charger2
+    - key: 3
+      value: Solar Charger1 and 2
+    code: 4
+  - name: Solar BatVoltConsistFl ag
+    rule: 1
+    registers:
+    - 221
+    lookup:
+    - key: 1
+      value: Check Solar Charger1battery voltage OK
+    - key: 2
+      value: Check Solar Charger2battery voltage OK
+    - key: 3
+      value: Check Solar Charger1 and 2 battery voltage OK
+    code: 4
+  - name: Solar TypeSwState
+    rule: 1
+    registers:
+    - 222
+    lookup:
+    - key: 0
+      value: Master SolarCharger
+    - key: 1
+      value: Slaver SolarCharger
+    code: 4
+  - name: Solar ModeSwState
+    rule: 1
+    registers:
+    - 223
+    lookup:
+    - key: 0
+      value: Parallel Mode
+    - key: 1
+      value: Single Mode
+    code: 4
+  - name: Solar AddrSwState
+    rule: 1
+    registers:
+    - 224
+    code: 4
+  - name: BMS GaugeRM
+    rule: 1
+    registers:
+    - 360
+    code: 4
+  - name: BMS GaugeFCC
+    rule: 1
+    registers:
+    - 361
+    code: 4
+  - name: BMS FW
+    rule: 1
+    registers:
+    - 362
+    code: 4
+  - name: BMS DeltaVolt
+    rule: 1
+    registers:
+    - 363
+    code: 4
+  - name: BMS CycleCnt
+    rule: 1
+    registers:
+    - 364
+    code: 4
+  - name: BMS SOH
+    rule: 1
+    registers:
+    - 365
+    code: 4
+  - name: BMS GaugeICCurr
+    rule: 1
+    registers:
+    - 366
+    code: 4
+  - name: BMS MCUVersion
+    rule: 1
+    registers:
+    - 367
+    code: 4
+  - name: BMS GaugeVersion
+    rule: 1
+    registers:
+    - 368
+    code: 4
+  - name: BMS wGaugeFRVersion L
+    rule: 1
+    registers:
+    - 369
+    code: 4
+  - name: BMS wGaugeFRVersion
+    rule: 1
+    registers:
+    - 370
+    code: 4
+  - name: BMS2 GaugeRM
+    rule: 1
+    registers:
+    - 371
+    code: 4
+  - name: BMS2 GaugeFCC
+    rule: 1
+    registers:
+    - 372
+    code: 4
+  - name: BMS2 FW
+    rule: 1
+    registers:
+    - 373
+    code: 4
+  - name: BMS2 DeltaVolt
+    rule: 1
+    registers:
+    - 374
+    code: 4
+  - name: BMS2 CycleCnt
+    rule: 1
+    registers:
+    - 375
+    code: 4
+  - name: BMS2 SOH
+    rule: 1
+    registers:
+    - 376
+    code: 4
+  - name: BMS2 GaugeICCurr
+    rule: 1
+    registers:
+    - 377
+    code: 4
+  - name: BMS2 MCUVersion
+    rule: 1
+    registers:
+    - 378
+    code: 4
+  - name: BMS2 GaugeVersion
+    rule: 1
+    registers:
+    - 379
+    code: 4
+  - name: BMS2 wGaugeFRVersion L
+    rule: 1
+    registers:
+    - 380
+    code: 4
+  - name: BMS2 wGaugeFRVersion
+    rule: 1
+    registers:
+    - 381
+    code: 4
+  - name: On Off
+    rule: 1
+    registers:
+    - 0
+  - name: Fw version
+    rule: 5
+    registers:
+    - 11
+    - 10
+    - 9
+  - name: Fw version2
+    rule: 5
+    registers:
+    - 14
+    - 13
+    - 12
+  - name: Serial Number
+    rule: 5
+    registers:
+    - 27
+    - 26
+    - 25
+    - 24
+    - 23
+  - name: Moudle
+    rule: 3
+    registers:
+    - 29
+    - 28
+  - name: FlashStart
+    rule: 1
+    registers:
+    - 31
+  - name: Reset User Info
+    rule: 1
+    registers:
+    - 32
+  - name: Reset to factory
+    rule: 1
+    registers:
+    - 33
+  - name: DTC
+    rule: 1
+    registers:
+    - 43
+  - name: Sys Year
+    rule: 1
+    registers:
+    - 45
+  - name: Sys Month
+    rule: 1
+    registers:
+    - 46
+  - name: Sys Day
+    rule: 1
+    registers:
+    - 47
+  - name: Sys Hour
+    rule: 1
+    registers:
+    - 48
+  - name: Sys Min
+    rule: 1
+    registers:
+    - 49
+  - name: Sys Sec
+    rule: 1
+    registers:
+    - 50
+  - name: Manufacturer Info
+    rule: 5
+    registers:
+    - 59
+    - 60
+    - 61
+    - 62
+    - 63
+    - 64
+    - 65
+    - 66
+  - name: FW Build No 4
+    rule: 1
+    registers:
+    - 67
+  - name: FW Build No 3
+    rule: 1
+    registers:
+    - 68
+  - name: FW Build No 2
+    rule: 1
+    registers:
+    - 69
+  - name: FW Build No 1
+    rule: 1
+    registers:
+    - 70
+  - name: ModbusVersion
+    rule: 1
+    registers:
+    - 73
+    uom: Int(16bit s)
+  - name: Rate Watt
+    rule: 3
+    registers:
+    - 77
+    - 76
+    scale: 0.1
+    uom: W
+  - name: Rate VA
+    rule: 3
+    registers:
+    - 79
+    - 78
+    scale: 0.1
+    uom: VA
+  - name: Factory
+    rule: 1
+    registers:
+    - 80
+  - name: BLVersion2
+    rule: 1
+    registers:
+    - 162
+- group: Settings
+  items:
+  - name: OutputConfig
+    rule: 1
+    registers:
+    - 1
+    lookup:
+    - key: 0
+      value: BAT First
+    - key: 1
+      value: PV First
+    - key: 2
+      value: UTI First
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ChargeConfig
+    rule: 1
+    registers:
+    - 2
+    lookup:
+    - key: 0
+      value: PV first
+    - key: 1
+      value: PV&UTI
+    - key: 2
+      value: PV Only
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: UtiOutStart
+    rule: 1
+    registers:
+    - 3
+    uom: H(hour)
+    platform: number
+    range:
+      min: 0
+      max: 23
+    code:
+      read: 3
+      write: 6
+  - name: UtiOutEnd
+    rule: 1
+    registers:
+    - 4
+    uom: H(hour)
+    platform: number
+    range:
+      min: 0
+      max: 23
+    code:
+      read: 3
+      write: 6
+  - name: UtiChargeStart
+    rule: 1
+    registers:
+    - 5
+    uom: H(hour)
+    platform: number
+    range:
+      min: 0
+      max: 23
+    code:
+      read: 3
+      write: 6
+  - name: UtiChargeEnd
+    rule: 1
+    registers:
+    - 6
+    uom: H(hour)
+    platform: number
+    range:
+      min: 0
+      max: 23
+    code:
+      read: 3
+      write: 6
+  - name: PVModel
+    rule: 1
+    registers:
+    - 7
+    lookup:
+    - key: 0
+      value: Independent
+    - key: 1
+      value: Parallel
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: ACInModel
+    rule: 1
+    registers:
+    - 8
+    lookup:
+    - key: 0
+      value: APL,90-280VAC
+    - key: 1
+      value: UPS,170-280VAC
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: LCD language
+    rule: 1
+    registers:
+    - 15
+    lookup:
+    - key: 0
+      value: Chinese?
+    - key: 1
+      value: English
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: OutputVoltType
+    rule: 1
+    registers:
+    - 18
+    lookup:
+    - key: 0
+      value: 208VAC
+    - key: 1
+      value: 230VAC
+    - key: 2
+      value: 240VAC
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: OutputFreqType
+    rule: 1
+    registers:
+    - 19
+    lookup:
+    - key: 0
+      value: 50Hz
+    - key: 1
+      value: 60Hz
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: OverLoadRestart
+    rule: 1
+    registers:
+    - 20
+    lookup:
+    - key: 0
+      value: 'Yes'
+    - key: 1
+      value: 'No'
+    - key: 2
+      value: Swith to UTI
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: OverTempRestart
+    rule: 1
+    registers:
+    - 21
+    lookup:
+    - key: 0
+      value: 'Yes'
+    - key: 1
+      value: 'No'
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: BuzzerEN
+    rule: 1
+    registers:
+    - 22
+    lookup:
+    - key: 1
+      value: Enable
+    - key: 0
+      value: Disable
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Com Address
+    rule: 1
+    registers:
+    - 30
+    platform: number
+    range:
+      min: 1
+      max: 254
+    code:
+      read: 3
+      write: 6
+  - name: MaxChargeCurr
+    rule: 1
+    registers:
+    - 34
+    uom: A
+    platform: number
+    range:
+      min: 10
+      max: 130
+    code:
+      read: 3
+      write: 6
+  - name: BulkChargeVolt
+    rule: 1
+    registers:
+    - 35
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 500
+      max: 580
+    code:
+      read: 3
+      write: 6
+  - name: FloatChargeVolt
+    rule: 1
+    registers:
+    - 36
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 500
+      max: 560
+    code:
+      read: 3
+      write: 6
+  - name: BatLowToUtiVolt
+    rule: 1
+    registers:
+    - 37
+    scale: 0.1
+    uom: V
+    platform: number
+    range:
+      min: 444
+      max: 514
+    code:
+      read: 3
+      write: 6
+  - name: FloatChargeCurr
+    rule: 1
+    registers:
+    - 38
+    scale: 0.1
+    uom: A
+    platform: number
+    range:
+      min: 0
+      max: 80
+    code:
+      read: 3
+      write: 6
+  - name: Battery Type
+    rule: 1
+    registers:
+    - 39
+    lookup:
+    - key: 0
+      value: Lead_Acid
+    - key: 1
+      value: Lithium
+    - key: 2
+      value: CustomLead_Acid
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Aging Mode
+    rule: 1
+    registers:
+    - 40
+    lookup:
+    - key: 0
+      value: Normal Mode
+    - key: 1
+      value: Aging Mode
+    platform: select
+    code:
+      read: 3
+      write: 6
+  - name: Sys Weekly
+    rule: 1
+    registers:
+    - 72
+    platform: number
+    range:
+      min: 0
+      max: 6
+    code:
+      read: 3
+      write: 6

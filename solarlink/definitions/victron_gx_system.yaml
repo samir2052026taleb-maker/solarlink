@@ -1,0 +1,215 @@
+# Converted by tools/convert_ppg.py from PythonProtocolGateway (Apache-2.0), victron/victron_gx_v3.3.holding_registry_map.csv
+#
+info:
+  manufacturer: Victron
+  model: GX device - system totals (unit ID 100)
+  default_slave: 100
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: System
+  items:
+  - name: System Serial
+    rule: 5
+    registers:
+    - 800
+    - 801
+    - 802
+    - 803
+    - 804
+    - 805
+  - name: System Relay 0 State
+    rule: 1
+    registers:
+    - 806
+    lookup:
+    - key: 0
+      value: Open
+    - key: 1
+      value: Closed
+  - name: System Relay 1 State
+    rule: 1
+    registers:
+    - 807
+    lookup:
+    - key: 0
+      value: Open
+    - key: 1
+      value: Closed
+  - name: System Ac PvOnOutput L1 Power
+    rule: 1
+    registers:
+    - 808
+    uom: W
+  - name: System Ac PvOnOutput L2 Power
+    rule: 1
+    registers:
+    - 809
+    uom: W
+  - name: System Ac PvOnOutput L3 Power
+    rule: 1
+    registers:
+    - 810
+    uom: W
+  - name: System Ac PvOnGrid L1 Power
+    rule: 1
+    registers:
+    - 811
+    uom: W
+  - name: System Ac PvOnGrid L2 Power
+    rule: 1
+    registers:
+    - 812
+    uom: W
+  - name: System Ac PvOnGrid L3 Power
+    rule: 1
+    registers:
+    - 813
+    uom: W
+  - name: System Ac PvOnGenset L1 Power
+    rule: 1
+    registers:
+    - 814
+    uom: W
+  - name: System Ac PvOnGenset L2 Power
+    rule: 1
+    registers:
+    - 815
+    uom: W
+  - name: System Ac PvOnGenset L3 Power
+    rule: 1
+    registers:
+    - 816
+    uom: W
+  - name: System Ac Consumption L1 Power
+    rule: 1
+    registers:
+    - 817
+    uom: W
+  - name: System Ac Consumption L2 Power
+    rule: 1
+    registers:
+    - 818
+    uom: W
+  - name: System Ac Consumption L3 Power
+    rule: 1
+    registers:
+    - 819
+    uom: W
+  - name: System Ac Grid L1 Power
+    rule: 2
+    registers:
+    - 820
+    uom: W
+  - name: System Ac Grid L2 Power
+    rule: 2
+    registers:
+    - 821
+    uom: W
+  - name: System Ac Grid L3 Power
+    rule: 2
+    registers:
+    - 822
+    uom: W
+  - name: System Ac Genset L1 Power
+    rule: 2
+    registers:
+    - 823
+    uom: W
+  - name: System Ac Genset L2 Power
+    rule: 2
+    registers:
+    - 824
+    uom: W
+  - name: System Ac Genset L3 Power
+    rule: 2
+    registers:
+    - 825
+    uom: W
+  - name: System Ac ActiveIn Source
+    rule: 2
+    registers:
+    - 826
+    lookup:
+    - key: 0
+      value: Unknown
+    - key: 1
+      value: Grid
+    - key: 2
+      value: Generator
+    - key: 3
+      value: Shore power
+    - key: 240
+      value: Not connected
+  - name: System Dc Battery Voltage
+    rule: 1
+    registers:
+    - 840
+    scale: 0.1
+    uom: V
+  - name: System Dc Battery Current
+    rule: 2
+    registers:
+    - 841
+    scale: 0.1
+    uom: A
+  - name: System Dc Battery Power
+    rule: 2
+    registers:
+    - 842
+    uom: W
+  - name: System Dc Battery Soc
+    rule: 1
+    registers:
+    - 843
+    uom: '%'
+  - name: System Dc Battery State
+    rule: 1
+    registers:
+    - 844
+    scale: 0.1
+  - name: System Dc Battery ConsumedAmphours
+    rule: 1
+    registers:
+    - 845
+    scale: -0.1
+    uom: Ah
+  - name: System Dc Battery TimeToGo
+    rule: 1
+    registers:
+    - 846
+    scale: 100.0
+    uom: s
+  - name: System Dc Pv Power
+    rule: 1
+    registers:
+    - 850
+    uom: W
+  - name: System Dc Pv Current
+    rule: 2
+    registers:
+    - 851
+    scale: 0.1
+    uom: A
+  - name: System Dc Charger Power
+    rule: 1
+    registers:
+    - 855
+    uom: W
+  - name: System Dc System Power
+    rule: 2
+    registers:
+    - 860
+    uom: W
+  - name: System Dc Vebus Current
+    rule: 2
+    registers:
+    - 865
+    scale: 0.1
+    uom: A
+  - name: System Dc Vebus Power
+    rule: 2
+    registers:
+    - 866
+    uom: W

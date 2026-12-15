@@ -6,6 +6,7 @@ python -m venv .venv-build
 .venv-build\Scripts\pyinstaller --noconfirm --onefile --windowed --name SolarLink --icon solarlink\web\icon.ico ^
   --add-data "solarlink\web;solarlink\web" ^
   --add-data "solarlink\definitions;solarlink\definitions" ^
+  --hidden-import serial ^
   launcher.py
 echo.
 echo Done: dist\SolarLink.exe

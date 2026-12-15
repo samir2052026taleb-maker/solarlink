@@ -1,0 +1,156 @@
+#
+# Huawei SUN2000 (L1 / KTL-M / MAP0 / MB0) with optional LUNA2000 battery and DTSU666-H meter
+#
+# Written for SolarLink from the public "SUN2000 MODBUS Interface Definitions" register list.
+# Reach it through the SDongleA-05 (Modbus TCP port 502, unit ID 1, enable "Modbus TCP" in FusionSolar
+# app), or RS485 COM port (9600 8N1, address 1). Huawei sends 32-bit values high word first.
+# Not yet tested on a real device.
+#
+info:
+  manufacturer: Huawei
+  model: SUN2000
+  max_request: 60
+
+default:
+  update_interval: 5
+  digits: 6
+
+parameters:
+  - group: Info
+    update_interval: 3600
+    items:
+      - {name: "Model", rule: 5, registers: [30000, 30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014]}
+      - {name: "Serial Number", rule: 5, registers: [30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024]}
+      - {name: "Number of PV strings", rule: 1, registers: [30071]}
+      - {name: "Number of MPP trackers", rule: 1, registers: [30072]}
+      - {name: "Rated power", rule: 3, registers: [30074, 30073], uom: W}
+
+  - group: PV
+    items:
+      - {name: "PV1 Voltage", rule: 2, registers: [32016], scale: 0.1, uom: V}
+      - {name: "PV1 Current", rule: 2, registers: [32017], scale: 0.01, uom: A}
+      - {name: "PV2 Voltage", rule: 2, registers: [32018], scale: 0.1, uom: V}
+      - {name: "PV2 Current", rule: 2, registers: [32019], scale: 0.01, uom: A}
+      - {name: "PV3 Voltage", rule: 2, registers: [32020], scale: 0.1, uom: V}
+      - {name: "PV3 Current", rule: 2, registers: [32021], scale: 0.01, uom: A}
+      - {name: "PV4 Voltage", rule: 2, registers: [32022], scale: 0.1, uom: V}
+      - {name: "PV4 Current", rule: 2, registers: [32023], scale: 0.01, uom: A}
+      - {name: "PV Power", rule: 4, registers: [32065, 32064], uom: W}
+
+  - group: Inverter
+    items:
+      - name: "Device Status"
+        rule: 1
+        registers: [32089]
+        lookup:
+          - {key: 0x0000, value: "Standby: initializing"}
+          - {key: 0x0001, value: "Standby: detecting insulation resistance"}
+          - {key: 0x0002, value: "Standby: detecting irradiation"}
+          - {key: 0x0003, value: "Standby: grid detecting"}
+          - {key: 0x0100, value: "Starting"}
+          - {key: 0x0200, value: "On-grid"}
+          - {key: 0x0201, value: "On-grid: power limited"}
+          - {key: 0x0202, value: "On-grid: self derating"}
+          - {key: 0x0203, value: "Off-grid running"}
+          - {key: 0x0300, value: "Shutdown: fault"}
+          - {key: 0x0301, value: "Shutdown: command"}
+          - {key: 0x0302, value: "Shutdown: OVGR"}
+          - {key: 0x0303, value: "Shutdown: communication disconnected"}
+          - {key: 0x0304, value: "Shutdown: power limited"}
+          - {key: 0x0305, value: "Shutdown: manual startup required"}
+          - {key: 0x0306, value: "Shutdown: DC switches disconnected"}
+          - {key: 0x0307, value: "Shutdown: rapid cutoff"}
+          - {key: 0x0308, value: "Shutdown: input underpower"}
+          - {key: 0x0500, value: "Spot-check ready"}
+          - {key: 0x0501, value: "Spot-checking"}
+          - {key: 0x0600, value: "Inspecting"}
+          - {key: 0x0700, value: "AFCI self check"}
+          - {key: 0x0800, value: "I-V scanning"}
+          - {key: 0x0900, value: "DC input detection"}
+          - {key: 0x0A00, value: "Running: off-grid charging"}
+          - {key: 0xA000, value: "Standby: no irradiation"}
+      - {name: "Fault Code", rule: 1, registers: [32090]}
+      - {name: "Alarm 1", rule: 1, registers: [32008]}
+      - {name: "Alarm 2", rule: 1, registers: [32009]}
+      - {name: "Alarm 3", rule: 1, registers: [32010]}
+      - {name: "Active Power", rule: 4, registers: [32081, 32080], uom: W}
+      - {name: "Reactive Power", rule: 4, registers: [32083, 32082], uom: var}
+      - {name: "Peak Active Power Today", rule: 4, registers: [32079, 32078], uom: W}
+      - {name: "Power Factor", rule: 2, registers: [32084], scale: 0.001}
+      - {name: "Grid Frequency", rule: 1, registers: [32085], scale: 0.01, uom: Hz}
+      - {name: "Efficiency", rule: 1, registers: [32086], scale: 0.01, uom: "%"}
+      - {name: "Internal Temperature", rule: 2, registers: [32087], scale: 0.1, uom: "°C"}
+      - {name: "Insulation Resistance", rule: 1, registers: [32088], scale: 0.001, uom: "MOhm"}
+      - {name: "Line Voltage AB", rule: 1, registers: [32066], scale: 0.1, uom: V}
+      - {name: "Line Voltage BC", rule: 1, registers: [32067], scale: 0.1, uom: V}
+      - {name: "Line Voltage CA", rule: 1, registers: [32068], scale: 0.1, uom: V}
+      - {name: "Phase A Voltage", rule: 1, registers: [32069], scale: 0.1, uom: V}
+      - {name: "Phase B Voltage", rule: 1, registers: [32070], scale: 0.1, uom: V}
+      - {name: "Phase C Voltage", rule: 1, registers: [32071], scale: 0.1, uom: V}
+      - {name: "Phase A Current", rule: 4, registers: [32073, 32072], scale: 0.001, uom: A}
+      - {name: "Phase B Current", rule: 4, registers: [32075, 32074], scale: 0.001, uom: A}
+      - {name: "Phase C Current", rule: 4, registers: [32077, 32076], scale: 0.001, uom: A}
+      - {name: "Total Energy", rule: 3, registers: [32107, 32106], scale: 0.01, uom: kWh}
+      - {name: "Today Energy", rule: 3, registers: [32115, 32114], scale: 0.01, uom: kWh}
+
+  - group: Meter
+    items:
+      - {name: "Meter Status", rule: 1, registers: [37100], lookup: [{key: 0, value: "Offline"}, {key: 1, value: "Normal"}]}
+      - {name: "Meter Phase A Voltage", rule: 4, registers: [37102, 37101], scale: 0.1, uom: V}
+      - {name: "Meter Phase B Voltage", rule: 4, registers: [37104, 37103], scale: 0.1, uom: V}
+      - {name: "Meter Phase C Voltage", rule: 4, registers: [37106, 37105], scale: 0.1, uom: V}
+      - {name: "Meter Phase A Current", rule: 4, registers: [37108, 37107], scale: 0.01, uom: A}
+      - {name: "Meter Phase B Current", rule: 4, registers: [37110, 37109], scale: 0.01, uom: A}
+      - {name: "Meter Phase C Current", rule: 4, registers: [37112, 37111], scale: 0.01, uom: A}
+      - {name: "Grid Power", rule: 4, registers: [37114, 37113], uom: W}
+      - {name: "Meter Reactive Power", rule: 4, registers: [37116, 37115], uom: var}
+      - {name: "Meter Power Factor", rule: 2, registers: [37117], scale: 0.001}
+      - {name: "Meter Frequency", rule: 2, registers: [37118], scale: 0.01, uom: Hz}
+      - {name: "Exported Energy", rule: 4, registers: [37120, 37119], scale: 0.01, uom: kWh}
+      - {name: "Imported Energy", rule: 4, registers: [37122, 37121], scale: 0.01, uom: kWh}
+
+  - group: Battery
+    items:
+      - {name: "Battery SOC", rule: 1, registers: [37760], scale: 0.1, uom: "%"}
+      - name: "Battery Status"
+        rule: 1
+        registers: [37762]
+        lookup:
+          - {key: 0, value: "Offline"}
+          - {key: 1, value: "Standby"}
+          - {key: 2, value: "Running"}
+          - {key: 3, value: "Fault"}
+          - {key: 4, value: "Sleep mode"}
+      - {name: "Battery Voltage", rule: 1, registers: [37763], scale: 0.1, uom: V}
+      - {name: "Battery Current", rule: 2, registers: [37764], scale: 0.1, uom: A}
+      - {name: "Battery Power", rule: 4, registers: [37766, 37765], uom: W}
+      - {name: "Battery Temperature", rule: 2, registers: [37022], scale: 0.1, uom: "°C"}
+      - {name: "Battery Total Charge", rule: 3, registers: [37781, 37780], scale: 0.01, uom: kWh}
+      - {name: "Battery Total Discharge", rule: 3, registers: [37783, 37782], scale: 0.01, uom: kWh}
+      - {name: "Battery Today Charge", rule: 3, registers: [37785, 37784], scale: 0.01, uom: kWh}
+      - {name: "Battery Today Discharge", rule: 3, registers: [37787, 37786], scale: 0.01, uom: kWh}
+
+  - group: Battery Settings
+    update_interval: 300
+    items:
+      - name: "Storage Working Mode"
+        rule: 1
+        registers: [47086]
+        platform: select
+        code: {read: 3, write: 0x10}
+        lookup:
+          - {key: 0, value: "Adaptive"}
+          - {key: 1, value: "Fixed charge/discharge"}
+          - {key: 2, value: "Maximise self consumption"}
+          - {key: 3, value: "Time of use (LG)"}
+          - {key: 4, value: "Fully fed to grid"}
+          - {key: 5, value: "Time of use (LUNA2000)"}
+      - {name: "Charge Cutoff SOC", rule: 1, registers: [47081], scale: 0.1, uom: "%", platform: number, code: {read: 3, write: 0x10}, range: {min: 900, max: 1000}}
+      - {name: "Discharge Cutoff SOC", rule: 1, registers: [47082], scale: 0.1, uom: "%", platform: number, code: {read: 3, write: 0x10}, range: {min: 0, max: 200}}
+      - name: "Charge From Grid"
+        rule: 1
+        registers: [47087]
+        platform: select
+        code: {read: 3, write: 0x10}
+        lookup: [{key: 0, value: "Disabled"}, {key: 1, value: "Enabled"}]
+      - {name: "Grid Charge Cutoff SOC", rule: 1, registers: [47088], scale: 0.1, uom: "%", platform: number, code: {read: 3, write: 0x10}, range: {min: 200, max: 1000}}

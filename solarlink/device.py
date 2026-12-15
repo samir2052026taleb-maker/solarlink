@@ -88,7 +88,7 @@ class Device:
     def __init__(self, cfg: DeviceConfig, transport: Transport | None = None, audit: AuditLog | None = None):
         self.cfg = cfg
         self.definition = D.load(cfg.model, cfg.mod, cfg.mppt, cfg.phase, cfg.pack)
-        self.transport = transport or make_transport(cfg.connection)
+        self.transport = transport or make_transport(cfg.connection, self.definition.info.get("protocol"))
         self.audit = audit
         self.bank = D.RegisterBank()
         self.values: dict[str, Any] = {}

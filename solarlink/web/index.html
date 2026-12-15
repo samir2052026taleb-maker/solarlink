@@ -120,9 +120,11 @@ const T = {
     addDevice: "زيد جهاز", save: "احفظ", test: "جرّب الاتصال", remove: "شيل", model: "الموديل", connType: "طريقة الاتصال",
     host: "عنوان IP", port: "البورت", logger: "رقم الـ logger", slave: "عنوان الجهاز (Slave ID)", variant: "النوع",
     packs: "عدد بطاريات HV", interval: "كل كم ثانية يقرا", readonly: "قراءة بس", enabled: "شغّال",
-    rtu_tcp: "محوّل RS485/RS232 (Transparent)", modbus_tcp: "محوّل بوضع Modbus TCP", solarman: "Deye logger (Solarman)",
+    rtu_tcp: "محوّل RS485/RS232/CAN (Transparent)", modbus_tcp: "Modbus TCP (محوّل أو الجهاز نفسه)", solarman: "Solarman logger (Deye وغيرها)",
+    serial: "كبل USB (RS485/RS232)", com: "منفذ COM", baud: "السرعة (Baud)", brand: "الماركة", inverters: "انفرترات", batteries: "بطاريات (قراءة مباشرة)",
+    battery: "بطارية", inverter: "انفرتر", busNote: "انتبه: على خط RS485 في جهاز واحد بس بيسأل. إذا الانفرتر عم يقرا البطارية على نفس الخط، اقرا البطارية من الانفرتر أو بـ CAN (بالاستماع بس).",
     saved: "انحفظت الأجهزة", testing: "عم جرّب…", testOk: "الاتصال شغّال", testFail: "ما في رد",
-    maxNote: "البرنامج بيقرا كل الأجهزة سوا، لحد 8 أجهزة.", conn: "إعدادات المحوّل",
+    maxNote: "البرنامج بيقرا كل الأجهزة سوا، لحد 32 جهاز.", conn: "إعدادات المحوّل",
     valuesN: "قيمة", settingsN: "إعداد", back: "رجوع", noChanges: "ما في تغييرات لسا.", on: "شغّال", off: "مطفي",
     failedBlocks: "في قسم من القيم ما ردّ عليه الجهاز", unsaved: "في تعديلات ما انحفظت",
   },
@@ -141,9 +143,11 @@ const T = {
     addDevice: "Add device", save: "Save", test: "Test connection", remove: "Remove", model: "Model", connType: "Connection",
     host: "IP address", port: "Port", logger: "Logger serial", slave: "Device address (slave ID)", variant: "Variant",
     packs: "HV battery packs", interval: "Read every (s)", readonly: "Read-only", enabled: "Enabled",
-    rtu_tcp: "RS485/RS232 gateway (transparent)", modbus_tcp: "Gateway in Modbus TCP mode", solarman: "Deye logger (Solarman)",
+    rtu_tcp: "RS485/RS232/CAN gateway (transparent)", modbus_tcp: "Modbus TCP (gateway or the device itself)", solarman: "Solarman logger (Deye and others)",
+    serial: "USB cable (RS485/RS232)", com: "COM port", baud: "Baud rate", brand: "Brand", inverters: "Inverters", batteries: "Batteries (read directly)",
+    battery: "battery", inverter: "inverter", busNote: "Note: only one device may ask questions on an RS485 line. If the inverter already reads this battery on the same wires, read the battery through the inverter, or over CAN (listen only).",
     saved: "Devices saved", testing: "Testing…", testOk: "Connection works", testFail: "No reply",
-    maxNote: "All devices are read at the same time. Up to 8.", conn: "Gateway settings",
+    maxNote: "All devices are read at the same time. Up to 32.", conn: "Gateway settings",
     valuesN: "values", settingsN: "settings", back: "Back", noChanges: "No changes yet.", on: "On", off: "Off",
     failedBlocks: "Part of the values did not answer", unsaved: "Unsaved edits",
   },
@@ -154,6 +158,8 @@ const GROUPS_AR = {
   "State": "الحالة", "Status": "الحالة", "Output": "الخرج", "UPS": "UPS", "Generator/SmartLoad/Microinverter": "المولد وSmartLoad",
   "Grid Parameters": "إعدادات الشبكة", "Cells": "الخلايا", "Alarms": "الإنذارات", "Limits": "الحدود", "Temperature": "الحرارة",
   "Energy": "الطاقة", "Generator": "المولد", "Load / Output": "الأحمال والخرج",
+  "Live": "القراءات المباشرة", "Rated": "القيم الاسمية", "Temperatures": "الحرارة", "Protection Settings": "إعدادات الحماية",
+  "BMS Requests": "طلبات الـ BMS", "Inverter": "الانفرتر", "Values": "القيم", "System": "النظام", "Battery Settings": "إعدادات البطارية",
 };
 
 let lang = localStorage.getItem("lang") || "ar";
@@ -423,28 +429,34 @@ let draft = null;
 async function renderSetup() {
   const main = document.getElementById("main");
   if (!draft) draft = await api("/api/config");
-  const mOpts = sel => ["Deye", "Felicity"].map(mf => `<optgroup label="${mf}">${models.filter(m => m.manufacturer === mf).map(m =>
-    `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.title)} — ${esc((m.models || []).slice(0, 3).join(", "))}</option>`).join("")}</optgroup>`).join("");
+  const brandsOf = kind => [...new Set(models.filter(m => m.kind === kind).map(m => m.brand))];
+  const bOpts = sel => [["inverter", t("inverters")], ["battery", t("batteries")]].map(([k, label]) => `<optgroup label="${label}">${brandsOf(k).map(b =>
+    `<option value="${k}|${esc(b)}" ${`${k}|${b}` === sel ? "selected" : ""}>${esc(b)}</option>`).join("")}</optgroup>`).join("");
+  const mOpts = (m0, sel) => models.filter(m => m.brand === m0.brand && m.kind === m0.kind).map(m =>
+    `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.title)} — ${esc((m.models || []).slice(0, 3).join(", "))}</option>`).join("");
   main.innerHTML = `<div class="row" style="margin-bottom:12px"><h2 style="margin:0">${t("setup")}</h2><span class="small muted">${t("maxNote")}</span><span class="spacer"></span>
-      <button class="btn secondary" id="add" ${draft.length >= 8 ? "disabled" : ""}>+ ${t("addDevice")}</button><button class="btn" id="saveAll">${t("save")}</button></div>
+      <button class="btn secondary" id="add" ${draft.length >= 32 ? "disabled" : ""}>+ ${t("addDevice")}</button><button class="btn" id="saveAll">${t("save")}</button></div>
     ${draft.map((c, i) => {
       const m = models.find(x => x.id === c.model) || {};
       const conn = c.connection || {};
       return `<div class="card" data-i="${i}" style="margin-bottom:12px"><div class="form-grid">
         <label>${t("name")}<input data-f="name" value="${esc(c.name)}"></label>
-        <label style="grid-column: span 2">${t("model")}<select data-f="model">${mOpts(c.model)}</select></label>
-        <label>${t("connType")}<select data-f="type">${["rtu_tcp", "modbus_tcp", "solarman"].map(x => `<option value="${x}" ${conn.type === x ? "selected" : ""}>${t(x)}</option>`).join("")}</select></label>
+        <label>${t("brand")}<select data-brand>${bOpts(`${m.kind}|${m.brand}`)}</select></label>
+        <label style="grid-column: span 2">${t("model")}<select data-f="model">${mOpts(m, c.model)}</select></label>
+        <label>${t("connType")}<select data-f="type">${(m.types || ["rtu_tcp"]).map(x => `<option value="${x}" ${conn.type === x ? "selected" : ""}>${t(x)}</option>`).join("")}</select></label>
+        ${conn.type === "serial" ? `<label>${t("com")}<input data-f="cport" class="ltr" value="${esc(conn.port || "COM3")}"></label>
+          <label>${t("baud")}<input data-f="baudrate" type="number" value="${esc(conn.baudrate || 9600)}"></label>` : `
         <label>${t("host")}<input data-f="host" class="ltr" value="${esc(conn.host || "")}" placeholder="192.168.1.200"></label>
-        <label>${t("port")}<input data-f="port" type="number" value="${esc(conn.port || (conn.type === "solarman" ? 8899 : 502))}"></label>
+        <label>${t("port")}<input data-f="port" type="number" value="${esc(conn.port || (conn.type === "solarman" ? 8899 : 502))}"></label>`}
         ${conn.type === "solarman" ? `<label>${t("logger")}<input data-f="logger_serial" type="number" value="${esc(conn.logger_serial || "")}"></label>` : ""}
-        <label>${t("slave")}<input data-f="slave" type="number" min="1" max="247" value="${c.slave ?? 1}"></label>
+        <label>${t("slave")}<input data-f="slave" type="number" min="0" max="255" value="${c.slave ?? 1}"></label>
         ${m.variants && m.variants.length ? `<label>${t("variant")}<select data-f="mod">${m.variants.map((v, k) => `<option value="${k}" ${k == c.mod ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-          <label>${t("packs")}<input data-f="pack" type="number" min="0" max="20" value="${c.pack ?? 0}"></label>` : ""}
+          ${m.id === "deye_p3" ? `<label>${t("packs")}<input data-f="pack" type="number" min="0" max="20" value="${c.pack ?? 0}"></label>` : ""}` : ""}
         <label>${t("interval")}<input data-f="interval" type="number" min="2" max="600" value="${c.interval ?? 5}"></label>
         <label class="check"><input data-f="read_only" type="checkbox" ${c.read_only ? "checked" : ""}> ${t("readonly")}</label>
         <label class="check"><input data-f="enabled" type="checkbox" ${c.enabled !== false ? "checked" : ""}> ${t("enabled")}</label>
       </div>
-      <div class="hint"><b>${t("conn")}:</b> <span class="ltr">${esc(m.connection || "")}</span></div>
+      <div class="hint"><b>${t("conn")}:</b> <span class="ltr">${esc(m.connection || "")}</span>${m.kind === "battery" && m.protocol !== "can" ? `<br>${t("busNote")}` : ""}</div>
       <div class="row" style="margin-top:10px"><button class="btn secondary" data-test>${t("test")}</button><span data-res class="small"></span><span class="spacer"></span><button class="btn secondary" data-rm>${t("remove")}</button></div>
       </div>`;
     }).join("")}
@@ -453,11 +465,28 @@ async function renderSetup() {
     const c = draft[+cardEl.dataset.i]; c.connection = c.connection || {};
     cardEl.querySelectorAll("[data-f]").forEach(el => {
       const f = el.dataset.f, v = el.type === "checkbox" ? el.checked : el.value;
-      if (["type", "host", "port", "logger_serial"].includes(f)) c.connection[f] = ["port", "logger_serial"].includes(f) ? (v === "" ? undefined : +v) : v;
+      if (f === "cport") c.connection.port = v;
+      else if (["type", "host", "port", "logger_serial", "baudrate"].includes(f)) c.connection[f] = ["port", "logger_serial", "baudrate"].includes(f) ? (v === "" ? undefined : +v) : v;
       else c[f] = ["slave", "mod", "pack", "interval"].includes(f) ? +v : v;
     });
   });
-  main.querySelectorAll("[data-f=model],[data-f=type]").forEach(el => el.onchange = () => { read(); renderSetup(); });
+  const pickModel = (c, id) => {
+    const m = models.find(x => x.id === id); if (!m) return;
+    c.model = id; c.slave = m.default_slave ?? 1; c.mod = 0;
+    c.connection = c.connection || {};
+    if (!(m.types || []).includes(c.connection.type)) c.connection.type = (m.types || ["rtu_tcp"])[0];
+    if (c.connection.type === "serial") { c.connection.port = "COM3"; delete c.connection.host; }
+  };
+  main.querySelectorAll("[data-brand]").forEach(el => el.onchange = () => {
+    read(); const c = draft[+el.closest("[data-i]").dataset.i]; const [kind, brand] = el.value.split("|");
+    const first = models.find(m => m.kind === kind && m.brand === brand); if (first) pickModel(c, first.id); renderSetup(); });
+  main.querySelectorAll("[data-f=model]").forEach(el => el.onchange = () => {
+    read(); pickModel(draft[+el.closest("[data-i]").dataset.i], el.value); renderSetup(); });
+  main.querySelectorAll("[data-f=type]").forEach(el => el.onchange = () => {
+    const c = draft[+el.closest("[data-i]").dataset.i], was = (c.connection || {}).type; read();
+    if (c.connection.type === "serial" && was !== "serial") { c.connection.port = "COM3"; c.connection.baudrate = 9600; delete c.connection.host; }
+    if (c.connection.type !== "serial" && was === "serial") { c.connection.port = c.connection.type === "solarman" ? 8899 : 502; delete c.connection.baudrate; }
+    renderSetup(); });
   document.getElementById("add").onclick = () => { read(); draft.push({ name: `${lang === "ar" ? "جهاز" : "Device"} ${draft.length + 1}`, model: "deye_hybrid", connection: { type: "rtu_tcp", host: "", port: 502 }, slave: 1, interval: 5, enabled: true }); renderSetup(); };
   main.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { read(); draft.splice(+b.closest("[data-i]").dataset.i, 1); renderSetup(); });
   main.querySelectorAll("[data-test]").forEach(b => b.onclick = async () => {

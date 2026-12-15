@@ -1,0 +1,289 @@
+# Seplos BMS V3 (Modbus RTU), RS485 port, 19200 8N1, address = DIP (master pack 0 -> use 1..15 for slaves).
+# Input registers 0x1000 (pack) and 0x1100 (cells). Written from the Seplos V3 Modbus protocol. Not yet tested on a real device.
+#
+info:
+  manufacturer: Seplos
+  model: BMS V3 (Modbus)
+  kind: battery
+  code: 4
+default:
+  update_interval: 5
+  digits: 6
+parameters:
+- group: Battery
+  items:
+  - name: Battery Voltage
+    rule: 1
+    registers:
+    - 4096
+    scale: 0.01
+    uom: V
+    code: 4
+  - name: Battery Current
+    rule: 2
+    registers:
+    - 4097
+    scale: 0.01
+    uom: A
+    code: 4
+  - name: Remaining Capacity
+    rule: 1
+    registers:
+    - 4098
+    scale: 0.01
+    uom: Ah
+    code: 4
+  - name: Full Capacity
+    rule: 1
+    registers:
+    - 4099
+    scale: 0.01
+    uom: Ah
+    code: 4
+  - name: Total Discharged
+    rule: 1
+    registers:
+    - 4100
+    scale: 10
+    uom: Ah
+    code: 4
+  - name: Battery SOC
+    rule: 1
+    registers:
+    - 4101
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: State of Health
+    rule: 1
+    registers:
+    - 4102
+    scale: 0.1
+    uom: '%'
+    code: 4
+  - name: Cycles
+    rule: 1
+    registers:
+    - 4103
+    code: 4
+  - name: Cell Voltage Average
+    rule: 1
+    registers:
+    - 4104
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell Temperature Average
+    rule: 1
+    registers:
+    - 4105
+    scale: 0.1
+    uom: °C
+    offset: 2731
+    code: 4
+  - name: Cell Voltage Max
+    rule: 1
+    registers:
+    - 4106
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell Voltage Min
+    rule: 1
+    registers:
+    - 4107
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell Temperature Max
+    rule: 1
+    registers:
+    - 4108
+    scale: 0.1
+    uom: °C
+    offset: 2731
+    code: 4
+  - name: Cell Temperature Min
+    rule: 1
+    registers:
+    - 4109
+    scale: 0.1
+    uom: °C
+    offset: 2731
+    code: 4
+  - name: Max Discharge Current
+    rule: 1
+    registers:
+    - 4111
+    uom: A
+    code: 4
+  - name: Max Charge Current
+    rule: 1
+    registers:
+    - 4112
+    uom: A
+    code: 4
+- group: Cells
+  items:
+  - name: Cell 1 Voltage
+    rule: 1
+    registers:
+    - 4352
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 2 Voltage
+    rule: 1
+    registers:
+    - 4353
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 3 Voltage
+    rule: 1
+    registers:
+    - 4354
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 4 Voltage
+    rule: 1
+    registers:
+    - 4355
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 5 Voltage
+    rule: 1
+    registers:
+    - 4356
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 6 Voltage
+    rule: 1
+    registers:
+    - 4357
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 7 Voltage
+    rule: 1
+    registers:
+    - 4358
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 8 Voltage
+    rule: 1
+    registers:
+    - 4359
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 9 Voltage
+    rule: 1
+    registers:
+    - 4360
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 10 Voltage
+    rule: 1
+    registers:
+    - 4361
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 11 Voltage
+    rule: 1
+    registers:
+    - 4362
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 12 Voltage
+    rule: 1
+    registers:
+    - 4363
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 13 Voltage
+    rule: 1
+    registers:
+    - 4364
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 14 Voltage
+    rule: 1
+    registers:
+    - 4365
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 15 Voltage
+    rule: 1
+    registers:
+    - 4366
+    scale: 0.001
+    uom: V
+    code: 4
+  - name: Cell 16 Voltage
+    rule: 1
+    registers:
+    - 4367
+    scale: 0.001
+    uom: V
+    code: 4
+- group: Temperatures
+  items:
+  - name: Cell Temperature 1
+    rule: 1
+    registers:
+    - 4368
+    scale: 0.1
+    uom: °C
+    code: 4
+    offset: 2731
+  - name: Cell Temperature 2
+    rule: 1
+    registers:
+    - 4369
+    scale: 0.1
+    uom: °C
+    code: 4
+    offset: 2731
+  - name: Cell Temperature 3
+    rule: 1
+    registers:
+    - 4370
+    scale: 0.1
+    uom: °C
+    code: 4
+    offset: 2731
+  - name: Cell Temperature 4
+    rule: 1
+    registers:
+    - 4371
+    scale: 0.1
+    uom: °C
+    code: 4
+    offset: 2731
+  - name: Ambient Temperature
+    rule: 1
+    registers:
+    - 4376
+    scale: 0.1
+    uom: °C
+    code: 4
+    offset: 2731
+  - name: Power Temperature
+    rule: 1
+    registers:
+    - 4377
+    scale: 0.1
+    uom: °C
+    code: 4
+    offset: 2731

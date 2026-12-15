@@ -113,9 +113,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "simulate":
-        from .simulator import SimDevice, serve
-        sim = SimDevice(a.model, a.slave, felicity_header=a.model.startswith("felicity_battery"))
-        serve(sim, a.mode, "0.0.0.0", a.port)
+        from .definitions import load
+        from .simulator import ProtocolSim, SimDevice, serve, serve_protocol
+        protocol = load(a.model).info.get("protocol")
+        if protocol:
+            serve_protocol(ProtocolSim(protocol, a.slave), "0.0.0.0", a.port)
+            a.mode = protocol
+        else:
+            sim = SimDevice(a.model, a.slave, felicity_header=a.model.startswith("felicity_battery"))
+            serve(sim, a.mode, "0.0.0.0", a.port)
         print(f"Simulating {a.model} ({a.mode}) on port {a.port}. Ctrl+C to stop.")
         try:
             while True:

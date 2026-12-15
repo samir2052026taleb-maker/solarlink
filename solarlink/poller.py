@@ -78,9 +78,11 @@ class Poller:
             if not cfg.enabled:
                 continue
             c = cfg.connection
-            key = (c.get("type"), c.get("host"), c.get("port"), c.get("logger_serial"), c.get("port") if c.get("type") == "serial" else None)
+            from .definitions import load
+            protocol = load(cfg.model, cfg.mod, cfg.mppt, cfg.phase, cfg.pack).info.get("protocol")
+            key = (c.get("type"), c.get("host"), c.get("port"), c.get("logger_serial"), protocol)
             if key not in shared:
-                shared[key] = make_transport(c)
+                shared[key] = make_transport(c, protocol)
             self.devices[cfg.name] = Device(cfg, shared[key], self.audit)
 
     def on_update(self, fn: Listener) -> None:
