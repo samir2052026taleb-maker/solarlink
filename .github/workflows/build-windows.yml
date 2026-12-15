@@ -23,7 +23,8 @@ jobs:
         run: python -m pytest -q tests
       - name: Build
         run: >
-          pyinstaller --noconfirm --onefile --name SolarLink
+          pyinstaller --noconfirm --onefile --windowed --name SolarLink
+          --icon solarlink/web/icon.ico
           --add-data "solarlink/web;solarlink/web"
           --add-data "solarlink/definitions;solarlink/definitions"
           launcher.py
@@ -33,10 +34,12 @@ jobs:
           $env:SOLARLINK_NO_BROWSER = "1"
           $env:SOLARLINK_DATA = "$env:RUNNER_TEMP\sl"
           $p = Start-Process dist\SolarLink.exe -PassThru
-          Start-Sleep 8
+          Start-Sleep 15
           $r = Invoke-RestMethod http://127.0.0.1:8765/api/models
-          Stop-Process $p.Id
+          $win = Get-Process -Name SolarLink -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "SolarLink*" }
+          Get-Process -Name SolarLink -ErrorAction SilentlyContinue | Stop-Process -Force
           if ($r.Count -lt 10) { throw "exe did not serve the model list" }
+          if (-not $win) { throw "exe did not open its own window" }
       - uses: actions/upload-artifact@v4
         with:
           name: SolarLink-windows

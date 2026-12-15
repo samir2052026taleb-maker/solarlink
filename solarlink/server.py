@@ -159,6 +159,10 @@ class Handler(BaseHTTPRequestHandler):
         parts = [unquote(p) for p in u.path.strip("/").split("/") if p]
         app = self.app
         try:
+            if parts in (["favicon.ico"], ["icon.png"]):
+                name = "icon.ico" if parts[0] == "favicon.ico" else "icon.png"
+                with open(os.path.join(resource_dir(), name), "rb") as f:
+                    return self._send(200, f.read(), "image/x-icon" if name.endswith("ico") else "image/png")
             if not parts or parts == ["index.html"]:
                 with open(os.path.join(resource_dir(), "index.html"), "rb") as f:
                     return self._send(200, f.read(), "text/html; charset=utf-8")
@@ -220,22 +224,34 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(500, {"error": str(e)})
 
 
-def main(argv=None) -> None:
-    port = PORT
-    if argv and len(argv) > 0 and argv[0].isdigit():
-        port = int(argv[0])
+def start(port: int = PORT) -> tuple[ThreadingHTTPServer, str]:
+    """Start the local server in a background thread and return it with its address."""
     Handler.app = App(data_dir())
     srv = ThreadingHTTPServer((HOST, port), Handler)
-    url = f"http://{HOST}:{port}/"
+    threading.Thread(target=srv.serve_forever, daemon=True, name="http").start()
+    return srv, f"http://{HOST}:{port}/"
+
+
+def stop(srv: ThreadingHTTPServer) -> None:
+    srv.shutdown()
+    if Handler.app and Handler.app.poller:
+        Handler.app.poller.stop()
+
+
+def main(argv=None) -> None:
+    """Browser mode (python -m solarlink.server). The .exe uses launcher.py, which opens its own window."""
+    port = int(argv[0]) if argv and argv[0].isdigit() else PORT
+    srv, url = start(port)
     print(f"SolarLink {__version__} running at {url}  (data: {Handler.app.data})")
     if not os.environ.get("SOLARLINK_NO_BROWSER"):
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
-        srv.serve_forever()
+        while True:
+            time.sleep(1)
     except KeyboardInterrupt:
         pass
     finally:
-        Handler.app.poller.stop()
+        stop(srv)
 
 
 if __name__ == "__main__":
